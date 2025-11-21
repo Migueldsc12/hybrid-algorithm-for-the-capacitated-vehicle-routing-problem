@@ -9,6 +9,7 @@ type Location struct {
 	X float64
 	Y float64
 	ID int
+	Demand int
 }
 
 // represents a node in a doubly linked list
@@ -23,6 +24,7 @@ type Route struct {
 	Head *Node
 	Tail *Node
 	Size int
+	TotalDemand int
 }
 
 // ----- Route methods -----
@@ -42,6 +44,7 @@ func (r *Route) Append(loc Location) {
 	}
 	r.Tail = newNode
 	r.Size++
+	r.TotalDemand += loc.Demand
 }
 
 // deletes a given Node from the Route
@@ -57,6 +60,7 @@ func (r *Route) Delete(node *Node) {
 		r.Tail = node.Prev
 	}
 	r.Size--
+	r.TotalDemand -= node.Location.Demand
 }
 
 // converts the Route to a slice of Locations to facilitate processing
