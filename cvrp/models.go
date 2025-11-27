@@ -1,14 +1,17 @@
 package cvrp
 
-import(
+import (
 	"math"
+	"os"
+	"fmt"
+	"encoding/json"
 )
 
 // represents a point with X and Y coordinates and an ID
 type Location struct {
+	ID int
 	X float64
 	Y float64
-	ID int
 	Demand int
 }
 
@@ -113,3 +116,38 @@ func (r *Route) GetNodeAt(index int) *Node {
 	return current
 }
 
+func routesIDs(routes []*Route) [][]int {
+	result := [][]int{}
+	for _, r := range routes {
+		result = append(result, r.ToSlice())
+	}
+	return result
+}
+
+// save solution to JSON file
+func SaveCVRPToJSON(locations []Location, routes []*Route, capacity int, filename string) error {
+	nodesData, err := json.Marshal(locations)
+	if err != nil {
+		return err
+	}
+	routesData, err := json.Marshal(routesIDs(routes))
+	if err != nil {
+		return err
+	}
+
+	totalValue := 0.0
+	for _, r := range routes {
+		totalValue += TotalDistance(r, locations)
+	}
+
+	totalValue = math.Round(totalValue*100) / 100
+
+	jsonStr := "{\n" +
+		fmt.Sprintf("  \"capacity\": %d,\n", capacity) +
+		fmt.Sprintf("  \"nodes\": %s,\n", nodesData) +
+		fmt.Sprintf("  \"routes\": %s,\n", routesData) +
+		fmt.Sprintf("  \"value\": %.2f\n", totalValue) +
+		"}"
+
+	return os.WriteFile(filename, []byte(jsonStr), 0644)
+}
