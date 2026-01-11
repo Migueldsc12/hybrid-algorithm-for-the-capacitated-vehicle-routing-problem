@@ -36,17 +36,6 @@ func (r *Route) Delete(node *Node) {
 	r.TotalDemand -= node.Location.Demand
 }
 
-// converts the Route to a slice of Locations to facilitate processing
-func (r *Route) ToSlice() []int {
-	locations := make([]int, 0, r.Size)
-	current := r.Head
-
-	for current != nil {
-		locations = append(locations, current.Location.ID)
-		current = current.Next
-	}
-	return locations
-}
 
 // gets a node at a specific index in the Route
 func (r *Route) GetNodeAt(index int) *Node {
@@ -60,8 +49,20 @@ func (r *Route) GetNodeAt(index int) *Node {
 	return current
 }
 
+// converts the Route to a slice of Locations to facilitate processing
+func (r *Route) ToSlice() []int {
+	locations := make([]int, 0, r.Size)
+	current := r.Head
+
+	for current != nil {
+		locations = append(locations, current.Location.ID)
+		current = current.Next
+	}
+	return locations
+}
+
 // converts route slices to ID slices
-func routesIDs(routes []*Route) [][]int {
+func RoutesIDs(routes []*Route) [][]int {
 	result := [][]int{}
 	for _, r := range routes {
 		result = append(result, r.ToSlice())

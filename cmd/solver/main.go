@@ -2,7 +2,7 @@ package main
 
 import (
 	"github.com/Migueldsc12/Tesis/internal/algorithms/population"
-	"github.com/Migueldsc12/Tesis/internal/io"
+	"github.com/Migueldsc12/Tesis/internal/core"
 )
 
 func main() {
@@ -17,7 +17,7 @@ func main() {
 
 	vehicleCapacity := 5
 
-	// routes := population.GreedyProbabilistic(locations, vehicleCapacity)
+	routes := population.GreedyProbabilistic(locations, vehicleCapacity)
 	// core.SaveCVRPToJSON(locations, routes, vehicleCapacity, "solGP.json")
 	// core.SaveCVRPToJSON(locations, routes, vehicleCapacity, "solC.json")
 

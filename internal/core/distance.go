@@ -9,29 +9,17 @@ func (l1 Location) Distance(l2 Location) float64 {
 }
 
 // calculates the total distance of a Route
-func TotalDistance(route *Route, locations[]Location) float64 {
-
-	if route.Size ==0 { return 0.0}
-
-	distance := 0.0
-    current := route.Head
+func (r *Route) TotalDistance() float64 {
+    if r.Size == 0 { return 0.0 }
+    
+    distance := 0.0
+    current := r.Head
     
     for current != nil && current.Next != nil {
-        from := current.Location.ID
-        to := current.Next.Location.ID
-        distance += locations[from].Distance(locations[to])
+        distance += current.Location.Distance(current.Next.Location)
         current = current.Next
     }
     return distance
-}
-
-//  calculates the total solution distance
-func TotalSolutionDistance(routes []*Route, locations []Location) float64 {
-    total := 0.0
-    for _, route := range routes {
-        total += TotalDistance(route, locations)
-    }
-    return total
 }
 
 // builds distance matrix
