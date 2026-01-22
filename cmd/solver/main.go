@@ -2,6 +2,8 @@ package main
 
 import (
 	"fmt"
+	"math/rand"
+	"time"
 
 	"github.com/Migueldsc12/Tesis/internal/algorithms/population"
 	"github.com/Migueldsc12/Tesis/internal/core"
@@ -9,64 +11,120 @@ import (
 )
 
 func main() {
+	rand.Seed(time.Now().UnixNano())
+
 	locations := []core.Location{
-		{ID: 0, X: 0, Y: 0, Demand: 0},    
-		{ID: 1, X: 10, Y: 10, Demand: 10}, 
-		{ID: 2, X: -10, Y: -10, Demand: 10}, 
-		{ID: 3, X: 10, Y: -10, Demand: 10}, 
-		{ID: 4, X: -10, Y: 10, Demand: 10}, 
+		{ID: 0, X: 0, Y: 0, Demand: 0},
+		{ID: 1, X: 10, Y: 10, Demand: 5},
+		{ID: 2, X: 5, Y: 5, Demand: 5},
+		{ID: 3, X: 10, Y: -10, Demand: 5},
+		{ID: 4, X: 5, Y: -5, Demand: 5},
+		{ID: 5, X: -10, Y: -10, Demand: 5},
+		{ID: 6, X: -5, Y: -5, Demand: 5},
+		{ID: 7, X: -10, Y: 10, Demand: 5},
 	}
 
 	distMatrix := core.BuildDistanceMatrix(locations)
-	
-	capacity := 30 
+	capacity := 15 // Capacidad ajustada para forzar varias rutas
 
-	fmt.Println("Generando solución inicial con Greedy Probabilístico...")
-	
-	routes := population.GreedyProbabilistic(locations, capacity)
+	fmt.Println("==================================================")
+	fmt.Println("       PRUEBA DE INTEGRACIÓN     ")
+	fmt.Println("==================================================")
 
-	fmt.Println("\n--- ESTADO INICIAL ---")
-	printSolution(routes)
-	initialCost := calculateTotalCost(routes)
-	fmt.Printf("Costo Total Inicial: %.4f\n", initialCost)
+	// ---------------------------------------------------------
+	// 2. GENERACIÓN DE PADRES (Player y Captain)
+	// ---------------------------------------------------------
 
-	fmt.Println("\n... Aplicando Operador SWAP ...")
-	
-	improved := operators.SwapOperator(routes, distMatrix, capacity)
-	fmt.Println("\n--- ESTADO FINAL ---")
-	printSolution(routes)
-	finalCost := calculateTotalCost(routes)
-	fmt.Printf("Costo Total Final:   %.4f\n", finalCost)
+	// A) PLAYER
+	fmt.Println("\n[1] Generando JUGADOR (Novato) con Greedy...")
+	player := population.GreedyProbabilistic(locations, capacity)
+	costPlayer := calculateTotalCost(player)
+	printSolution("Jugador Inicial", player, costPlayer)
 
+	// B) CAPTAIN
+	fmt.Println("\n[2] Generando CAPITÁN (Experto) con Christofides...")
+	captain := population.Christofidescore(locations, capacity)
+	costCaptain := calculateTotalCost(captain)
+	printSolution("Capitán (Mentor)", captain, costCaptain)
+
+	// ---------------------------------------------------------
+	// 3. ENTRENAMIENTO INDIVIDUAL (SWAP)
+	// ---------------------------------------------------------
+	fmt.Println("\n--------------------------------------------------")
+	fmt.Println(" ENTRENO 1: TÉCNICA INDIVIDUAL (Operator: SWAP)")
+	fmt.Println("--------------------------------------------------")
+
+	// Aplicamos Swap al Jugador
+	improved := operators.SwapOperator(player, distMatrix, capacity)
+
+	costPlayerSwap := calculateTotalCost(player)
 	if improved {
-		fmt.Printf("✅ ¡ÉXITO! Se redujo la distancia en %.4f unidades.\n", initialCost-finalCost)
+		printSolution("Jugador post-Swap", player, costPlayerSwap)
+		fmt.Printf("✅ Mejora SWAP: %.4f\n", costPlayer-costPlayerSwap)
 	} else {
-		fmt.Println("⏹ No se encontraron mejoras (la solución inicial quizás ya era un óptimo local).")
+		fmt.Println("⏹ El Swap no encontró mejoras locales.")
+	}
+
+	// ---------------------------------------------------------
+	// 4. ENTRENAMIENTO SOCIAL (Order Crossover)
+	// ---------------------------------------------------------
+	fmt.Println("\n--------------------------------------------------")
+	fmt.Println(" ENTRENO 2: TÁCTICA DE EQUIPO (Operator: OX + SPLIT)")
+	fmt.Println("--------------------------------------------------")
+	fmt.Println("El Jugador intenta aprender la secuencia del Capitán...")
+
+	// Llamamos al OXTrainer
+	newPlayer := operators.OXTrainer(player, captain, locations, capacity)
+
+	costNewPlayer := calculateTotalCost(newPlayer)
+	printSolution("Jugador post-OX/Split", newPlayer, costNewPlayer)
+
+	// ---------------------------------------------------------
+	// 5. ANÁLISIS DE RESULTADOS
+	// ---------------------------------------------------------
+	fmt.Println("\n==================================================")
+	fmt.Println("               RESUMEN FINAL                      ")
+	fmt.Println("==================================================")
+	fmt.Printf("1. Inicio (Greedy):   %.4f\n", costPlayer)
+	fmt.Printf("2. Tras Swap:         %.4f\n", costPlayerSwap)
+	fmt.Printf("3. Tras OX+Split:     %.4f\n", costNewPlayer)
+
+	diff := costPlayerSwap - costNewPlayer
+	if diff > 0.0001 {
+		fmt.Printf("\n¡ÉXITO! El OX mejoró en %.4f\n", diff)
+	} else if diff < -0.0001 {
+		fmt.Printf("\nEl cruce empeoró la solución.\n")
+	} else {
+		fmt.Printf("\nEl resultado es idéntico .\n")
 	}
 }
 
+// --- Helpers de visualización ---
 
-func printSolution(routes []*core.Route) {
+func printSolution(label string, routes []*core.Route, cost float64) {
+	fmt.Printf(">>> %s (Costo: %.4f)\n", label, cost)
 	for i, r := range routes {
-		fmt.Printf("Ruta %d (Carga %d): [ ", i+1, r.TotalDemand)
-		
-		// Recorremos la lista enlazada
+		fmt.Printf("    Ruta %d [Carga %2d]: ", i+1, r.TotalDemand)
 		current := r.Head
 		for current != nil {
-			fmt.Printf("%d", current.Location.ID)
+			if current.Location.ID == 0 {
+				fmt.Print("D") // Depósito
+			} else {
+				fmt.Printf("%d", current.Location.ID)
+			}
 			if current.Next != nil {
-				fmt.Printf(" -> ")
+				fmt.Print(" -> ")
 			}
 			current = current.Next
 		}
-		fmt.Println(" ]")
+		fmt.Println("")
 	}
 }
 
 func calculateTotalCost(routes []*core.Route) float64 {
 	total := 0.0
 	for _, r := range routes {
-		total += r.TotalDistance() 
+		total += r.TotalDistance()
 	}
 	return total
 }

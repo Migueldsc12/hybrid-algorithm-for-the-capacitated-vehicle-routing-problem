@@ -6,22 +6,22 @@ import (
 
 // SwapOperator busca el mejor intercambio posible entre dos clientes
 func SwapOperator(routes []*core.Route, distMatrix [][]float64, capacity int) bool {
-	
-	bestDelta := -0.0001 // Umbral negativo para asegurar mejora real
+
+	bestDelta := -0.0001 // Negativo para asegurar mejora real
 	var bestNodeA, bestNodeB *core.Node
 	var bestRouteA, bestRouteB *core.Route
 
 	// Iteramos sobre todas las combinaciones de rutas
 	for i := 0; i < len(routes); i++ {
 		for j := i; j < len(routes); j++ {
-			
+
 			r1 := routes[i]
 			r2 := routes[j]
 
 			// Iterador para el nodo A: Empezamos después del Head
 			currA := r1.Head.Next
 			for currA != nil && currA.Next != nil {
-				
+
 				// Iterador para el nodo B
 				currB := r2.Head.Next
 				if i == j {
@@ -29,15 +29,15 @@ func SwapOperator(routes []*core.Route, distMatrix [][]float64, capacity int) bo
 				}
 
 				for currB != nil && currB.Next != nil {
-					
+
 					// Validación de Capacidad
 					if i != j {
 						diff := currB.Location.Demand - currA.Location.Demand
-						if r1.TotalDemand + diff > capacity {
+						if r1.TotalDemand+diff > capacity {
 							currB = currB.Next
-							continue 
+							continue
 						}
-						if r2.TotalDemand - diff > capacity {
+						if r2.TotalDemand-diff > capacity {
 							currB = currB.Next
 							continue
 						}
@@ -72,7 +72,7 @@ func SwapOperator(routes []*core.Route, distMatrix [][]float64, capacity int) bo
 
 // calculateLinkedListSwapDelta calcula el costo usando los punteros Next/Prev
 func calculateLinkedListSwapDelta(n1, n2 *core.Node, dist [][]float64) float64 {
-	
+
 	id1 := n1.Location.ID
 	id2 := n2.Location.ID
 
@@ -90,9 +90,9 @@ func calculateLinkedListSwapDelta(n1, n2 *core.Node, dist [][]float64) float64 {
 		return added - removed
 	}
 
-	// CASO 2: Nodos no adyacentes (misma ruta o distinta ruta)
+	// CASO 2: Nodos no adyacentes
 	removed := dist[p1][id1] + dist[id1][s1] + dist[p2][id2] + dist[id2][s2]
-	
+
 	added := dist[p1][id2] + dist[id2][s1] + dist[p2][id1] + dist[id1][s2]
 
 	return added - removed
