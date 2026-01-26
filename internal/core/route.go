@@ -36,7 +36,6 @@ func (r *Route) Delete(node *Node) {
 	r.TotalDemand -= node.Location.Demand
 }
 
-
 // gets a node at a specific index in the Route
 func (r *Route) GetNodeAt(index int) *Node {
 	if index < 0 || index >= r.Size {
@@ -69,3 +68,82 @@ func RoutesIDs(routes []*Route) [][]int {
 	}
 	return result
 }
+
+// reverses a segment of the path between start and end (inclusive)
+func (r *Route) ReverseSegment(start, end int) {
+
+	// Validate indices
+	if start < 0 || end >= r.Size || start >= end {
+		return
+	}
+
+	startNode := r.GetNodeAt(start)
+	endNode := r.GetNodeAt(end)
+
+	if startNode == nil || endNode == nil {
+		return
+	}
+
+	before := startNode.Prev
+	after := endNode.Next
+
+	// Reverse pointers inside the segment
+	current := startNode
+	var prev *Node = after
+
+	for current != after {
+		next := current.Next
+		current.Next = prev
+		current.Prev = next
+		prev = current
+		current = next
+	}
+
+	// Reconnect with the rest of the route
+	if before != nil {
+		before.Next = endNode
+	} else {
+		r.Head = endNode
+	}
+	endNode.Prev = before
+
+	if after != nil {
+		after.Prev = startNode
+	} else {
+		r.Tail = startNode
+	}
+	startNode.Next = after
+}
+
+func (r *Route) RecalculateSizeAndDemand() {
+	size := 0
+	totalDemand := 0
+	current := r.Head
+	for current != nil {
+		size++
+		totalDemand += current.Location.Demand
+		current = current.Next
+	}
+	r.Size = size
+	r.TotalDemand = totalDemand
+}
+
+func (r *Route) UpdateDemands() {
+	headDemand := 0
+	current := r.Head
+	for current != nil {
+		current.HeadDemand = headDemand
+		headDemand += current.Location.Demand
+		current = current.Next
+	}
+
+	tailDemand := 0
+	current = r.Tail
+	for current != nil {
+		current.TailDemand = tailDemand
+		tailDemand += current.Location.Demand
+		current = current.Prev
+	}
+}
+
+
