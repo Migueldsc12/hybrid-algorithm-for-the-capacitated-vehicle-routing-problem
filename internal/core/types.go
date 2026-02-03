@@ -24,3 +24,42 @@ type Route struct {
 	Size        int
 	TotalDemand int
 }
+
+// represents an instance of the CVRP
+type CVRPInstance struct {
+	// Identification
+	Filename string
+	Name 		string
+	Comment  string
+	
+	// Specifications
+	Type 		string
+	Dimension int
+	Capacity  int
+	TotalDemand int
+
+	// Node data
+	Locations []Location
+	DepotIDs  []int
+	
+	// Distances information
+	EdgeWeightType string
+	EdgeWeightFormat string
+	NodeCoordType   string
+
+	// Distance matrix
+	distanceMatrix [][]float64
+	
+
+}
+
+func (inst *CVRPInstance) DistanceMatrix() [][]float64 {
+    if inst.distanceMatrix == nil && len(inst.Locations) > 0 {
+        inst.distanceMatrix = BuildDistanceMatrix(inst.Locations)
+    }
+    return inst.distanceMatrix
+}
+
+func (inst *CVRPInstance) SetExplicitDistanceMatrix(matrix [][]float64) {
+	inst.distanceMatrix = matrix
+}
