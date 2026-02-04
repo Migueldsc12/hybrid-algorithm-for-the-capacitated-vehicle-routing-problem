@@ -26,7 +26,7 @@ func LoadCVRPInstance(filename string) (*core.CVRPInstance, error){
 	var distanceMatrix [][]float64
 	var depotIds []int
 
-	edgeWeightLineCount :=0
+	edgeWeightLineCount := 0
 	state := 0		//states: 0=headers, 1=coordinates, 2=demands, 3=deposit
 	coordCount := 0
 
@@ -38,6 +38,10 @@ func LoadCVRPInstance(filename string) (*core.CVRPInstance, error){
 
 		// convert to upper for easier matching
 		upperLine := strings.ToUpper(line)
+
+		if upperLine == "EOF" || strings.TrimSpace(line) == "-1" { // end of file
+        break 
+    }
 
 		// detect switch of section
 		switch {
@@ -52,18 +56,16 @@ func LoadCVRPInstance(filename string) (*core.CVRPInstance, error){
 				coordCount = 0
 				continue
 			
-			case line =="DEMAND_SECTION":
+			case upperLine =="DEMAND_SECTION":
 				state = 3
 				demands = make([]int, dimension)
 				continue
 
-			case line =="DEPOT_SECTION":
-				state =4
+			case upperLine =="DEPOT_SECTION":
+				state = 4
 				depotIds = make([]int,0)
 				continue
 
-			case upperLine =="EOF" || line =="-1":
-				break
 		}
 
 		// process according to current state
@@ -82,7 +84,9 @@ func LoadCVRPInstance(filename string) (*core.CVRPInstance, error){
 				distanceMatrix = initializeDistanceMatrix(dimension)
 			}
 
-		case 2: // coordinates section (only if EDGE_WEIGHT_TYPE: EUC_2D or similar)
+			if err:= parseEdgeWeightLine(line, edgeWeightFormat, dimension, &edgeWeightLineCount, distanceMatrix); err !=nil{return nil,err}
+
+		case 2: // coordinates section (only if EDGE_WEIGHT_TYPE: EUC_2D)
 			if coordCount >= dimension {
 				return nil, fmt.Errorf("too many coordinates, expected %d", dimension)
 			}
@@ -109,13 +113,13 @@ func LoadCVRPInstance(filename string) (*core.CVRPInstance, error){
 			if depotID == -1 {
 				break // end of depot section
 			}
+
 			// normalize to 0-based index
 			normalizedID := depotID -1
 			if normalizedID <0 || normalizedID >= dimension {
 				return nil, fmt.Errorf("depot ID out of range: %d", depotID)
 			}
 			depotIds = append(depotIds, normalizedID)
-
 		}
 	}
 
@@ -189,17 +193,18 @@ func LoadCVRPInstance(filename string) (*core.CVRPInstance, error){
 		NodeCoordType:    nodeCoordType,
 		DepotIDs:         depotIds,
 	}
+
 	// calculate total demand
 	instance.TotalDemand = 0
 	for _, loc := range locations {
 		instance.TotalDemand += loc.Demand
 	}
+
 	// set distance matrix according to type
 	if edgeWeightType == "EXPLICIT" {
 		// use explicit matrix read from file
 		instance.SetExplicitDistanceMatrix(distanceMatrix)
 	} else {
-		// calculate matrix from coordinates (lazy evaluation)
 		instance.PrecalculateDistanceMatrix()
 	}
 	return instance, nil
@@ -209,6 +214,7 @@ func LoadCVRPInstance(filename string) (*core.CVRPInstance, error){
 
 // parseHeader processes a header line and updates the corresponding fields
 func parseHeader(line string, name *string, dimension *int, capacity *int, edgeWeightType *string, edgeWeightFormat *string, nodeCoordType *string, comment *string) error{
+	
 	if !strings.Contains(line, ":") {
 		parts := strings.Fields(line)
 		if len(parts) >= 2 {
@@ -270,7 +276,15 @@ func setHeaderValue(key, value string, name *string, dimension *int, capacity *i
 	return nil
 }
 
-func parseEdgeWeightLine(line, format string, dimension int, lineCount *int, matrix [][]float64) error{
+func initializeDistanceMatrix(dimension int) [][]float64 {
+	matrix := make([][]float64, dimension)
+	for i := range matrix {
+		matrix[i] = make([]float64, dimension)
+	}
+	return matrix
+}
+
+func parseEdgeWeightLine(line,format string, dimension int, lineCount *int, matrix [][]float64) error{
 
 	// depending on format, parse accordingly
 	parts := strings.Fields(line)
@@ -290,65 +304,81 @@ func parseEdgeWeightLine(line, format string, dimension int, lineCount *int, mat
 	}
 }
 
-func initializeDistanceMatrix(dimension int) [][]float64 {
-	matrix := make([][]float64, dimension)
-	for i := range matrix {
-		matrix[i] = make([]float64, dimension)
-	}
-	return matrix
-}
 
-func parseTriangularMatrix(format string, parts []string, matrix [][]float64, upper bool, lineCount *int) error{
+// upper = true for UPPER_ROW, false for LOWER_ROW
+func parseTriangularMatrix(parts []string, matrix [][]float64, 
+	upper bool, lineCount *int) error {
 	
-	n:= len(matrix)
-
+	n := len(matrix)
+	valuesRead := 0 // values readed in this line
+	
+	globalIndex := *lineCount
+	
 	for _, part := range parts {
 		value, err := strconv.ParseFloat(part, 64)
 		if err != nil {
-			return fmt.Errorf("invalid distance value: %s", part)
+			return fmt.Errorf("valor no numérico en matriz: %s", part)
 		}
-		// Calculate position in matrix
-		var i,j int
+		
+
+		var i, j int
+		
 		if upper {
-			for i =0; i < n; i++ {
-				startJ := i
-				if !strings.Contains(format, "DIAG"){
-					startJ = i +1
+
+			i = 0
+			remaining := globalIndex
+			for i < n-1 {
+				elementsInThisRow := n - (i + 1)
+				if remaining < elementsInThisRow {
+					break
 				}
-				for j = startJ; j < n; j++ {
-					if *lineCount ==0 {
-						matrix[i][j] = value
-						matrix[j][i] = value // symmetric
-						*lineCount++
-						goto nextValue
-					}
-					*lineCount--
-				}
+				remaining -= elementsInThisRow
+				i++
 			}
+			
+			// j = i + 1 + remaining
+			j = i + 1 + remaining
+			
+			if j >= n {
+				return fmt.Errorf("index out of range")
+			}
+			
 		} else {
-			for i =0; i < n; i++ {
-				endJ := i
-				if strings.Contains(format, "DIAG"){
-					endJ = i +1
+
+			i = 1
+			remaining := globalIndex
+			for i < n {
+				elementsInThisRow := i  // i elementos en fila i
+				if remaining < elementsInThisRow {
+					break
 				}
-				for j =0; j < endJ; j++ {
-					if *lineCount ==0 {
-						matrix[i][j] = value
-						matrix[j][i] = value // symmetric
-						*lineCount++
-						goto nextValue
-					}
-					*lineCount--
-				}
-			}		
+				remaining -= elementsInThisRow
+				i++
+			}
+			
+			// j = remaining
+			j = remaining
+			
+			if i >= n || j >= i {
+				return fmt.Errorf("index out of range")
+			}
 		}
-		nextValue:
-			continue
+
+		matrix[i][j] = value
+		matrix[j][i] = value
+		
+		globalIndex++
+		valuesRead++
 	}
+	
+	*lineCount = globalIndex
+	
 	return nil
 }
 
+
 func parseFullMatrix(parts []string, matrix [][]float64, lineCount *int, dimension int) error{
+	
 	n:= len(matrix)
 	idx := 0
 
@@ -367,6 +397,7 @@ func parseFullMatrix(parts []string, matrix [][]float64, lineCount *int, dimensi
 }
 
 func parseCoordinateLine(line, coordType string) (core.Location, error){
+	
 	parts := strings.Fields(line)
 	if len(parts) < 3 {
 		return core.Location{}, fmt.Errorf("invalid coordinate line: %s", line)
@@ -418,5 +449,3 @@ func parseDemandLine(line string, dimension int, demands []int, locations []core
 
 	return nil
 }
-
-
