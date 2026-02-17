@@ -40,7 +40,12 @@ func TwoOpt(r *core.Route, dist [][]float64) {
 					endIndex := j
 					r.ReverseSegment(startIndex, endIndex) // Reverses the segment between b and c
 
+					// Update node demands/head/tail after restructuring
+					r.UpdateDemands()
+
 					improved = true
+					// break the inner loop immediately to avoid traversing invalidated pointers
+					break
 				}
 				currentB = currentB.Next // Move to the next node
 			}
@@ -57,7 +62,7 @@ func TwoOptStar(routes []*core.Route, dist [][]float64, capacity int) {
 
 	for improved {
 		improved = false
-
+	restart_search:
 		// Iterate over all pairs of routes
 		for i := 0; i < len(routes)-1; i++ {
 			routeA := routes[i]
@@ -98,15 +103,14 @@ func TwoOptStar(routes []*core.Route, dist [][]float64, capacity int) {
 								aNext.Prev = bCurrent
 								routeB.Tail = tailA
 
-								// Update total demands
-								routeA.TotalDemand = aCurrent.HeadDemand + bNext.TailDemand
-								routeB.TotalDemand = bCurrent.HeadDemand + aNext.TailDemand
-								
-								// Update size
+								// Recalculate sizes and demands for both routes
 								routeA.RecalculateSizeAndDemand()
+								routeA.UpdateDemands()
 								routeB.RecalculateSizeAndDemand()
+								routeB.UpdateDemands()
 
 								improved = true
+								// restart the search from the beginning of this outer iteration
 								goto restart_search
 							}
 						}
@@ -119,7 +123,6 @@ func TwoOptStar(routes []*core.Route, dist [][]float64, capacity int) {
 			}
 		}
 	}
-restart_search:
 }
 
 func CapacityOk(r1, r2 *core.Route, q int, a, b, c, d *core.Node) bool {
@@ -128,15 +131,12 @@ func CapacityOk(r1, r2 *core.Route, q int, a, b, c, d *core.Node) bool {
 	r1.UpdateDemands()
 	r2.UpdateDemands()
 
-	headDemandA := a.HeadDemand
-	headDemandC := c.HeadDemand
+	// After swapping edges (a,b) and (c,d) into (a,d) and (c,b),
+	// new route1 will contain: nodes up to and including `a`, plus nodes from `d` to the end.
+	// new route2 will contain: nodes up to and including `c`, plus nodes from `b` to the end.
 
-	tailDemandB := b.TailDemand
-	tailDemandD := d.TailDemand
-
-	newDemandR1 := headDemandA + tailDemandD
-	newDemandR2 := headDemandC + tailDemandB
+	newDemandR1 := a.HeadDemand + a.Location.Demand + d.TailDemand + d.Location.Demand
+	newDemandR2 := c.HeadDemand + c.Location.Demand + b.TailDemand + b.Location.Demand
 
 	return newDemandR1 <= q && newDemandR2 <= q
 }
-
