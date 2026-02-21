@@ -146,4 +146,25 @@ func (r *Route) UpdateDemands() {
 	}
 }
 
+// Clone crea una copia profunda de la ruta.
+// Genera una nueva estructura Route y nuevos Nodos, pero mantiene las referencias
+// a las mismas Locations.
+func (r *Route) Clone() *Route {
+    newR := NewRoute() 
+    
+    if r == nil || r.Head == nil {
+        return newR
+    }
+
+    curr := r.Head
+    for curr != nil {
+        if curr.Location.ID != 0 {
+            newR.Append(curr.Location)
+        }
+        curr = curr.Next
+    }
+    
+    return newR
+}
+
 

@@ -421,21 +421,19 @@ func replacePlayerInTeam(t *Team, oldID int, newPlayer *Player) {
 
 // deepCopyRoutes crea copias profundas para evitar memory aliasing
 func deepCopyRoutes(src []*core.Route) []*core.Route {
-	dest := make([]*core.Route, len(src))
-	for i, r := range src {
-		// Asumiendo que core.CloneRoute existe o lo hacemos manual
-		// Si no tienes Clone, esta es la lógica manual:
-		newR := core.NewRoute()
-		curr := r.Head
-		for curr != nil {
-			// Copiar solo la data necesaria, el Append maneja punteros
-			// Nota: Asumimos que Append añade Location
-			if curr.Location.ID != 0 { // Si no es deposito implicito
-				newR.Append(curr.Location)
-			}
-			curr = curr.Next
-		}
-		dest[i] = newR
-	}
-	return dest
+    if src == nil {
+        return nil
+    }
+
+    dest := make([]*core.Route, len(src))
+    for i, r := range src {
+        // Simplemente llamamos al método del core
+        if r != nil {
+            dest[i] = r.Clone()
+        } else {
+            // Por seguridad, si hay una ruta nil, inicializamos una vacía
+            dest[i] = core.NewRoute() 
+        }
+    }
+    return dest
 }
