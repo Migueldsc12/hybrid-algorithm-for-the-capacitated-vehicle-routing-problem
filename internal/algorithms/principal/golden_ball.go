@@ -165,59 +165,44 @@ func ExecuteSeason(teams []*Team, inst *core.CVRPInstance, seasonNum int) {
 // ENTRENAMIENTO Y OPERADORES
 // ============================================================================
 
-// TrainPlayer: Ejecuta la rutina de entrenamiento según la filosofía del equipo
 func TrainPlayer(player *Player, team *Team, inst *core.CVRPInstance) {
 	dist := inst.GetDistanceMatrix()
 	cap := inst.Capacity
 
-	// Definimos la estrategia según el ID del equipo
-	// Usamos % 4 para tener estrategias distintas si hay 4 equipos
-	strategy := team.ID % 4 
+	strategy := team.ID % 4
 
 	switch strategy {
-	case 0: 
-		// --- EQUIPO TÉCNICO ---
-		// Especialidad: 2-opt 
-		for _, r := range player.Routes {
-			if r.Size > 3 {
-				operators.TwoOpt(r, dist)
-			}
-		}
-
-	case 1: 
-		// --- EQUIPO TÁCTICO ---
-		// Especialidad: Swap 
-		operators.SwapOperator(player.Routes, dist, cap)
-
-	case 2: 
-		// --- EQUIPO DE APRENDIZAJE ---
-		// Especialidad: Aprender del Capitán 
-		
-		// Caso especial: El Capitán no puede hacer OX consigo mismo.
-		// Si es el capitán, entrena técnica individual para intentar superarse.
-		if player == team.Captain {
-			operators.SwapOperator(player.Routes, dist, cap)
-		} else {
-			// El jugador aprende de la estructura del Capitán
-			if team.Captain != nil {
-				newRoutes := operators.OXTrainer(player.Routes, team.Captain.Routes, inst.Locations, cap)
-				player.Routes = newRoutes
-				
-				// Opcional: Una pasada rápida de 2-opt para pulir el resultado del cruce
-				for _, r := range player.Routes {
+		case 0:
+			// --- EQUIPO 1: 2-OPT ---
+			for _, r := range player.Routes {
+				if r.Size >= 4 {
 					operators.TwoOpt(r, dist)
 				}
 			}
-		}
 
-	case 3: 
-		// --- EQUIPO HÍBRIDO ---
-		// Mezcla Swap y 2-opt agresivamente
-		if operators.SwapOperator(player.Routes, dist, cap) {
+		case 1:
+			// --- EQUIPO 2: 3-OPT ---
 			for _, r := range player.Routes {
-				operators.TwoOpt(r, dist)
+				if r.Size >= 5 {
+					operators.ThreeOpt(r, dist) 
+				}
 			}
-		}
+
+		case 2:
+			// --- EQUIPO 3: SWAP ---
+			operators.SwapOperator(player.Routes, dist, cap)
+
+		case 3:
+			// --- EQUIPO 4: OX TRAINER ---
+			
+			// Si no es el capitán -> Aprende del Capitán
+			if player != team.Captain && team.Captain != nil {
+				newRoutes := operators.OXTrainer(player.Routes, team.Captain.Routes, inst.Locations, cap)
+				player.Routes = newRoutes
+			} else {
+				// Si es el capitán -> Entrena técnica individual con swap para superarse.
+				operators.SwapOperator(player.Routes, dist, cap)
+			}
 	}
 }
 
