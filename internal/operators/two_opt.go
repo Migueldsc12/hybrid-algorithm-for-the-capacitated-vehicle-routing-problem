@@ -4,6 +4,15 @@ import (
 	"github.com/Migueldsc12/Tesis/internal/core"
 )
 
+// func TwoOpt(routes []*core.Route, dist [][]float64) {
+//     for _, r := range routes{
+//         // Solo aplicamos si la ruta tiene nodos suficientes para un intercambio
+//         if r != nil && r.Size >= 4 {
+//             TwoOptInd(r, dist)
+//         }
+//     }
+// }
+
 func TwoOpt(r *core.Route, dist [][]float64) {
 
 	// Edge case: if the route has less than 4 nodes, no improvement is possible
