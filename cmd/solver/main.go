@@ -7,6 +7,8 @@ import (
 	"os"
 	"time"
 
+	"path/filepath"
+
 	"github.com/Migueldsc12/Tesis/internal/algorithms/population"
 	"github.com/Migueldsc12/Tesis/internal/algorithms/principal"
 	"github.com/Migueldsc12/Tesis/internal/core"
@@ -145,6 +147,14 @@ func main() {
 	} else {
 		fmt.Printf("  ═ Misma calidad que Christofides\n")
 	}
+
+	// Guardar la solución en un archivo .sol
+	err = saveSolution(instance.Name, bestSolution, finalCost)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error guardando solución: %v\n", err)
+	} else {
+		fmt.Printf("\n✅ Solución guardada en %s.sol\n", instance.Name)
+	}
 }
 
 // ── Helpers de visualización ──
@@ -175,4 +185,33 @@ func calculateTotalCost(routes []*core.Route) float64 {
 		total += r.TotalDistance()
 	}
 	return total
+}
+
+func saveSolution(instanceName string, routes []*core.Route, cost float64) error {
+	dir := filepath.Join("data", "our_solutions")
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		return err
+	}
+
+	filename := filepath.Join(dir, fmt.Sprintf("%s.sol", instanceName))
+	file, err := os.Create(filename)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+
+	for i, r := range routes {
+		fmt.Fprintf(file, "Route #%d: ", i+1)
+		current := r.Head
+		for current != nil {
+			if current.Location.ID != 0 {
+				fmt.Fprintf(file, "%d ", current.Location.ID+1)
+			}
+			current = current.Next
+		}
+		fmt.Fprintln(file)
+	}
+	fmt.Fprintf(file, "Cost %.0f\n", cost)
+
+	return nil
 }
