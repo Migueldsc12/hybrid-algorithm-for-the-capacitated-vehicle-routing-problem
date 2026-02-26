@@ -264,3 +264,85 @@ func calculateTotalCost(routes []*core.Route) float64 {
 	}
 	return total
 }
+
+func ScatterSearchPool(
+	initialSolutions [][]*core.Route,
+	locations []core.Location,
+	capacity int,
+	maxIterations int,
+) [][]*core.Route {
+
+	distMatrix := core.BuildDistanceMatrix(locations)
+
+	fmt.Println("--- ScatterSearchPool: Construyendo pool inicial ---")
+
+	// 1. Convertir soluciones externas a Individuals y mejorarlas
+	pool := make([]*Individual, 0, len(initialSolutions))
+	seenCosts := make(map[float64]bool)
+
+	for _, routes := range initialSolutions {
+		// Mejora local con Swap
+		operators.SwapOperator(routes, distMatrix, capacity)
+
+		cost := calculateTotalCost(routes)
+		if !seenCosts[cost] {
+			pool = append(pool, &Individual{Routes: routes, Cost: cost})
+			seenCosts[cost] = true
+		}
+	}
+
+	fmt.Printf("Pool diverso: %d soluciones únicas de %d iniciales\n", len(pool), len(initialSolutions))
+
+	// 2. Construir el Reference Set inicial
+	refSet := buildRefSet(pool)
+
+	fmt.Printf("RefSet Inicial: Mejor Costo = %.2f\n", refSet[0].Cost)
+
+	// 3. Bucle Principal con límite de iteraciones
+	for iter := 0; iter < maxIterations; iter++ {
+		newSolutions := []*Individual{}
+
+		// Generación de subconjuntos: todos los pares
+		for i := 0; i < len(refSet); i++ {
+			for j := i + 1; j < len(refSet); j++ {
+				parentA := refSet[i]
+				parentB := refSet[j]
+
+				// Combinación con OX
+				childRoutes := operators.OXTrainer(parentA.Routes, parentB.Routes, locations, capacity)
+
+				// Mejora local al hijo
+				operators.SwapOperator(childRoutes, distMatrix, capacity)
+
+				childCost := calculateTotalCost(childRoutes)
+
+				// Evitar duplicados exactos
+				if math.Abs(childCost-parentA.Cost) > 0.001 && math.Abs(childCost-parentB.Cost) > 0.001 {
+					newSolutions = append(newSolutions, &Individual{
+						Routes: childRoutes,
+						Cost:   childCost,
+					})
+				}
+			}
+		}
+
+		// Actualización del RefSet
+		changed := updateRefSet(refSet, newSolutions)
+
+		fmt.Printf("ScatterSearchPool Iter %d: Mejor = %.4f (Cambios: %v)\n", iter+1, refSet[0].Cost, changed)
+
+		if !changed {
+			fmt.Println("ScatterSearchPool: Convergencia alcanzada.")
+			break
+		}
+	}
+
+	// 4. Extraer las soluciones del RefSet final
+	result := make([][]*core.Route, len(refSet))
+	for i, ind := range refSet {
+		result[i] = ind.Routes
+	}
+
+	fmt.Printf("ScatterSearchPool: Retornando %d soluciones refinadas\n", len(result))
+	return result
+}

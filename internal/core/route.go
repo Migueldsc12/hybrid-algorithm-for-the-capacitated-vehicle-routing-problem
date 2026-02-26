@@ -158,9 +158,7 @@ func (r *Route) Clone() *Route {
 
     curr := r.Head
     for curr != nil {
-        if curr.Location.ID != 0 {
-            newR.Append(curr.Location)
-        }
+        newR.Append(curr.Location)
         curr = curr.Next
     }
     

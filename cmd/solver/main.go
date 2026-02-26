@@ -1,133 +1,162 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"math/rand"
+	"os"
 	"time"
 
-	// Asegúrate de que estas rutas coincidan con tu estructura de carpetas real
 	"github.com/Migueldsc12/Tesis/internal/algorithms/population"
-	"github.com/Migueldsc12/Tesis/internal/algorithms/principal" // Aquí debe estar ScatterSearch
+	"github.com/Migueldsc12/Tesis/internal/algorithms/principal"
 	"github.com/Migueldsc12/Tesis/internal/core"
-	"github.com/Migueldsc12/Tesis/internal/operators"
+	"github.com/Migueldsc12/Tesis/internal/io"
 )
 
 func main() {
-	// Semilla aleatoria
+	// ── Parámetros de línea de comandos ──
+	numSolutions := flag.Int("n", 50, "Número de soluciones iniciales a generar")
+	ssIterations := flag.Int("k", 20, "Número máximo de iteraciones del Scatter Search")
+	gbSeasons := flag.Int("s", 50, "Número máximo de temporadas del Golden Ball")
+	flag.Parse()
+
+	// El archivo de instancia es el primer argumento posicional
+	args := flag.Args()
+	if len(args) < 1 {
+		fmt.Println("Uso: go run main.go [opciones] <archivo.vrp>")
+		fmt.Println("Ejemplo: go run main.go data/instances/AGS/Antwerp1.vrp")
+		fmt.Println("Opciones:")
+		flag.PrintDefaults()
+		os.Exit(1)
+	}
+	instanceFile := args[0]
+
 	rand.Seed(time.Now().UnixNano())
+	startTotal := time.Now()
 
-	// 1. DEFINICIÓN DEL ESCENARIO
-	// 7 Clientes + Depósito (Suficiente para ver cruces y gestión de capacidad)
-	locations := []core.Location{
-		{ID: 0, X: 0, Y: 0, Demand: 0},
-		{ID: 1, X: 10, Y: 10, Demand: 5},
-		{ID: 2, X: 5, Y: 5, Demand: 5},
-		{ID: 3, X: 10, Y: -10, Demand: 5},
-		{ID: 4, X: 5, Y: -5, Demand: 5},
-		{ID: 5, X: -10, Y: -10, Demand: 5},
-		{ID: 6, X: -5, Y: -5, Demand: 5},
-		{ID: 7, X: -10, Y: 10, Demand: 5},
+	// =====================================================================
+	// PASO 1: CARGAR INSTANCIA CVRP
+	// =====================================================================
+	fmt.Println("══════════════════════════════════════════════════")
+	fmt.Println("  PASO 1: CARGANDO INSTANCIA CVRP")
+	fmt.Println("══════════════════════════════════════════════════")
+
+	instance, err := io.LoadCVRPInstance(instanceFile)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error cargando instancia: %v\n", err)
+		os.Exit(1)
 	}
 
-	distMatrix := core.BuildDistanceMatrix(locations)
-	capacity := 15 // Forzamos a tener al menos 3 rutas (Total demanda = 35)
+	fmt.Printf("Instancia: %s\n", instance.Name)
+	fmt.Printf("Dimensión: %d nodos | Capacidad: %d\n", instance.Dimension, instance.Capacity)
+	fmt.Printf("Demanda Total: %d\n", instance.TotalDemand)
 
-	fmt.Println("==================================================")
-	fmt.Println("       PRUEBA DE COMPONENTES (UNITARIA)           ")
-	fmt.Println("==================================================")
+	// Pre-calcular matriz de distancias
+	instance.PrecalculateDistanceMatrix()
 
-	// ---------------------------------------------------------
-	// 2. GENERACIÓN DE PADRES
-	// ---------------------------------------------------------
+	// =====================================================================
+	// PASO 2: GENERAR SOLUCIONES INICIALES
+	// =====================================================================
+	fmt.Println("\n══════════════════════════════════════════════════")
+	fmt.Println("  PASO 2: GENERANDO SOLUCIONES INICIALES")
+	fmt.Println("══════════════════════════════════════════════════")
 
-	// A) PLAYER (Greedy)
-	fmt.Println("\n[1] Generando JUGADOR (Novato) con Greedy...")
-	player := population.GreedyProbabilistic(locations, capacity)
-	costPlayer := calculateTotalCost(player)
-	printSolution("Jugador Inicial", player, costPlayer)
+	startGen := time.Now()
+	initialSolutions := make([][]*core.Route, 0, *numSolutions)
 
-	// B) CAPTAIN (Christofides)
-	fmt.Println("\n[2] Generando CAPITÁN (Experto) con Christofides...")
-	captain := population.Christofidescore(locations, capacity)
-	costCaptain := calculateTotalCost(captain)
-	printSolution("Capitán (Mentor)", captain, costCaptain)
+	// A) Solución con Christofides (1 solución de alta calidad)
+	fmt.Println("[Christofides] Generando solución experta...")
+	christofidesSol := population.Christofidescore(instance.Locations, instance.Capacity)
+	initialSolutions = append(initialSolutions, christofidesSol)
+	christofidessCost := calculateTotalCost(christofidesSol)
+	fmt.Printf("[Christofides] Costo: %.4f | Rutas: %d\n", christofidessCost, len(christofidesSol))
 
-	// ---------------------------------------------------------
-	// 3. PRUEBA DE SWAP (Mejora Local)
-	// ---------------------------------------------------------
-	fmt.Println("\n--------------------------------------------------")
-	fmt.Println(" TEST 1: SWAP (Refinamiento)")
-	fmt.Println("--------------------------------------------------")
-
-	improved := operators.SwapOperator(player, distMatrix, capacity)
-
-	costPlayerSwap := calculateTotalCost(player)
-	if improved {
-		printSolution("Jugador post-Swap", player, costPlayerSwap)
-		fmt.Printf("✅ Mejora SWAP: %.4f\n", costPlayer-costPlayerSwap)
-	} else {
-		fmt.Println("⏹ El Swap no encontró mejoras (ya era óptimo localmente).")
+	// B) Soluciones con Greedy Probabilístico (n-1 soluciones diversas)
+	fmt.Printf("[Greedy Probabilístico] Generando %d soluciones diversas...\n", *numSolutions-1)
+	for i := 1; i < *numSolutions; i++ {
+		greedySol := population.GreedyProbabilistic(instance.Locations, instance.Capacity)
+		initialSolutions = append(initialSolutions, greedySol)
 	}
 
-	// ---------------------------------------------------------
-	// 4. PRUEBA DE OX + SPLIT (Mejora Estructural)
-	// ---------------------------------------------------------
-	fmt.Println("\n--------------------------------------------------")
-	fmt.Println(" TEST 2: OX + SPLIT (Aprendizaje)")
-	fmt.Println("--------------------------------------------------")
-	fmt.Println("El Jugador intenta aprender la estructura del Capitán...")
+	elapsedGen := time.Since(startGen)
+	fmt.Printf("✅ %d soluciones iniciales generadas en %s\n", len(initialSolutions), elapsedGen)
 
-	// Nota: Asegúrate que OXTrainer esté en el paquete 'operators' como lo importaste
-	newPlayer := operators.OXTrainer(player, captain, locations, capacity)
+	// =====================================================================
+	// PASO 3: SCATTER SEARCH (Refinamiento)
+	// =====================================================================
+	fmt.Println("\n══════════════════════════════════════════════════")
+	fmt.Printf("  PASO 3: SCATTER SEARCH (%d iteraciones máx.)\n", *ssIterations)
+	fmt.Println("══════════════════════════════════════════════════")
 
-	costNewPlayer := calculateTotalCost(newPlayer)
-	printSolution("Jugador post-OX/Split", newPlayer, costNewPlayer)
+	startSS := time.Now()
+	refinedSolutions := principal.ScatterSearchPool(
+		initialSolutions,
+		instance.Locations,
+		instance.Capacity,
+		*ssIterations,
+	)
+	elapsedSS := time.Since(startSS)
 
-	// Resumen Componentes
-	fmt.Println("\n--- RESUMEN COMPONENTES ---")
-	fmt.Printf("1. Greedy:   %.4f\n", costPlayer)
-	fmt.Printf("2. Swap:     %.4f\n", costPlayerSwap)
-	fmt.Printf("3. OX+Split: %.4f\n", costNewPlayer)
+	// Mostrar resumen del Scatter Search
+	bestSSCost := calculateTotalCost(refinedSolutions[0])
+	fmt.Printf("✅ Scatter Search completado en %s\n", elapsedSS)
+	fmt.Printf("   Soluciones refinadas: %d | Mejor costo: %.4f\n", len(refinedSolutions), bestSSCost)
 
-	// ---------------------------------------------------------
-	// 5. PRUEBA DEL SCATTER SEARCH COMPLETO
-	// ---------------------------------------------------------
-	fmt.Println("\n==================================================")
-	fmt.Println("       PRUEBA FINAL: SCATTER SEARCH STANDARD      ")
-	fmt.Println("==================================================")
-	fmt.Println("Ejecutando algoritmo completo (Población, RefSet, Combinación, Mejora)...")
+	// =====================================================================
+	// PASO 4: GOLDEN BALL (Optimización Final)
+	// =====================================================================
+	fmt.Println("\n══════════════════════════════════════════════════")
+	fmt.Printf("  PASO 4: GOLDEN BALL (%d temporadas máx.)\n", *gbSeasons)
+	fmt.Println("══════════════════════════════════════════════════")
 
-	start := time.Now()
+	startGB := time.Now()
+	bestSolution := principal.GoldenBall(refinedSolutions, instance, *gbSeasons)
+	elapsedGB := time.Since(startGB)
 
-	// Llamada al algoritmo principal
-	bestRoute := principal.ScatterSearch(locations, capacity)
+	fmt.Printf("✅ Golden Ball completado en %s\n", elapsedGB)
 
-	elapsed := time.Since(start)
+	// =====================================================================
+	// RESULTADO FINAL
+	// =====================================================================
+	fmt.Println("\n══════════════════════════════════════════════════")
+	fmt.Println("  🏆 RESULTADO FINAL")
+	fmt.Println("══════════════════════════════════════════════════")
 
-	fmt.Println("\n--- 🏆 MEJOR SOLUCIÓN GLOBAL ENCONTRADA ---")
-	finalCost := calculateTotalCost(bestRoute)
-	printSolution("Scatter Search Optimum", bestRoute, finalCost)
-	fmt.Printf("⏱️ Tiempo de ejecución: %s\n", elapsed)
+	finalCost := calculateTotalCost(bestSolution)
+	printSolution("Mejor Solución Global", bestSolution, finalCost)
 
-	// Validación final
-	if finalCost < costCaptain {
-		fmt.Println("\n🚀 CONCLUSIÓN: El Scatter Search superó a la heurística constructiva (Christofides).")
+	// Resumen de tiempos
+	totalElapsed := time.Since(startTotal)
+	fmt.Println("\n── Resumen de Tiempos ──")
+	fmt.Printf("  Generación inicial:  %s\n", elapsedGen)
+	fmt.Printf("  Scatter Search:      %s\n", elapsedSS)
+	fmt.Printf("  Golden Ball:         %s\n", elapsedGB)
+	fmt.Printf("  Total:               %s\n", totalElapsed)
+
+	// Comparación con Christofides
+	improvement := ((christofidessCost - finalCost) / christofidessCost) * 100
+	fmt.Printf("\n── Comparación ──\n")
+	fmt.Printf("  Christofides:        %.4f\n", christofidessCost)
+	fmt.Printf("  Solución Final:      %.4f\n", finalCost)
+	if improvement > 0 {
+		fmt.Printf("  📈 Mejora: %.2f%%\n", improvement)
+	} else if improvement < 0 {
+		fmt.Printf("  ⚠️  Sin mejora respecto a Christofides (%.2f%%)\n", improvement)
 	} else {
-		fmt.Println("\n🤔 CONCLUSIÓN: El Scatter Search igualó a Christofides (Probablemente el óptimo global ya fue alcanzado).")
+		fmt.Printf("  ═ Misma calidad que Christofides\n")
 	}
 }
 
-// --- Helpers de visualización ---
+// ── Helpers de visualización ──
 
 func printSolution(label string, routes []*core.Route, cost float64) {
-	fmt.Printf(">>> %s (Costo: %.4f)\n", label, cost)
+	fmt.Printf(">>> %s (Costo: %.4f | Rutas: %d)\n", label, cost, len(routes))
 	for i, r := range routes {
 		fmt.Printf("    Ruta %d [Carga %2d]: ", i+1, r.TotalDemand)
 		current := r.Head
 		for current != nil {
-			// Manejo seguro por si Head es nil (aunque no debería)
 			if current.Location.ID == 0 {
-				fmt.Print("D") // Depósito
+				fmt.Print("D")
 			} else {
 				fmt.Printf("%d", current.Location.ID)
 			}

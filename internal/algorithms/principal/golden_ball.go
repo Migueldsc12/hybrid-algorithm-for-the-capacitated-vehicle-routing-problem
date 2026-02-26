@@ -104,6 +104,8 @@ func GoldenBall(initialSolutions [][]*core.Route, inst *core.CVRPInstance, maxSe
 
 func ExecuteSeason(teams []*Team, inst *core.CVRPInstance, seasonNum int) {
 
+	fmt.Printf("\n--- 📆 Temporada %d ---\n", seasonNum+1)
+
 	// Resetear puntos de la liga
 	for _, t := range teams {
 		t.MatchWins = 0
@@ -111,31 +113,58 @@ func ExecuteSeason(teams []*Team, inst *core.CVRPInstance, seasonNum int) {
 
 	// Aquí simulamos ida y vuelta simple
 	for part := 1; part <= 2; part++ {
+		fmt.Printf("▶ Fase de Entrenamiento y Partidos %d/2\n", part)
 
 		// --- FASE 1: ENTRENAMIENTO ---
 		for _, team := range teams {
+			strategyNames := []string{"2-OPT", "3-OPT", "SWAP", "OX-TRAINER"}
+			stratName := strategyNames[team.ID % 4]
+			fmt.Printf("   🏋️ Equipo %d (%s) - %d jugadores\n", team.ID, stratName, len(team.Players))
+			teamStart := time.Now()
+
 			for _, player := range team.Players {
 				oldQ := player.Quality
+				playerStart := time.Now()
 
 				// A. Entrenamiento Técnico
-				// Cada equipo usa una estrategia base distinta para diversidad
 				TrainPlayer(player, team, inst)
+				trainTime := time.Since(playerStart)
 
 				// B. Entrenamiento Táctico (Aprendizaje Social con Capitán)
-				// Solo si el jugador no mejora y NO es el capitán
+				trainedSocially := false
+				var socialTime time.Duration
 				if player.noImprovement > 5 && player != team.Captain {
+					trainedSocially = true
+					socialStart := time.Now()
                     if team.ID % 4 == 2 {
                          operators.SwapOperator(player.Routes, inst.GetDistanceMatrix(), inst.Capacity)
                     } else {
                          CustomTraining(player, team.Captain, inst)
                     }
+					socialTime = time.Since(socialStart)
                 }
 
 				// Actualizar métricas del jugador
 				UpdatePlayerQuality(player)
 
+				// Mostrar detalle del jugador
+				if player.Quality < oldQ-0.001 {
+					improvement := oldQ - player.Quality
+					if trainedSocially {
+						fmt.Printf("      💪 Jugador %d: Q %.2f → %.2f (↓%.2f) [Técnica: %s | Táctica: %s]\n", player.ID, oldQ, player.Quality, improvement, trainTime, socialTime)
+					} else {
+						fmt.Printf("      🏃 Jugador %d: Q %.2f → %.2f (↓%.2f) [Técnica: %s]\n", player.ID, oldQ, player.Quality, improvement, trainTime)
+					}
+				} else {
+					if trainedSocially {
+						fmt.Printf("      ⏸️  Jugador %d: Q %.2f (sin mejora, estancado %d) [Técnica: %s | Táctica: %s]\n", player.ID, player.Quality, player.noImprovement, trainTime, socialTime)
+					} else {
+						fmt.Printf("      ⏸️  Jugador %d: Q %.2f (sin mejora, estancado %d) [Técnica: %s]\n", player.ID, player.Quality, player.noImprovement, trainTime)
+					}
+				}
+
 				// Gestión de estancamiento individual
-				if player.Quality >= oldQ-0.001 { // Margen de tolerancia
+				if player.Quality >= oldQ-0.001 {
 					player.noImprovement++
 				} else {
 					player.noImprovement = 0
@@ -144,6 +173,7 @@ func ExecuteSeason(teams []*Team, inst *core.CVRPInstance, seasonNum int) {
 			// Actualizar estado del Equipo tras entrenamientos
 			UpdateCaptain(team)
 			UpdateTeamQuality(team)
+			fmt.Printf("   ✅ Equipo %d completado en %s (Mejor: %.2f)\n", team.ID, time.Since(teamStart), team.Captain.Quality)
 		}
 
 		// --- FASE 2: PARTIDOS ---
@@ -155,6 +185,12 @@ func ExecuteSeason(teams []*Team, inst *core.CVRPInstance, seasonNum int) {
 			playMatch(teams[0], teams[2])
 			playMatch(teams[1], teams[3])
 		}
+	}
+
+	// Mostrar posiciones antes de transferencias
+	fmt.Println("📊 Posiciones (Pts | Calidad):")
+	for _, t := range teams {
+		fmt.Printf("   Equipo %d: %d pts | Q: %.2f | Cap: %.2f\n", t.ID, t.MatchWins, t.Quality, t.Captain.Quality)
 	}
 
 	// --- FASE 3: TRANSFERENCIAS ---
@@ -170,21 +206,30 @@ func TrainPlayer(player *Player, team *Team, inst *core.CVRPInstance) {
 	cap := inst.Capacity
 
 	strategy := team.ID % 4
+	numRoutes := len(player.Routes)
 
 	switch strategy {
 		case 0:
 			// --- EQUIPO 1: 2-OPT ---
-			for _, r := range player.Routes {
+			for ri, r := range player.Routes {
 				if r.Size >= 4 {
+					rStart := time.Now()
 					operators.TwoOpt(r, dist)
+					if time.Since(rStart) > 2*time.Second {
+						fmt.Printf("         ⚠️ 2-OPT lenta en ruta %d/%d (tamaño %d): %s\n", ri+1, numRoutes, r.Size, time.Since(rStart))
+					}
 				}
 			}
 
 		case 1:
 			// --- EQUIPO 2: 3-OPT ---
-			for _, r := range player.Routes {
+			for ri, r := range player.Routes {
 				if r.Size >= 5 {
+					rStart := time.Now()
 					operators.ThreeOpt(r, dist) 
+					if time.Since(rStart) > 2*time.Second {
+						fmt.Printf("         ⚠️ 3-OPT lenta en ruta %d/%d (tamaño %d): %s\n", ri+1, numRoutes, r.Size, time.Since(rStart))
+					}
 				}
 			}
 
@@ -244,11 +289,14 @@ func playMatch(t1, t2 *Team) {
 	// El equipo con más duelos ganados gana el partido
 	if goalsTeam1 > goalsTeam2 {
 		t1.MatchWins += 3
+		fmt.Printf("   ⚽ Partido: Equipo %d (%d) vs Equipo %d (%d) -> Ganador: Equipo %d\n", t1.ID, goalsTeam1, t2.ID, goalsTeam2, t1.ID)
 	} else if goalsTeam2 > goalsTeam1 {
 		t2.MatchWins += 3
+		fmt.Printf("   ⚽ Partido: Equipo %d (%d) vs Equipo %d (%d) -> Ganador: Equipo %d\n", t1.ID, goalsTeam1, t2.ID, goalsTeam2, t2.ID)
 	} else {
 		t1.MatchWins += 1
 		t2.MatchWins += 1
+		fmt.Printf("   ⚽ Partido: Equipo %d (%d) vs Equipo %d (%d) -> Empate\n", t1.ID, goalsTeam1, t2.ID, goalsTeam2)
 	}
 }
 
@@ -271,6 +319,10 @@ func ExecuteTransfers(teams []*Team) {
 	worstOfBest := GetWorstPlayer(bestTeam)
 
 	if starOfWorst == nil || worstOfBest == nil { return }
+
+	fmt.Printf("🔄 TRANSFERENCIA: Equipo Mejor (%d) ↔ Equipo Peor (%d)\n", bestTeam.ID, worstTeam.ID)
+	fmt.Printf("   El Equipo %d recibe a la estrella rival (Q: %.2f)\n", bestTeam.ID, starOfWorst.Quality)
+	fmt.Printf("   El Equipo %d recibe al peor del campeón (Q: %.2f)\n", worstTeam.ID, worstOfBest.Quality)
 
 	// Intercambio Físico con DeepCopy para evitar referencias compartidas
 	// Creamos clones para el intercambio
