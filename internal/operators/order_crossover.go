@@ -65,7 +65,8 @@ func orderCrossoverLogic(p1, p2 []int) []int {
 }
 
 // OXTrainer aplica el entrenamiento de cruce.
-func OXTrainer(player, captain []*core.Route, locations []core.Location, capacity int) []*core.Route {
+// Recibe distMatrix precalculada para evitar reconstruirla en Split.
+func OXTrainer(player, captain []*core.Route, locations []core.Location, capacity int, distMatrix [][]float64) []*core.Route {
 
 	// 1. Convertir a Giant Tours
 	tourPlayer := solutionToGiantTour(player)
@@ -84,8 +85,8 @@ func OXTrainer(player, captain []*core.Route, locations []core.Location, capacit
 		childTour = orderCrossoverLogic(tourCaptain, tourPlayer)
 	}
 
-	// 3. Decodificar usando Split
-	newSolution := core.SplitOptimal(childTour, locations, capacity)
+	// 3. Decodificar usando Split (con distMatrix precalculada)
+	newSolution := core.SplitOptimal(childTour, locations, capacity, distMatrix)
 
 	return newSolution
 }

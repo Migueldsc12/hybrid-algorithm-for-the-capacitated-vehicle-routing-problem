@@ -3,16 +3,13 @@ package population
 import (
 	"fmt"
 	"math/rand"
-	"time"
 
 	"github.com/Migueldsc12/Tesis/internal/core"
 )
 
 // ------- Algoritmo de construcción de rutas Greedy Probabilístico ------- //
-func GreedyProbabilistic(locations []core.Location, vehicleCapacity int) []*core.Route {
-
-	// Semilla aleatoria para que las ejecuciones no sean idénticas
-	rand.Seed(time.Now().UnixNano())
+// Recibe distMatrix precalculada para evitar reconstruirla en cada llamada.
+func GreedyProbabilistic(locations []core.Location, vehicleCapacity int, distanceMatrix [][]float64) []*core.Route {
 
 	// Validación de demandas
 	for _, loc := range locations[1:] { // ignoramos depósito (ID=0)
@@ -31,9 +28,6 @@ func GreedyProbabilistic(locations []core.Location, vehicleCapacity int) []*core
 	for i := 1; i < len(locations); i++ {
 		unvisited[i] = true
 	}
-
-	// Matriz de distancias para accesos rápidos
-	distanceMatrix := core.BuildDistanceMatrix(locations)
 
 	routeCount := 0 // contador de rutas creadas
 

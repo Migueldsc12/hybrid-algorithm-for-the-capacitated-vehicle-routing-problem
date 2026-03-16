@@ -3,7 +3,8 @@ package core
 import "math"
 
 // SplitOptimal aplica el algoritmo de partición óptima
-func SplitOptimal(giantTour []int, locations []Location, capacity int) []*Route {
+// Recibe la distMatrix precalculada para evitar reconstruirla en cada llamada
+func SplitOptimal(giantTour []int, locations []Location, capacity int, distMatrix [][]float64) []*Route {
 
 	// 1. Preparación de datos
 	tour := []int{}
@@ -14,9 +15,6 @@ func SplitOptimal(giantTour []int, locations []Location, capacity int) []*Route 
 	}
 
 	n := len(tour)
-	
-	// Matriz de distancias para cálculos rápidos
-	distMatrix := BuildDistanceMatrix(locations)
 
 	// V[i] almacenará el costo mínimo acumulado para atender a los primeros i clientes
 	V := make([]float64, n+1)

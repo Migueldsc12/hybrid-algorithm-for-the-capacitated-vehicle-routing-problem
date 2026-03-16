@@ -8,10 +8,10 @@ import (
 )
 
 // Christofidescore genera rutas core usando el algoritmo de Christofides
-func Christofidescore(locations []core.Location, capacity int) []*core.Route {
+// Recibe distMatrix precalculada para evitar reconstruirla.
+func Christofidescore(locations []core.Location, capacity int, distMatrix [][]float64) []*core.Route {
 
-	// 1. Construir matriz de distancias
-	distMatrix := core.BuildDistanceMatrix(locations)
+	// 1. Usar la matriz de distancias precalculada
 	n := len(locations)
 
 	// 2. Obtener el Árbol de Expansión Mínima (MST) usando Prim

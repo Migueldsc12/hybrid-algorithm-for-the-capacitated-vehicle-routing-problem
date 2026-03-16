@@ -10,11 +10,17 @@ func ThreeOpt(r *core.Route, dist [][]float64) {
 		return
 	}
 
-	// Restringimos las ejecuciones a 1 o 2 máximo para acelerar
-	maxPasses := 1
-	
-	for pass := 0; pass < maxPasses; pass++ {
-		improved := false
+	improved := true
+	maxPasses := 5 // Límite duro para evitar O(N³) casi infinito
+	pass := 0
+
+	for improved {
+		pass++
+		if pass > maxPasses {
+			break
+		}
+
+		improved = false
 		currentA := r.Head
 
 		for i := 0; i < r.Size-3; i++ {
@@ -25,12 +31,12 @@ func ThreeOpt(r *core.Route, dist [][]float64) {
 
 			currentB := b
 			// Límite de búsqueda (Neighborhood windowing) para evitar O(N³)
-			// Limitamos j a mirar solo los siguientes 40 nodos
-			limitJ := i + 40
+			limitJ := i + 25
 			if limitJ > r.Size-2 {
 				limitJ = r.Size - 2
 			}
 
+			foundImprovement := false
 			for j := i + 1; j < limitJ; j++ {
 				c := currentB
 				if c == nil { break }
@@ -39,8 +45,7 @@ func ThreeOpt(r *core.Route, dist [][]float64) {
 
 				currentC := d
 				
-				// Limitamos k a mirar solo los siguientes 40 nodos respecto a j
-				limitK := j + 40
+				limitK := j + 25
 				if limitK > r.Size-1 {
 					limitK = r.Size - 1
 				}
@@ -65,7 +70,6 @@ func ThreeOpt(r *core.Route, dist [][]float64) {
 					minNewCost := oldCost
 					bestCase := -1
 					for caseIdx, newCost := range newCosts {
-						// Si mejora de manera significativa (> 0.001)
 						if newCost < minNewCost-0.001 {
 							minNewCost = newCost
 							bestCase = caseIdx
@@ -86,17 +90,17 @@ func ThreeOpt(r *core.Route, dist [][]float64) {
 						}
 
 						improved = true
+						foundImprovement = true
+						break // Reiniciar búsqueda desde el principio
 					}
 
 					currentC = currentC.Next
 				}
+				if foundImprovement { break }
 				currentB = currentB.Next
 			}
+			if foundImprovement { break } // Reiniciar el loop exterior
 			currentA = currentA.Next
-		}
-		
-		if !improved {
-			break
 		}
 	}
 }

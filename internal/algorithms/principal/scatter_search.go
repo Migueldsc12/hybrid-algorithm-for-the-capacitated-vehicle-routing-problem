@@ -54,10 +54,12 @@ func ScatterSearch(locations []core.Location, capacity int) []*core.Route {
 				parentB := RefSet[j]
 
 				// 5. Método de Combinación
-				childRoutes := operators.OXTrainer(parentA.Routes, parentB.Routes, locations, capacity)
+				childRoutes := operators.OXTrainer(parentA.Routes, parentB.Routes, locations, capacity, distMatrix)
 
-				// 2. Método de Mejora al hijo
-				operators.SwapOperator(childRoutes, distMatrix, capacity)
+				// Mejora ligera al hijo: solo 2-opt intra-ruta (la optimización pesada la hace Golden Ball)
+				for _, r := range childRoutes {
+					operators.TwoOpt(r, distMatrix)
+				}
 
 				childCost := calculateTotalCost(childRoutes)
 				
@@ -102,10 +104,12 @@ func generateDiversePool(locs []core.Location, cap int, dist [][]float64) []*Ind
 		attempts++
 		
 		// Generar
-		routes := population.GreedyProbabilistic(locs, cap)
+		routes := population.GreedyProbabilistic(locs, cap, dist)
 		
-		// Mejorar
-		operators.SwapOperator(routes, dist, cap)
+		// Mejora ligera para el pool: solo 2-opt intra-ruta (rápido)
+		for _, r := range routes {
+			operators.TwoOpt(r, dist)
+		}
 		
 		cost := calculateTotalCost(routes)
 
@@ -281,8 +285,10 @@ func ScatterSearchPool(
 	seenCosts := make(map[float64]bool)
 
 	for _, routes := range initialSolutions {
-		// Mejora local con Swap
-		operators.SwapOperator(routes, distMatrix, capacity)
+		// Mejora ligera para el pool: solo 2-opt intra-ruta (rápido)
+		for _, r := range routes {
+			operators.TwoOpt(r, distMatrix)
+		}
 
 		cost := calculateTotalCost(routes)
 		if !seenCosts[cost] {
@@ -309,10 +315,12 @@ func ScatterSearchPool(
 				parentB := refSet[j]
 
 				// Combinación con OX
-				childRoutes := operators.OXTrainer(parentA.Routes, parentB.Routes, locations, capacity)
+				childRoutes := operators.OXTrainer(parentA.Routes, parentB.Routes, locations, capacity, distMatrix)
 
-				// Mejora local al hijo
-				operators.SwapOperator(childRoutes, distMatrix, capacity)
+				// Mejora ligera al hijo: solo 2-opt intra-ruta
+				for _, r := range childRoutes {
+					operators.TwoOpt(r, distMatrix)
+				}
 
 				childCost := calculateTotalCost(childRoutes)
 

@@ -55,6 +55,7 @@ func main() {
 
 	// Pre-calcular matriz de distancias
 	instance.PrecalculateDistanceMatrix()
+	distMatrix := instance.GetDistanceMatrix()
 
 	// =====================================================================
 	// PASO 2: GENERAR SOLUCIONES INICIALES
@@ -68,7 +69,7 @@ func main() {
 
 	// A) Solución con Christofides (1 solución de alta calidad)
 	fmt.Println("[Christofides] Generando solución experta...")
-	christofidesSol := population.Christofidescore(instance.Locations, instance.Capacity)
+	christofidesSol := population.Christofidescore(instance.Locations, instance.Capacity, distMatrix)
 	initialSolutions = append(initialSolutions, christofidesSol)
 	christofidessCost := calculateTotalCost(christofidesSol)
 	fmt.Printf("[Christofides] Costo: %.4f | Rutas: %d\n", christofidessCost, len(christofidesSol))
@@ -76,7 +77,7 @@ func main() {
 	// B) Soluciones con Greedy Probabilístico (n-1 soluciones diversas)
 	fmt.Printf("[Greedy Probabilístico] Generando %d soluciones diversas...\n", *numSolutions-1)
 	for i := 1; i < *numSolutions; i++ {
-		greedySol := population.GreedyProbabilistic(instance.Locations, instance.Capacity)
+		greedySol := population.GreedyProbabilistic(instance.Locations, instance.Capacity, distMatrix)
 		initialSolutions = append(initialSolutions, greedySol)
 	}
 

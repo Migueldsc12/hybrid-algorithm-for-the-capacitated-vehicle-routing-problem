@@ -5,69 +5,82 @@ import (
 )
 
 // SwapOperator busca el mejor intercambio posible entre dos clientes
+// e itera hasta convergencia o hasta un límite de pasadas para balancear calidad/tiempo.
 func SwapOperator(routes []*core.Route, distMatrix [][]float64, capacity int) bool {
 
-	bestDelta := -0.0001 // Negativo para asegurar mejora real
-	var bestNodeA, bestNodeB *core.Node
-	var bestRouteA, bestRouteB *core.Route
+	improvedAny := false
+	maxPasses := 10 // Límite duro para evitar O(N²) casi infinito
+	pass := 0
 
-	// Iteramos sobre todas las combinaciones de rutas
-	for i := 0; i < len(routes); i++ {
-		for j := i; j < len(routes); j++ {
+	for {
+		pass++
+		bestDelta := -0.0001 // Negativo para asegurar mejora real
+		var bestNodeA, bestNodeB *core.Node
+		var bestRouteA, bestRouteB *core.Route
 
-			r1 := routes[i]
-			r2 := routes[j]
+		// Iteramos sobre todas las combinaciones de rutas
+		for i := 0; i < len(routes); i++ {
+			for j := i; j < len(routes); j++ {
 
-			// Iterador para el nodo A: Empezamos después del Head
-			currA := r1.Head.Next
-			for currA != nil && currA.Next != nil {
+				r1 := routes[i]
+				r2 := routes[j]
 
-				// Iterador para el nodo B
-				currB := r2.Head.Next
-				if i == j {
-					currB = currA.Next
-				}
+				// Iterador para el nodo A: Empezamos después del Head
+				currA := r1.Head.Next
+				for currA != nil && currA.Next != nil {
 
-				for currB != nil && currB.Next != nil {
-
-					// Validación de Capacidad
-					if i != j {
-						diff := currB.Location.Demand - currA.Location.Demand
-						if r1.TotalDemand+diff > capacity {
-							currB = currB.Next
-							continue
-						}
-						if r2.TotalDemand-diff > capacity {
-							currB = currB.Next
-							continue
-						}
+					// Iterador para el nodo B
+					currB := r2.Head.Next
+					if i == j {
+						currB = currA.Next
 					}
 
-					// Calcular el impacto en la distancia
-					delta := calculateLinkedListSwapDelta(currA, currB, distMatrix)
+					for currB != nil && currB.Next != nil {
 
-					if delta < bestDelta {
-						bestDelta = delta
-						bestNodeA = currA
-						bestNodeB = currB
-						bestRouteA = r1
-						bestRouteB = r2
+						// Validación de Capacidad
+						if i != j {
+							diff := currB.Location.Demand - currA.Location.Demand
+							if r1.TotalDemand+diff > capacity {
+								currB = currB.Next
+								continue
+							}
+							if r2.TotalDemand-diff > capacity {
+								currB = currB.Next
+								continue
+							}
+						}
+
+						// Calcular el impacto en la distancia
+						delta := calculateLinkedListSwapDelta(currA, currB, distMatrix)
+
+						if delta < bestDelta {
+							bestDelta = delta
+							bestNodeA = currA
+							bestNodeB = currB
+							bestRouteA = r1
+							bestRouteB = r2
+						}
+
+						currB = currB.Next
 					}
-
-					currB = currB.Next
+					currA = currA.Next
 				}
-				currA = currA.Next
 			}
+		}
+
+		// Si encontramos una mejora, aplicamos el mejor cambio encontrado
+		if bestNodeA != nil && bestNodeB != nil {
+			applyLinkedListSwap(bestNodeA, bestNodeB, bestRouteA, bestRouteB)
+			improvedAny = true
+			if pass >= maxPasses {
+				break // Límite de seguridad alcanzado
+			}
+		} else {
+			break // No hay más mejoras, convergencia natural
 		}
 	}
 
-	// Si encontramos una mejora, aplicamos el cambio físico
-	if bestNodeA != nil && bestNodeB != nil {
-		applyLinkedListSwap(bestNodeA, bestNodeB, bestRouteA, bestRouteB)
-		return true
-	}
-
-	return false
+	return improvedAny
 }
 
 // calculateLinkedListSwapDelta calcula el costo usando los punteros Next/Prev

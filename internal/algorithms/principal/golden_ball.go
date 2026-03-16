@@ -3,6 +3,7 @@ package principal
 import (
 	"fmt"
 	"math"
+	"math/rand"
 	"sort"
 	"time"
 
@@ -136,13 +137,19 @@ func ExecuteSeason(teams []*Team, inst *core.CVRPInstance, seasonNum int) {
 				if player.noImprovement > 5 && player != team.Captain {
 					trainedSocially = true
 					socialStart := time.Now()
-                    if team.ID % 4 == 2 {
-                         operators.SwapOperator(player.Routes, inst.GetDistanceMatrix(), inst.Capacity)
-                    } else {
-                         CustomTraining(player, team.Captain, inst)
-                    }
+					if team.ID % 4 == 2 {
+						operators.SwapOperator(player.Routes, inst.GetDistanceMatrix(), inst.Capacity)
+					} else {
+						CustomTraining(player, team.Captain, inst)
+					}
 					socialTime = time.Since(socialStart)
-                }
+				}
+
+				// Perturbación: si el jugador lleva demasiado sin mejorar, perturbar su solución
+				if player.noImprovement > 10 {
+					perturbSolution(player.Routes)
+					player.noImprovement = 0
+				}
 
 				// Actualizar métricas del jugador
 				UpdatePlayerQuality(player)
@@ -210,7 +217,7 @@ func TrainPlayer(player *Player, team *Team, inst *core.CVRPInstance) {
 
 	switch strategy {
 		case 0:
-			// --- EQUIPO 1: 2-OPT ---
+			// --- EQUIPO 1: 2-OPT (intra-ruta) ---
 			for ri, r := range player.Routes {
 				if r.Size >= 4 {
 					rStart := time.Now()
@@ -220,9 +227,13 @@ func TrainPlayer(player *Player, team *Team, inst *core.CVRPInstance) {
 					}
 				}
 			}
+			// El Capitán recibe entrenamiento especial inter-ruta
+			if player == team.Captain {
+				operators.TwoOptStar(player.Routes, dist, cap)
+			}
 
 		case 1:
-			// --- EQUIPO 2: 3-OPT ---
+			// --- EQUIPO 2: 3-OPT (intra-ruta) ---
 			for ri, r := range player.Routes {
 				if r.Size >= 5 {
 					rStart := time.Now()
@@ -234,35 +245,72 @@ func TrainPlayer(player *Player, team *Team, inst *core.CVRPInstance) {
 			}
 
 		case 2:
-			// --- EQUIPO 3: SWAP ---
+			// --- EQUIPO 3: SWAP (inter-ruta) ---
 			operators.SwapOperator(player.Routes, dist, cap)
+			// El Capitán recibe entrenamiento especial inter-ruta
+			if player == team.Captain {
+				operators.TwoOptStar(player.Routes, dist, cap)
+			}
 
 		case 3:
-			// --- EQUIPO 4: OX TRAINER ---
+			// --- EQUIPO 4: OX TRAINER + 2-OPT ---
 			
 			// Si no es el capitán -> Aprende del Capitán
 			if player != team.Captain && team.Captain != nil {
-				newRoutes := operators.OXTrainer(player.Routes, team.Captain.Routes, inst.Locations, cap)
+				newRoutes := operators.OXTrainer(player.Routes, team.Captain.Routes, inst.Locations, cap, dist)
 				player.Routes = newRoutes
-			} else {
-				// Si es el capitán -> Entrena técnica individual con swap para superarse.
-				operators.SwapOperator(player.Routes, dist, cap)
+			}
+			// Mejora intra-ruta
+			for _, r := range player.Routes {
+				operators.TwoOpt(r, dist)
 			}
 	}
 }
 
 func CustomTraining(player, captain *Player, inst *core.CVRPInstance) {
+	dist := inst.GetDistanceMatrix()
 	
 	// Cruzamos al jugador con el capitán
-	childRoutes := operators.OXTrainer(player.Routes, captain.Routes, inst.Locations, inst.Capacity)
+	childRoutes := operators.OXTrainer(player.Routes, captain.Routes, inst.Locations, inst.Capacity, dist)
 	
-	// Aplicamos Swap rápido al hijo para asegurar consistencia local
-	operators.SwapOperator(childRoutes, inst.GetDistanceMatrix(), inst.Capacity)
+	// Aplicamos Swap + 2-opt al hijo para asegurar consistencia local
+	operators.SwapOperator(childRoutes, dist, inst.Capacity)
+	for _, r := range childRoutes {
+		operators.TwoOpt(r, dist)
+	}
 
 	// Reemplazamos las rutas del jugador
 	player.Routes = childRoutes
 	// Reseteamos su contador de estancamiento ya que es una solución "nueva"
 	player.noImprovement = 0 
+}
+
+// perturbSolution aplica una perturbación tipo double-bridge para escapar de óptimos locales.
+// Selecciona una ruta aleatoria y revierte un segmento aleatorio.
+func perturbSolution(routes []*core.Route) {
+	if len(routes) == 0 { return }
+	
+	// Seleccionar una ruta aleatoria con tamaño suficiente
+	candidates := []*core.Route{}
+	for _, r := range routes {
+		if r.Size >= 6 {
+			candidates = append(candidates, r)
+		}
+	}
+	if len(candidates) == 0 { return }
+	
+	r := candidates[rand.Intn(len(candidates))]
+	
+	// Elegir dos posiciones aleatorias para reversar un segmento (evitando depósitos)
+	maxIdx := r.Size - 2 // evitamos el último nodo (depósito)
+	if maxIdx <= 2 { return }
+	
+	start := 1 + rand.Intn(maxIdx-1)
+	end := start + 1 + rand.Intn(maxIdx-start)
+	if end >= r.Size-1 { end = r.Size - 2 }
+	if start >= end { return }
+	
+	r.ReverseSegment(start, end)
 }
 
 // ============================================================================
