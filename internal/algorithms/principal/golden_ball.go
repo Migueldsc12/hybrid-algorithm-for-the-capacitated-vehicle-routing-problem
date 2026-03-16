@@ -233,7 +233,8 @@ func TrainPlayer(player *Player, team *Team, inst *core.CVRPInstance) {
 			}
 
 		case 1:
-			// --- EQUIPO 2: 3-OPT (intra-ruta) ---
+			// --- EQUIPO 2: RELOCATE + 3-OPT ---
+			player.Routes, _ = operators.Relocate(player.Routes, dist, cap)
 			for ri, r := range player.Routes {
 				if r.Size >= 5 {
 					rStart := time.Now()
@@ -245,7 +246,8 @@ func TrainPlayer(player *Player, team *Team, inst *core.CVRPInstance) {
 			}
 
 		case 2:
-			// --- EQUIPO 3: SWAP (inter-ruta) ---
+			// --- EQUIPO 3: RELOCATE + SWAP (inter-ruta) ---
+			player.Routes, _ = operators.Relocate(player.Routes, dist, cap)
 			operators.SwapOperator(player.Routes, dist, cap)
 			// El Capitán recibe entrenamiento especial inter-ruta
 			if player == team.Captain {
@@ -260,7 +262,8 @@ func TrainPlayer(player *Player, team *Team, inst *core.CVRPInstance) {
 				newRoutes := operators.OXTrainer(player.Routes, team.Captain.Routes, inst.Locations, cap, dist)
 				player.Routes = newRoutes
 			}
-			// Mejora intra-ruta
+			// Mejora inter-ruta e intra-ruta
+			player.Routes, _ = operators.Relocate(player.Routes, dist, cap)
 			for _, r := range player.Routes {
 				operators.TwoOpt(r, dist)
 			}

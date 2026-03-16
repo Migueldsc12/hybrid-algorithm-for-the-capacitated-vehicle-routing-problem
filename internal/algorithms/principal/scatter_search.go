@@ -56,6 +56,9 @@ func ScatterSearch(locations []core.Location, capacity int) []*core.Route {
 				// 5. Método de Combinación
 				childRoutes := operators.OXTrainer(parentA.Routes, parentB.Routes, locations, capacity, distMatrix)
 
+				// Mejora inter-ruta: Inserción directa
+				childRoutes, _ = operators.Relocate(childRoutes, distMatrix, capacity)
+
 				// Mejora ligera al hijo: solo 2-opt intra-ruta (la optimización pesada la hace Golden Ball)
 				for _, r := range childRoutes {
 					operators.TwoOpt(r, distMatrix)
@@ -316,6 +319,9 @@ func ScatterSearchPool(
 
 				// Combinación con OX
 				childRoutes := operators.OXTrainer(parentA.Routes, parentB.Routes, locations, capacity, distMatrix)
+
+				// Mejora inter-ruta: Inserción directa
+				childRoutes, _ = operators.Relocate(childRoutes, distMatrix, capacity)
 
 				// Mejora ligera al hijo: solo 2-opt intra-ruta
 				for _, r := range childRoutes {
