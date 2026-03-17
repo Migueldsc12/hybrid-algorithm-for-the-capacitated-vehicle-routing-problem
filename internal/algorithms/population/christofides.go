@@ -2,7 +2,7 @@ package population
 
 import (
 	"math"
-	"sort"
+	"math/rand"
 
 	"github.com/Migueldsc12/Tesis/internal/core"
 )
@@ -97,8 +97,10 @@ func getGreedyMatching(oddVertices []int, distMatrix [][]float64) map[int][]int 
 	matching := make(map[int][]int)
 	visited := make(map[int]bool)
 
-	// Ordenamos solo para determinismo
-	sort.Ints(oddVertices)
+	// Barajamos aleatoriamente para proveer diversidad en las soluciones generadas
+	rand.Shuffle(len(oddVertices), func(i, j int) {
+		oddVertices[i], oddVertices[j] = oddVertices[j], oddVertices[i]
+	})
 
 	for len(visited) < len(oddVertices) {
 		first := -1

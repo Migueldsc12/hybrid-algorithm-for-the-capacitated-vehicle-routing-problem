@@ -67,16 +67,28 @@ func main() {
 	startGen := time.Now()
 	initialSolutions := make([][]*core.Route, 0, *numSolutions)
 
-	// A) Solución con Christofides (1 solución de alta calidad)
-	fmt.Println("[Christofides] Generando solución experta...")
-	christofidesSol := population.Christofidescore(instance.Locations, instance.Capacity, distMatrix)
-	initialSolutions = append(initialSolutions, christofidesSol)
-	christofidessCost := calculateTotalCost(christofidesSol)
-	fmt.Printf("[Christofides] Costo: %.4f | Rutas: %d\n", christofidessCost, len(christofidesSol))
+	numChristofides := int(float64(*numSolutions) * 0.8)
+	numGreedy := *numSolutions - numChristofides
 
-	// B) Soluciones con Greedy Probabilístico (n-1 soluciones diversas)
-	fmt.Printf("[Greedy Probabilístico] Generando %d soluciones diversas...\n", *numSolutions-1)
-	for i := 1; i < *numSolutions; i++ {
+	// A) Soluciones con Christofides (80% - Soluciones de alta calidad con aleatoriedad)
+	fmt.Printf("[Christofides] Generando %d soluciones (80%%)...\n", numChristofides)
+	var bestChristofidesCost float64 = -1
+	var bestChristofidesRutas int = -1
+	for i := 0; i < numChristofides; i++ {
+		christofidesSol := population.Christofidescore(instance.Locations, instance.Capacity, distMatrix)
+		initialSolutions = append(initialSolutions, christofidesSol)
+		cost := calculateTotalCost(christofidesSol)
+		if bestChristofidesCost == -1 || cost < bestChristofidesCost {
+			bestChristofidesCost = cost
+			bestChristofidesRutas = len(christofidesSol)
+		}
+	}
+	fmt.Printf("[Christofides] Mejor Costo Generado: %.4f | Rutas: %d\n", bestChristofidesCost, bestChristofidesRutas)
+	christofidessCost := bestChristofidesCost
+
+	// B) Soluciones con Greedy Probabilístico (20% - Soluciones diversas)
+	fmt.Printf("[Greedy Probabilístico] Generando %d soluciones diversas (20%%)...\n", numGreedy)
+	for i := 0; i < numGreedy; i++ {
 		greedySol := population.GreedyProbabilistic(instance.Locations, instance.Capacity, distMatrix)
 		initialSolutions = append(initialSolutions, greedySol)
 	}
