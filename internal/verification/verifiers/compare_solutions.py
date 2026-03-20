@@ -20,16 +20,17 @@ def get_cost_from_file(filepath):
     return None
 
 def main():
-    if len(sys.argv) < 2:
-        print("Uso: python3 compare_solutions.py <nombre_instancia>")
-        print("Ejemplo: python3 compare_solutions.py Leuven1")
+    if len(sys.argv) < 3:
+        print("Uso: python3 compare_solutions.py <carpeta_optima> <nombre_instancia>")
+        print("Ejemplo: python3 compare_solutions.py Golden Leuven1")
         sys.exit(1)
 
-    instance = sys.argv[1].replace('.vrp', '').replace('.sol', '')
+    opt_folder = sys.argv[1]
+    instance = sys.argv[2].replace('.vrp', '').replace('.sol', '')
     
     # Rutas de los archivos
     our_sol_path = os.path.join("data", "our_solutions", f"{instance}.sol")
-    opt_sol_path = os.path.join("data", "optimal_solutions", "AGS", f"{instance}.sol")
+    opt_sol_path = os.path.join("data", "optimal_solutions", opt_folder, f"{instance}.sol")
 
     print(f"--- Comparando Instancia: {instance} ---")
     

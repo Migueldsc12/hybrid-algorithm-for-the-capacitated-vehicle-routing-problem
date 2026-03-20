@@ -1,0 +1,743 @@
+========================================
+ REPORTE DE COMPARACIÓN DE SOLUCIONES
+ Fecha: Fri Mar 20 15:21:47 -04 2026
+========================================
+
+========================================
+Carpeta: Golden
+========================================
+--- Comparando Instancia: Golden_1 ---
+Costo Óptimo:   5,623.47
+Costo Actual:   5,665.00
+Gap (Desvío):   0.7385%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: Golden_10 ---
+Costo Óptimo:   735.43
+Costo Actual:   768.00
+Gap (Desvío):   4.4291%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: Golden_11 ---
+Costo Óptimo:   911.98
+Costo Actual:   978.00
+Gap (Desvío):   7.2392%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: Golden_12 ---
+Costo Óptimo:   1,100.67
+Costo Actual:   1,177.00
+Gap (Desvío):   6.9353%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: Golden_13 ---
+Costo Óptimo:   857.19
+Costo Actual:   888.00
+Gap (Desvío):   3.5944%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: Golden_14 ---
+Costo Óptimo:   1,080.55
+Costo Actual:   1,128.00
+Gap (Desvío):   4.3913%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: Golden_15 ---
+Costo Óptimo:   1,337.27
+Costo Actual:   1,418.00
+Gap (Desvío):   6.0371%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: Golden_16 ---
+Costo Óptimo:   1,611.28
+Costo Actual:   1,702.00
+Gap (Desvío):   5.6305%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: Golden_17 ---
+Costo Óptimo:   707.76
+Costo Actual:   743.00
+Gap (Desvío):   4.9797%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: Golden_18 ---
+Costo Óptimo:   995.13
+Costo Actual:   1,054.00
+Gap (Desvío):   5.9155%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: Golden_19 ---
+Costo Óptimo:   1,365.60
+Costo Actual:   1,439.00
+Gap (Desvío):   5.3749%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: Golden_2 ---
+Costo Óptimo:   8,404.61
+Costo Actual:   8,727.00
+Gap (Desvío):   3.8359%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: Golden_20 ---
+Costo Óptimo:   1,817.59
+Costo Actual:   1,918.00
+Gap (Desvío):   5.5243%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: Golden_3 ---
+Costo Óptimo:   10,997.80
+Costo Actual:   11,436.00
+Gap (Desvío):   3.9844%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: Golden_4 ---
+Costo Óptimo:   13,588.60
+Costo Actual:   14,375.00
+Gap (Desvío):   5.7872%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: Golden_5 ---
+Costo Óptimo:   6,460.98
+Costo Actual:   6,472.00
+Gap (Desvío):   0.1706%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: Golden_6 ---
+Costo Óptimo:   8,400.33
+Costo Actual:   8,873.00
+Gap (Desvío):   5.6268%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: Golden_7 ---
+Costo Óptimo:   10,102.70
+Costo Actual:   10,621.00
+Gap (Desvío):   5.1303%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: Golden_8 ---
+Costo Óptimo:   11,635.30
+Costo Actual:   12,324.00
+Gap (Desvío):   5.9191%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: Golden_9 ---
+Costo Óptimo:   579.70
+Costo Actual:   604.00
+Gap (Desvío):   4.1915%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+
+>> Resumen Carpeta Golden: 20 instancias | Gap Promedio = 4.7718%
+
+========================================
+Carpeta: X
+========================================
+--- Comparando Instancia: X-n1001-k43 ---
+Costo Óptimo:   72,355.00
+Costo Actual:   77,480.00
+Gap (Desvío):   7.0831%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n101-k25 ---
+Costo Óptimo:   27,591.00
+Costo Actual:   28,123.00
+Gap (Desvío):   1.9282%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n106-k14 ---
+Costo Óptimo:   26,362.00
+Costo Actual:   26,694.00
+Gap (Desvío):   1.2594%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n110-k13 ---
+Costo Óptimo:   14,971.00
+Costo Actual:   15,266.00
+Gap (Desvío):   1.9705%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n115-k10 ---
+Costo Óptimo:   12,747.00
+Costo Actual:   12,945.00
+Gap (Desvío):   1.5533%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n120-k6 ---
+Costo Óptimo:   13,332.00
+Costo Actual:   13,790.00
+Gap (Desvío):   3.4353%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n125-k30 ---
+Costo Óptimo:   55,539.00
+Costo Actual:   57,156.00
+Gap (Desvío):   2.9115%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n129-k18 ---
+Costo Óptimo:   28,940.00
+Costo Actual:   29,791.00
+Gap (Desvío):   2.9406%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n134-k13 ---
+Costo Óptimo:   10,916.00
+Costo Actual:   11,228.00
+Gap (Desvío):   2.8582%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n139-k10 ---
+Costo Óptimo:   13,590.00
+Costo Actual:   14,122.00
+Gap (Desvío):   3.9146%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n143-k7 ---
+Costo Óptimo:   15,700.00
+Costo Actual:   16,231.00
+Gap (Desvío):   3.3822%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n148-k46 ---
+Costo Óptimo:   43,448.00
+Costo Actual:   44,400.00
+Gap (Desvío):   2.1911%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n153-k22 ---
+Costo Óptimo:   21,220.00
+Costo Actual:   22,211.00
+Gap (Desvío):   4.6701%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n157-k13 ---
+Costo Óptimo:   16,876.00
+Costo Actual:   17,098.00
+Gap (Desvío):   1.3155%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n162-k11 ---
+Costo Óptimo:   14,138.00
+Costo Actual:   14,422.00
+Gap (Desvío):   2.0088%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n167-k10 ---
+Costo Óptimo:   20,557.00
+Costo Actual:   21,547.00
+Gap (Desvío):   4.8159%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n172-k51 ---
+Costo Óptimo:   45,607.00
+Costo Actual:   46,585.00
+Gap (Desvío):   2.1444%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n176-k26 ---
+Costo Óptimo:   47,812.00
+Costo Actual:   49,162.00
+Gap (Desvío):   2.8236%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n181-k23 ---
+Costo Óptimo:   25,569.00
+Costo Actual:   25,924.00
+Gap (Desvío):   1.3884%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n186-k15 ---
+Costo Óptimo:   24,145.00
+Costo Actual:   25,322.00
+Gap (Desvío):   4.8747%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n190-k8 ---
+Costo Óptimo:   16,980.00
+Costo Actual:   17,511.00
+Gap (Desvío):   3.1272%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n195-k51 ---
+Costo Óptimo:   44,225.00
+Costo Actual:   45,326.00
+Gap (Desvío):   2.4895%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n200-k36 ---
+Costo Óptimo:   58,578.00
+Costo Actual:   60,300.00
+Gap (Desvío):   2.9397%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n204-k19 ---
+Costo Óptimo:   19,565.00
+Costo Actual:   20,379.00
+Gap (Desvío):   4.1605%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n209-k16 ---
+Costo Óptimo:   30,656.00
+Costo Actual:   32,164.00
+Gap (Desvío):   4.9191%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n214-k11 ---
+Costo Óptimo:   10,856.00
+Costo Actual:   11,570.00
+Gap (Desvío):   6.5770%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n219-k73 ---
+Costo Óptimo:   117,595.00
+Costo Actual:   117,998.00
+Gap (Desvío):   0.3427%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n223-k34 ---
+Costo Óptimo:   40,437.00
+Costo Actual:   41,977.00
+Gap (Desvío):   3.8084%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n228-k23 ---
+Costo Óptimo:   25,742.00
+Costo Actual:   27,062.00
+Gap (Desvío):   5.1278%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n233-k16 ---
+Costo Óptimo:   19,230.00
+Costo Actual:   20,374.00
+Gap (Desvío):   5.9490%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n237-k14 ---
+Costo Óptimo:   27,042.00
+Costo Actual:   27,846.00
+Gap (Desvío):   2.9732%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n242-k48 ---
+Costo Óptimo:   82,751.00
+Costo Actual:   84,824.00
+Gap (Desvío):   2.5051%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n247-k50 ---
+Costo Óptimo:   37,274.00
+Costo Actual:   38,460.00
+Gap (Desvío):   3.1818%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n251-k28 ---
+Costo Óptimo:   38,684.00
+Costo Actual:   40,559.00
+Gap (Desvío):   4.8470%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n256-k16 ---
+Costo Óptimo:   18,839.00
+Costo Actual:   19,344.00
+Gap (Desvío):   2.6806%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n261-k13 ---
+Costo Óptimo:   26,558.00
+Costo Actual:   28,357.00
+Gap (Desvío):   6.7739%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n266-k58 ---
+Costo Óptimo:   75,478.00
+Costo Actual:   78,450.00
+Gap (Desvío):   3.9376%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n270-k35 ---
+Costo Óptimo:   35,291.00
+Costo Actual:   36,498.00
+Gap (Desvío):   3.4201%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n275-k28 ---
+Costo Óptimo:   21,245.00
+Costo Actual:   22,137.00
+Gap (Desvío):   4.1986%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n280-k17 ---
+Costo Óptimo:   33,503.00
+Costo Actual:   35,428.00
+Gap (Desvío):   5.7458%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n284-k15 ---
+Costo Óptimo:   20,226.00
+Costo Actual:   21,217.00
+Gap (Desvío):   4.8996%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n289-k60 ---
+Costo Óptimo:   95,151.00
+Costo Actual:   98,351.00
+Gap (Desvío):   3.3631%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n294-k50 ---
+Costo Óptimo:   47,161.00
+Costo Actual:   49,049.00
+Gap (Desvío):   4.0033%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n298-k31 ---
+Costo Óptimo:   34,231.00
+Costo Actual:   36,348.00
+Gap (Desvío):   6.1845%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n303-k21 ---
+Costo Óptimo:   21,736.00
+Costo Actual:   23,051.00
+Gap (Desvío):   6.0499%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n308-k13 ---
+Costo Óptimo:   25,859.00
+Costo Actual:   27,609.00
+Gap (Desvío):   6.7675%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n313-k71 ---
+Costo Óptimo:   94,043.00
+Costo Actual:   96,529.00
+Gap (Desvío):   2.6435%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n317-k53 ---
+Costo Óptimo:   78,355.00
+Costo Actual:   79,357.00
+Gap (Desvío):   1.2788%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n322-k28 ---
+Costo Óptimo:   29,834.00
+Costo Actual:   31,627.00
+Gap (Desvío):   6.0099%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n327-k20 ---
+Costo Óptimo:   27,532.00
+Costo Actual:   28,892.00
+Gap (Desvío):   4.9397%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n331-k15 ---
+Costo Óptimo:   31,102.00
+Costo Actual:   32,733.00
+Gap (Desvío):   5.2440%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n336-k84 ---
+Costo Óptimo:   139,111.00
+Costo Actual:   144,066.00
+Gap (Desvío):   3.5619%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n344-k43 ---
+Costo Óptimo:   42,050.00
+Costo Actual:   43,776.00
+Gap (Desvío):   4.1046%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n351-k40 ---
+Costo Óptimo:   25,896.00
+Costo Actual:   27,303.00
+Gap (Desvío):   5.4333%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n359-k29 ---
+Costo Óptimo:   51,505.00
+Costo Actual:   53,592.00
+Gap (Desvío):   4.0520%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n367-k17 ---
+Costo Óptimo:   22,814.00
+Costo Actual:   23,872.00
+Gap (Desvío):   4.6375%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n376-k94 ---
+Costo Óptimo:   147,713.00
+Costo Actual:   148,620.00
+Gap (Desvío):   0.6140%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n384-k52 ---
+Costo Óptimo:   65,940.00
+Costo Actual:   68,471.00
+Gap (Desvío):   3.8383%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n393-k38 ---
+Costo Óptimo:   38,260.00
+Costo Actual:   39,577.00
+Gap (Desvío):   3.4422%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n401-k29 ---
+Costo Óptimo:   66,154.00
+Costo Actual:   68,891.00
+Gap (Desvío):   4.1373%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n411-k19 ---
+Costo Óptimo:   19,712.00
+Costo Actual:   21,103.00
+Gap (Desvío):   7.0566%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n420-k130 ---
+Costo Óptimo:   107,798.00
+Costo Actual:   110,917.00
+Gap (Desvío):   2.8934%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n429-k61 ---
+Costo Óptimo:   65,449.00
+Costo Actual:   68,585.00
+Gap (Desvío):   4.7915%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n439-k37 ---
+Costo Óptimo:   36,391.00
+Costo Actual:   37,988.00
+Gap (Desvío):   4.3884%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n449-k29 ---
+Costo Óptimo:   55,233.00
+Costo Actual:   59,080.00
+Gap (Desvío):   6.9650%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n459-k26 ---
+Costo Óptimo:   24,139.00
+Costo Actual:   26,020.00
+Gap (Desvío):   7.7924%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n469-k138 ---
+Costo Óptimo:   221,824.00
+Costo Actual:   232,037.00
+Gap (Desvío):   4.6041%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n480-k70 ---
+Costo Óptimo:   89,449.00
+Costo Actual:   92,969.00
+Gap (Desvío):   3.9352%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n491-k59 ---
+Costo Óptimo:   66,483.00
+Costo Actual:   70,000.00
+Gap (Desvío):   5.2901%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n502-k39 ---
+Costo Óptimo:   69,226.00
+Costo Actual:   70,409.00
+Gap (Desvío):   1.7089%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n513-k21 ---
+Costo Óptimo:   24,201.00
+Costo Actual:   26,213.00
+Gap (Desvío):   8.3137%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n524-k153 ---
+Costo Óptimo:   154,593.00
+Costo Actual:   160,714.00
+Gap (Desvío):   3.9594%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n536-k96 ---
+Costo Óptimo:   94,846.00
+Costo Actual:   98,868.00
+Gap (Desvío):   4.2406%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n548-k50 ---
+Costo Óptimo:   86,700.00
+Costo Actual:   89,139.00
+Gap (Desvío):   2.8131%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n561-k42 ---
+Costo Óptimo:   42,717.00
+Costo Actual:   45,259.00
+Gap (Desvío):   5.9508%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n573-k30 ---
+Costo Óptimo:   50,673.00
+Costo Actual:   52,535.00
+Gap (Desvío):   3.6745%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n586-k159 ---
+Costo Óptimo:   190,316.00
+Costo Actual:   198,420.00
+Gap (Desvío):   4.2582%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n599-k92 ---
+Costo Óptimo:   108,451.00
+Costo Actual:   113,311.00
+Gap (Desvío):   4.4813%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n613-k62 ---
+Costo Óptimo:   59,535.00
+Costo Actual:   63,179.00
+Gap (Desvío):   6.1208%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n627-k43 ---
+Costo Óptimo:   62,164.00
+Costo Actual:   65,263.00
+Gap (Desvío):   4.9852%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n641-k35 ---
+Costo Óptimo:   63,684.00
+Costo Actual:   67,443.00
+Gap (Desvío):   5.9026%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n655-k131 ---
+Costo Óptimo:   106,780.00
+Costo Actual:   107,822.00
+Gap (Desvío):   0.9758%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n670-k130 ---
+Costo Óptimo:   146,332.00
+Costo Actual:   154,022.00
+Gap (Desvío):   5.2552%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n685-k75 ---
+Costo Óptimo:   68,205.00
+Costo Actual:   72,223.00
+Gap (Desvío):   5.8911%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n701-k44 ---
+Costo Óptimo:   81,923.00
+Costo Actual:   86,314.00
+Gap (Desvío):   5.3599%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n716-k35 ---
+Costo Óptimo:   43,373.00
+Costo Actual:   45,679.00
+Gap (Desvío):   5.3167%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n733-k159 ---
+Costo Óptimo:   136,187.00
+Costo Actual:   142,117.00
+Gap (Desvío):   4.3543%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n749-k98 ---
+Costo Óptimo:   77,269.00
+Costo Actual:   81,621.00
+Gap (Desvío):   5.6323%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n766-k71 ---
+Costo Óptimo:   114,417.00
+Costo Actual:   121,540.00
+Gap (Desvío):   6.2255%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n783-k48 ---
+Costo Óptimo:   72,386.00
+Costo Actual:   77,152.00
+Gap (Desvío):   6.5841%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n801-k40 ---
+Costo Óptimo:   73,311.00
+Costo Actual:   77,027.00
+Gap (Desvío):   5.0688%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n819-k171 ---
+Costo Óptimo:   158,121.00
+Costo Actual:   164,236.00
+Gap (Desvío):   3.8673%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n837-k142 ---
+Costo Óptimo:   193,737.00
+Costo Actual:   201,196.00
+Gap (Desvío):   3.8501%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n856-k95 ---
+Costo Óptimo:   88,965.00
+Costo Actual:   91,414.00
+Gap (Desvío):   2.7528%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n876-k59 ---
+Costo Óptimo:   99,299.00
+Costo Actual:   103,432.00
+Gap (Desvío):   4.1622%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n895-k37 ---
+Costo Óptimo:   53,860.00
+Costo Actual:   58,258.00
+Gap (Desvío):   8.1656%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n916-k207 ---
+Costo Óptimo:   329,179.00
+Costo Actual:   341,131.00
+Gap (Desvío):   3.6309%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n936-k151 ---
+Costo Óptimo:   132,715.00
+Costo Actual:   143,012.00
+Gap (Desvío):   7.7587%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: X-n957-k87 ---
+Costo Óptimo:   85,465.00
+Costo Actual:   88,872.00
+Gap (Desvío):   3.9864%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: X-n979-k58 ---
+Costo Óptimo:   118,976.00
+Costo Actual:   124,069.00
+Gap (Desvío):   4.2807%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+
+>> Resumen Carpeta X: 100 instancias | Gap Promedio = 4.2162%
+
+========================================
+ RESUMEN GLOBAL
+========================================
+Total de comparaciones realizadas: 120
+Gap Promedio Global: 4.3088%
+========================================
