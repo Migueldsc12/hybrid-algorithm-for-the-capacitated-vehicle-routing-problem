@@ -13,6 +13,7 @@ import (
 	"github.com/Migueldsc12/Tesis/internal/algorithms/principal"
 	"github.com/Migueldsc12/Tesis/internal/core"
 	"github.com/Migueldsc12/Tesis/internal/io"
+	"github.com/Migueldsc12/Tesis/internal/spatialGrid"
 )
 
 func main() {
@@ -117,6 +118,44 @@ func main() {
 	elapsedGB := time.Since(startGB)
 
 	fmt.Printf("✅ Golden Ball completado en %s\n", elapsedGB)
+
+	// =====================================================================
+	// PASO 5: OPTIMIZACIÓN FINAL CON PROLOG
+	// =====================================================================
+	fmt.Println("\n══════════════════════════════════════════════════")
+	fmt.Println("  PASO 5: OPTIMIZACIÓN CON PROLOG")
+	fmt.Println("══════════════════════════════════════════════════")
+
+	spatial := spatialGrid.NewSpatialGrid(instance)
+	spatial.IndexRoutes(bestSolution)
+	zones := spatial.DetectConflictZones(10)
+	fmt.Printf("Se detectaron %d zonas de conflicto\n", len(zones))
+
+	for idx, zone := range zones {
+		filename := fmt.Sprintf("zone_%d.pl", idx+1)
+		if err := spatialGrid.ExportToProlog(zone, filename, instance.Capacity); err != nil {
+			fmt.Fprintf(os.Stderr, "Error exportando zona a Prolog: %v\n", err)
+			continue
+		}
+
+		prologScript := "../../internal/prolog/optimizer.pl"
+		prologData := filepath.Join("../../internal/prolog/data", filename)
+		output, err := spatialGrid.SolveWithProlog(prologScript, prologData)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Error ejecutando Prolog en %s: %v\n", filename, err)
+			continue
+		}
+
+		fmt.Printf("Zona %d - salida Prolog: %s\n", idx+1, output)
+		if err := spatialGrid.ApplyPrologSolution(output, zone); err != nil {
+			fmt.Fprintf(os.Stderr, "Error aplicando solución Prolog: %v\n", err)
+			continue
+		}
+	}
+
+	postPrologCost := calculateTotalCost(bestSolution)
+	fmt.Printf("✅ Costo después de Prolog: %.4f\n", postPrologCost)
+	printSolution("Solución después de Prolog", bestSolution, postPrologCost)
 
 	// =====================================================================
 	// RESULTADO FINAL
