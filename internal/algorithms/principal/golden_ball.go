@@ -321,15 +321,29 @@ func perturbSolution(routes []*core.Route) {
 // ============================================================================
 
 func playMatch(t1, t2 *Team) {
+	// IGB: Solo el 50% superior de cada equipo (titulares) participa.
+	// Ordenar por Quality ascendente para tener a los mejores primero.
+	sort.Slice(t1.Players, func(i, j int) bool {
+		return t1.Players[i].Quality < t1.Players[j].Quality
+	})
+	sort.Slice(t2.Players, func(i, j int) bool {
+		return t2.Players[i].Quality < t2.Players[j].Quality
+	})
+
+	// ceil(n/2) → redondeo hacia arriba
+	starters1 := (len(t1.Players) + 1) / 2
+	starters2 := (len(t2.Players) + 1) / 2
+
+	// Número de duelos directos limitado por el equipo con menos titulares
+	duels := starters1
+	if starters2 < duels {
+		duels = starters2
+	}
+
 	goalsTeam1 := 0
 	goalsTeam2 := 0
 
-	// Alineamos a los jugadores
-	size := len(t1.Players)
-	if len(t2.Players) < size { size = len(t2.Players) }
-
-	for i := 0; i < size; i++ {
-		// Menor costo
+	for i := 0; i < duels; i++ {
 		if t1.Players[i].Quality < t2.Players[i].Quality {
 			goalsTeam1++
 		} else if t2.Players[i].Quality < t1.Players[i].Quality {
@@ -337,64 +351,112 @@ func playMatch(t1, t2 *Team) {
 		}
 	}
 
-	// El equipo con más duelos ganados gana el partido
 	if goalsTeam1 > goalsTeam2 {
 		t1.MatchWins += 3
-		fmt.Printf("   ⚽ Partido: Equipo %d (%d) vs Equipo %d (%d) -> Ganador: Equipo %d\n", t1.ID, goalsTeam1, t2.ID, goalsTeam2, t1.ID)
+		fmt.Printf("   ⚽ Partido (IGB %d titulares): Equipo %d (%d goles) vs Equipo %d (%d goles) -> Ganador: Equipo %d\n", duels, t1.ID, goalsTeam1, t2.ID, goalsTeam2, t1.ID)
 	} else if goalsTeam2 > goalsTeam1 {
 		t2.MatchWins += 3
-		fmt.Printf("   ⚽ Partido: Equipo %d (%d) vs Equipo %d (%d) -> Ganador: Equipo %d\n", t1.ID, goalsTeam1, t2.ID, goalsTeam2, t2.ID)
+		fmt.Printf("   ⚽ Partido (IGB %d titulares): Equipo %d (%d goles) vs Equipo %d (%d goles) -> Ganador: Equipo %d\n", duels, t1.ID, goalsTeam1, t2.ID, goalsTeam2, t2.ID)
 	} else {
 		t1.MatchWins += 1
 		t2.MatchWins += 1
-		fmt.Printf("   ⚽ Partido: Equipo %d (%d) vs Equipo %d (%d) -> Empate\n", t1.ID, goalsTeam1, t2.ID, goalsTeam2)
+		fmt.Printf("   ⚽ Partido (IGB %d titulares): Equipo %d (%d goles) vs Equipo %d (%d goles) -> Empate\n", duels, t1.ID, goalsTeam1, t2.ID, goalsTeam2)
 	}
 }
 
 func ExecuteTransfers(teams []*Team) {
-	// Ordenamos la tabla de posiciones por Puntos y luego Calidad
+	// IGB: Mercado dinámico entre los 4 equipos para maximizar diversidad genética.
 	leaderboard := make([]*Team, len(teams))
 	copy(leaderboard, teams)
 
 	sort.Slice(leaderboard, func(i, j int) bool {
 		if leaderboard[i].MatchWins != leaderboard[j].MatchWins {
-			return leaderboard[i].MatchWins > leaderboard[j].MatchWins // Más puntos primero
+			return leaderboard[i].MatchWins > leaderboard[j].MatchWins
 		}
-		return leaderboard[i].Quality < leaderboard[j].Quality // Menor costo desempata
+		return leaderboard[i].Quality < leaderboard[j].Quality
 	})
 
-	bestTeam := leaderboard[0]
-	worstTeam := leaderboard[len(leaderboard)-1]
+	bestTeam    := leaderboard[0]
+	secondBest  := leaderboard[1]
+	secondWorst := leaderboard[2]
+	worstTeam   := leaderboard[3]
 
+	fmt.Println("📊 Leaderboard IGB:")
+	for rank, t := range leaderboard {
+		fmt.Printf("   [%d] Equipo %d: %d pts | Q: %.2f\n", rank+1, t.ID, t.MatchWins, t.Quality)
+	}
+
+	// --- INTERCAMBIO 1 (Extremos): mejor del peor ↔ peor del mejor ---
 	starOfWorst := GetBestPlayer(worstTeam)
 	worstOfBest := GetWorstPlayer(bestTeam)
 
-	if starOfWorst == nil || worstOfBest == nil { return }
+	if starOfWorst != nil && worstOfBest != nil {
+		fmt.Printf("🔄 TRANSFERENCIA 1 (Extremos): Equipo %d ↔ Equipo %d\n", bestTeam.ID, worstTeam.ID)
+		fmt.Printf("   Equipo %d recibe estrella rival (Q: %.2f)\n", bestTeam.ID, starOfWorst.Quality)
+		fmt.Printf("   Equipo %d recibe peor del líder (Q: %.2f)\n", worstTeam.ID, worstOfBest.Quality)
 
-	fmt.Printf("🔄 TRANSFERENCIA: Equipo Mejor (%d) ↔ Equipo Peor (%d)\n", bestTeam.ID, worstTeam.ID)
-	fmt.Printf("   El Equipo %d recibe a la estrella rival (Q: %.2f)\n", bestTeam.ID, starOfWorst.Quality)
-	fmt.Printf("   El Equipo %d recibe al peor del campeón (Q: %.2f)\n", worstTeam.ID, worstOfBest.Quality)
+		// Capturamos los IDs antes del intercambio para usar como clave en replacePlayerInTeam
+		starID  := starOfWorst.ID
+		worstID := worstOfBest.ID
 
-	// Intercambio Físico con DeepCopy para evitar referencias compartidas
-	// Creamos clones para el intercambio
-	
-	newPlayerForBestTeam := &Player{
-		ID: worstOfBest.ID,
-		Routes: deepCopyRoutes(starOfWorst.Routes),
-		Quality: starOfWorst.Quality,
-		Team: bestTeam,
+		newForBest := &Player{
+			ID:      worstID,
+			Routes:  deepCopyRoutes(starOfWorst.Routes),
+			Quality: starOfWorst.Quality,
+			Team:    bestTeam,
+		}
+		newForWorst := &Player{
+			ID:      starID,
+			Routes:  deepCopyRoutes(worstOfBest.Routes),
+			Quality: worstOfBest.Quality,
+			Team:    worstTeam,
+		}
+
+		replacePlayerInTeam(bestTeam, worstID, newForBest)
+		replacePlayerInTeam(worstTeam, starID, newForWorst)
 	}
 
-	newPlayerForWorstTeam := &Player{
-		ID: starOfWorst.ID,
-		Routes: deepCopyRoutes(worstOfBest.Routes),
-		Quality: worstOfBest.Quality,
-		Team: worstTeam,
+	// --- INTERCAMBIO 2 (Intermedios): 2º mejor del 2º peor ↔ 2º peor del 2º mejor ---
+	// Los Players ya están ordenados por UpdateCaptain (mejor primero), así que:
+	//   Players[1]       = 2º mejor
+	//   Players[len-2]   = 2º peor
+	if len(secondBest.Players) >= 2 && len(secondWorst.Players) >= 2 {
+		secondStarOfSecondWorst := secondWorst.Players[1]
+		secondWorstOfSecondBest := secondBest.Players[len(secondBest.Players)-2]
+
+		fmt.Printf("🔄 TRANSFERENCIA 2 (Intermedios): Equipo %d ↔ Equipo %d\n", secondBest.ID, secondWorst.ID)
+		fmt.Printf("   Equipo %d recibe 2º estrella rival (Q: %.2f)\n", secondBest.ID, secondStarOfSecondWorst.Quality)
+		fmt.Printf("   Equipo %d recibe 2º peor del rival (Q: %.2f)\n", secondWorst.ID, secondWorstOfSecondBest.Quality)
+
+		starID2  := secondStarOfSecondWorst.ID
+		worstID2 := secondWorstOfSecondBest.ID
+
+		newForSecondBest := &Player{
+			ID:      worstID2,
+			Routes:  deepCopyRoutes(secondStarOfSecondWorst.Routes),
+			Quality: secondStarOfSecondWorst.Quality,
+			Team:    secondBest,
+		}
+		newForSecondWorst := &Player{
+			ID:      starID2,
+			Routes:  deepCopyRoutes(secondWorstOfSecondBest.Routes),
+			Quality: secondWorstOfSecondBest.Quality,
+			Team:    secondWorst,
+		}
+
+		replacePlayerInTeam(secondBest, worstID2, newForSecondBest)
+		replacePlayerInTeam(secondWorst, starID2, newForSecondWorst)
+	} else {
+		fmt.Println("⚠️  TRANSFERENCIA 2 omitida: algún equipo intermedio tiene menos de 2 jugadores.")
 	}
 
-	// Reemplazamos en los slices
-	replacePlayerInTeam(bestTeam, worstOfBest.ID, newPlayerForBestTeam)
-	replacePlayerInTeam(worstTeam, starOfWorst.ID, newPlayerForWorstTeam)
+	// Recalcular el capitán y la calidad de todos los equipos tras los cambios.
+	// Necesario porque replacePlayerInTeam modifica el slice pero no actualiza
+	// el puntero Team.Captain, y calculateSeasonStats + TrainPlayer dependen de él.
+	for _, t := range teams {
+		UpdateCaptain(t)
+		UpdateTeamQuality(t)
+	}
 }
 
 // ============================================================================
