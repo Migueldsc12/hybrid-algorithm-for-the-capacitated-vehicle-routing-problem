@@ -14,12 +14,6 @@ for dir in "$TARGET_DIR"/*/; do
   # Remover el trailing slash para obtener el nombre base correctamente
   dir=${dir%/}
   dirname=$(basename "$dir")
-  
-  # Omitir AGS y DIMACS
-  if [ "$dirname" = "AGS" ] || [ "$dirname" = "DIMACS" ]; then
-    echo "Omitiendo directorio: $dirname"
-    continue
-  fi
 
   echo "========================================"
   echo "Procesando directorio: $dirname"
@@ -27,7 +21,7 @@ for dir in "$TARGET_DIR"/*/; do
   
   # Iterar sobre los archivos en el directorio
   for file in "$dir"/*; do
-    if [ -f "$file" ]; then
+    if [ -f "$file" ] && [ "${file##*.}" = "vrp" ]; then
       echo "  -> Ejecutando algoritmo para $file"
       # Ejecutar el main pasándole la instancia como argumento
       go run cmd/solver/main.go "$file"
