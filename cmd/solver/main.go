@@ -193,19 +193,21 @@ func main() {
 			continue
 		}
 
-		if err := spatialGrid.ApplyPrologSolution(output, zone, bestSolution, instance.Capacity); err != nil {
+		rollback, err := spatialGrid.ApplyPrologSolution(output, zone, bestSolution, instance.Capacity)
+		if err != nil {
 			fmt.Fprintf(os.Stderr, "  ⚠️  Zona %d: error aplicando — %v\n", idx+1, err)
 			continue
 		}
 
 		costAfter := calculateTotalCost(bestSolution)
 		delta := costBefore - costAfter
-		zonesApplied++
 
 		if delta > 0.01 {
 			fmt.Printf("  ✅ Zona %d: %.2f → %.2f (mejora: %.2f)\n", idx+1, costBefore, costAfter, delta)
+			zonesApplied++
 		} else {
-			fmt.Printf("  ── Zona %d: sin mejora significativa\n", idx+1)
+			rollback() // Deshacer cambios si empeora el costo
+			fmt.Printf("  ── Zona %d: revertido, delta: %.2f (solución de boundaries subóptima)\n", idx+1, delta)
 		}
 	}
 

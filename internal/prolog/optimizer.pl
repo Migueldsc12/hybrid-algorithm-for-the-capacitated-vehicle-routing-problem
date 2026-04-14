@@ -87,13 +87,19 @@ two_opt_improve(Route, BestRoute, BestCost) :-
     two_opt_loop(Route, InitCost, BestRoute, BestCost, 0).
 
 two_opt_loop(Route, Cost, BestRoute, BestCost, Iter) :-
-    (   two_opt_step(Route, Cost, NewRoute, NewCost)
-    ->  NextIter is Iter + 1,
-        log('  [Prolog] 2-opt iteración ~w: ~2f → ~2f~n', [NextIter, Cost, NewCost]),
-        two_opt_loop(NewRoute, NewCost, BestRoute, BestCost, NextIter)
-    ;   BestRoute = Route,
+    MaxIter = 20,
+    (   Iter >= MaxIter
+    ->  BestRoute = Route,
         BestCost = Cost,
-        log('  [Prolog] 2-opt: convergió tras ~w iteraciones, costo final = ~2f~n', [Iter, Cost])
+        log('  [Prolog] 2-opt: límite de ~w iteraciones alcanzado, costo = ~2f~n', [MaxIter, Cost])
+    ;   (   two_opt_step(Route, Cost, NewRoute, NewCost)
+        ->  NextIter is Iter + 1,
+            log('  [Prolog] 2-opt iteración ~w: ~2f → ~2f~n', [NextIter, Cost, NewCost]),
+            two_opt_loop(NewRoute, NewCost, BestRoute, BestCost, NextIter)
+        ;   BestRoute = Route,
+            BestCost = Cost,
+            log('  [Prolog] 2-opt: convergió tras ~w iteraciones, costo final = ~2f~n', [Iter, Cost])
+        )
     ).
 
 % Busca el primer swap 2-opt que mejore el costo. First-improvement.
@@ -123,61 +129,14 @@ two_opt_swap(Route, I, J, NewRoute) :-
     append(Prefix, RevSeg, Temp),
     append(Temp, Suffix, NewRoute).
 
-% ── Or-opt local ──
-% Mueve segmentos de 1, 2 o 3 nodos a mejor posición.
-
-or_opt_improve(Route, BestRoute, BestCost) :-
-    route_cost(Route, InitCost),
-    log('  [Prolog] Or-opt: costo inicial = ~2f~n', [InitCost]),
-    or_opt_loop(Route, InitCost, BestRoute, BestCost, 0).
-
-or_opt_loop(Route, Cost, BestRoute, BestCost, Iter) :-
-    (   or_opt_step(Route, Cost, NewRoute, NewCost)
-    ->  NextIter is Iter + 1,
-        log('  [Prolog] Or-opt iteración ~w: ~2f → ~2f~n', [NextIter, Cost, NewCost]),
-        or_opt_loop(NewRoute, NewCost, BestRoute, BestCost, NextIter)
-    ;   BestRoute = Route,
-        BestCost = Cost,
-        log('  [Prolog] Or-opt: convergió tras ~w iteraciones, costo final = ~2f~n', [Iter, Cost])
-    ).
-
-or_opt_step(Route, Cost, NewRoute, NewCost) :-
-    length(Route, Len),
-    Len >= 4,
-    member(SegSize, [1, 2, 3]),
-    MaxI is Len - SegSize,
-    between(1, MaxI, I),
-    % Extraer segmento
-    length(Prefix, I),
-    append(Prefix, Rest, Route),
-    length(Seg, SegSize),
-    append(Seg, Suffix, Rest),
-    append(Prefix, Suffix, WithoutSeg),
-    % Reinsertar en otra posición
-    length(WithoutSeg, WLen),
-    MaxJ is WLen - 1,
-    between(1, MaxJ, J),
-    J \= I,
-    length(Pre2, J),
-    append(Pre2, Suf2, WithoutSeg),
-    append(Pre2, Seg, Temp),
-    append(Temp, Suf2, Candidate),
-    route_cost(Candidate, CandCost),
-    CandCost < Cost - 0.001,
-    !,
-    NewRoute = Candidate,
-    NewCost = CandCost.
-
 % ── Pipeline completo de optimización ──
-% Multi-start NN → 2-opt → or-opt
+% Multi-start NN → 2-opt
 optimize_zone(BestRoute, BestCost) :-
     log('  [Prolog] ══ Iniciando pipeline de optimización ══~n'),
     multi_nn_route(NNRoute, NNCost),
     log('  [Prolog] ── Fase 1 completada (NN): costo = ~2f ──~n', [NNCost]),
-    two_opt_improve(NNRoute, Route2, TwoOptCost),
-    log('  [Prolog] ── Fase 2 completada (2-opt): costo = ~2f ──~n', [TwoOptCost]),
-    or_opt_improve(Route2, BestRoute, BestCost),
-    log('  [Prolog] ── Fase 3 completada (Or-opt): costo = ~2f ──~n', [BestCost]),
+    two_opt_improve(NNRoute, BestRoute, BestCost),
+    log('  [Prolog] ── Fase 2 completada (2-opt): costo = ~2f ──~n', [BestCost]),
     Improvement is NNCost - BestCost,
     log('  [Prolog] ══ Pipeline finalizado: ~2f → ~2f (mejora: ~2f) ══~n', [NNCost, BestCost, Improvement]).
 
