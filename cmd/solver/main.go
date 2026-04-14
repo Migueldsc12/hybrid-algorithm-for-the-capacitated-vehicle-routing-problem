@@ -138,36 +138,60 @@ func main() {
 	fmt.Println("  PASO 5: OPTIMIZACIÓN CON PROLOG")
 	fmt.Println("══════════════════════════════════════════════════")
 
+	startProlog := time.Now()
+	prePrologCost := calculateTotalCost(bestSolution)
+
 	spatial := spatialGrid.NewSpatialGrid(instance)
 	spatial.IndexRoutes(bestSolution)
 	zones := spatial.DetectConflictZones(10)
 	fmt.Printf("Se detectaron %d zonas de conflicto\n", len(zones))
 
+	prologScript := spatialGrid.PrologScriptPath()
+	zonesApplied := 0
+
 	for idx, zone := range zones {
 		filename := fmt.Sprintf("zone_%d.pl", idx+1)
 		if err := spatialGrid.ExportToProlog(zone, filename, instance.Capacity); err != nil {
-			fmt.Fprintf(os.Stderr, "Error exportando zona a Prolog: %v\n", err)
+			fmt.Fprintf(os.Stderr, "  ⚠️  Zona %d: error exportando — %v\n", idx+1, err)
 			continue
 		}
 
-		prologScript := "../../internal/prolog/optimizer.pl"
-		prologData := filepath.Join("../../internal/prolog/data", filename)
+		prologData := filepath.Join(spatialGrid.PrologDataDir(), filename)
+		costBefore := calculateTotalCost(bestSolution)
+
 		output, err := spatialGrid.SolveWithProlog(prologScript, prologData)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "Error ejecutando Prolog en %s: %v\n", filename, err)
+			fmt.Fprintf(os.Stderr, "  ⚠️  Zona %d: error Prolog — %v\n", idx+1, err)
 			continue
 		}
 
-		fmt.Printf("Zona %d - salida Prolog: %s\n", idx+1, output)
-		if err := spatialGrid.ApplyPrologSolution(output, zone); err != nil {
-			fmt.Fprintf(os.Stderr, "Error aplicando solución Prolog: %v\n", err)
+		if err := spatialGrid.ApplyPrologSolution(output, zone, bestSolution, instance.Capacity); err != nil {
+			fmt.Fprintf(os.Stderr, "  ⚠️  Zona %d: error aplicando — %v\n", idx+1, err)
 			continue
+		}
+
+		costAfter := calculateTotalCost(bestSolution)
+		delta := costBefore - costAfter
+		zonesApplied++
+
+		if delta > 0.01 {
+			fmt.Printf("  ✅ Zona %d: %.2f → %.2f (mejora: %.2f)\n", idx+1, costBefore, costAfter, delta)
+		} else {
+			fmt.Printf("  ── Zona %d: sin mejora significativa\n", idx+1)
 		}
 	}
 
+	elapsedProlog := time.Since(startProlog)
 	postPrologCost := calculateTotalCost(bestSolution)
-	fmt.Printf("✅ Costo después de Prolog: %.4f\n", postPrologCost)
-	printSolution("Solución después de Prolog", bestSolution, postPrologCost)
+	prologImprovement := prePrologCost - postPrologCost
+	prologImprovementPct := 0.0
+	if prePrologCost > 0 {
+		prologImprovementPct = (prologImprovement / prePrologCost) * 100
+	}
+
+	fmt.Printf("✅ Prolog completado en %s\n", elapsedProlog)
+	fmt.Printf("   Zonas aplicadas: %d/%d | Costo: %.4f → %.4f (%.2f%% mejora)\n",
+		zonesApplied, len(zones), prePrologCost, postPrologCost, prologImprovementPct)
 
 	// =====================================================================
 	// RESULTADO FINAL
@@ -185,6 +209,7 @@ func main() {
 	fmt.Printf("  Generación inicial:  %s\n", elapsedGen)
 	fmt.Printf("  Scatter Search:      %s\n", elapsedSS)
 	fmt.Printf("  Golden Ball:         %s\n", elapsedGB)
+	fmt.Printf("  Prolog:              %s\n", elapsedProlog)
 	fmt.Printf("  Total:               %s\n", totalElapsed)
 
 	// Comparación con Christofides

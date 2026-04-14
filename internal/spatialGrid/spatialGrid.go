@@ -128,6 +128,9 @@ func Intersect(p1, q1, p2, q2 *core.Location) bool {
 
 func (sg *SpatialGrid) DetectConflictZones(limitZones int) []ConflictZone {
 	var zones []ConflictZone
+	
+	// Track which node pairs have already been used as conflict seeds to avoid
+	usedSeeds := make(map[[2]int]bool)
 
 	for r := 0; r < sg.NumRows; r++ {
 		for c := 0; c < sg.NumCols; c++ {
@@ -148,10 +151,23 @@ func (sg *SpatialGrid) DetectConflictZones(limitZones int) []ConflictZone {
 						continue
 					}
 
+					// Skip if we already used this pair as a crossing seed
+					idA, idB := nodeA.Location.ID, nodeB.Location.ID
+					if idA > idB {
+						idA, idB = idB, idA
+					}
+					seedKey := [2]int{idA, idB}
+					if usedSeeds[seedKey] {
+						continue
+					}
+
 					// If the edges intersect, we add the involved nodes to the conflict zone
 					if intersect(nodeA.Location, nodeA.Next.Location, nodeB.Location, nodeB.Next.Location) {
+						usedSeeds[seedKey] = true
 						zone := sg.getVicinity(nodeA, nodeB, 10)
-						zones = append(zones, zone)
+						if len(zone.Nodes) >= 3 {
+							zones = append(zones, zone)
+						}
 						if len(zones) >= limitZones {
 							return zones
 						}
