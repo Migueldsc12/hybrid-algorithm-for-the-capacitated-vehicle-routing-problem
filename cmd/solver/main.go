@@ -13,6 +13,7 @@ import (
 	"github.com/Migueldsc12/Tesis/internal/algorithms/principal"
 	"github.com/Migueldsc12/Tesis/internal/core"
 	"github.com/Migueldsc12/Tesis/internal/io"
+	"github.com/Migueldsc12/Tesis/internal/operators"
 	"github.com/Migueldsc12/Tesis/internal/spatialGrid"
 )
 
@@ -132,6 +133,33 @@ func main() {
 	fmt.Printf("✅ Golden Ball completado en %s\n", elapsedGB)
 
 	// =====================================================================
+	// PASO 4.5: REFINAMIENTO 3-OPT (Intra-ruta)
+	// =====================================================================
+	fmt.Println("\n══════════════════════════════════════════════════")
+	fmt.Println("  PASO 4.5: REFINAMIENTO 3-OPT")
+	fmt.Println("══════════════════════════════════════════════════")
+
+	startThreeOpt := time.Now()
+	preThreeOptCost := calculateTotalCost(bestSolution)
+
+	for i, route := range bestSolution {
+		costBefore := route.TotalDistance()
+		operators.ThreeOpt(route, distMatrix)
+		costAfter := route.TotalDistance()
+		delta := costBefore - costAfter
+		if delta > 0.01 {
+			fmt.Printf("  ✅ Ruta %d: %.2f → %.2f (mejora: %.2f)\n", i+1, costBefore, costAfter, delta)
+		}
+	}
+
+	elapsedThreeOpt := time.Since(startThreeOpt)
+	postThreeOptCost := calculateTotalCost(bestSolution)
+	threeOptImprovement := ((preThreeOptCost - postThreeOptCost) / preThreeOptCost) * 100
+
+	fmt.Printf("✅ 3-opt completado en %s\n", elapsedThreeOpt)
+	fmt.Printf("   Costo: %.4f → %.4f (%.2f%% mejora)\n", preThreeOptCost, postThreeOptCost, threeOptImprovement)
+
+	// =====================================================================
 	// PASO 5: OPTIMIZACIÓN FINAL CON PROLOG
 	// =====================================================================
 	fmt.Println("\n══════════════════════════════════════════════════")
@@ -209,6 +237,7 @@ func main() {
 	fmt.Printf("  Generación inicial:  %s\n", elapsedGen)
 	fmt.Printf("  Scatter Search:      %s\n", elapsedSS)
 	fmt.Printf("  Golden Ball:         %s\n", elapsedGB)
+	fmt.Printf("  3-opt:               %s\n", elapsedThreeOpt)
 	fmt.Printf("  Prolog:              %s\n", elapsedProlog)
 	fmt.Printf("  Total:               %s\n", totalElapsed)
 
