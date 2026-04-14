@@ -20,7 +20,7 @@ import (
 func main() {
 	// ── Parámetros de línea de comandos ──
 	numSolutions := flag.Int("n", 50, "Número de soluciones iniciales a generar")
-	ssIterations := flag.Int("k", 20, "Número máximo de iteraciones del Scatter Search")
+	ssIterations := flag.Int("k", 50, "Número máximo de iteraciones del Scatter Search")
 	gbSeasons := flag.Int("s", 50, "Número máximo de temporadas del Golden Ball")
 	flag.Parse()
 

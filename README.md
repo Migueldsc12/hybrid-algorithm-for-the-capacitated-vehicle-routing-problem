@@ -27,7 +27,7 @@ Ejecutar una instancia:
 
 Ejemplo:
 
-`go run cmd/solver/main.go -n 50 -k 20 -s 50 data/instances/A/A-n33-k5.vrp`
+`go run cmd/solver/main.go -n 50 -k 50 -s 50 data/instances/A/A-n33-k5.vrp`
 
 Opciones:
 
