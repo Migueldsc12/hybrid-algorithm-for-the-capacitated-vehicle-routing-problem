@@ -45,7 +45,7 @@ func GoldenBall(initialSolutions [][]*core.Route, inst *core.CVRPInstance, maxSe
 	fmt.Println("=== ⚽ INICIO DE TEMPORADA GOLDEN BALL ⚽ ===")
 
 	// 1. Inicialización de Equipos
-	teams := initializeTeams(initialSolutions)
+	teams := initializeTeams(initialSolutions, inst.GetDistanceMatrix())
 	
 	// Variables de Estado Global
 	var globalBestRoutes []*core.Route
@@ -104,6 +104,7 @@ func GoldenBall(initialSolutions [][]*core.Route, inst *core.CVRPInstance, maxSe
 // ============================================================================
 
 func ExecuteSeason(teams []*Team, inst *core.CVRPInstance, seasonNum int) {
+	dist := inst.GetDistanceMatrix()
 
 	fmt.Printf("\n--- 📆 Temporada %d ---\n", seasonNum+1)
 
@@ -152,7 +153,7 @@ func ExecuteSeason(teams []*Team, inst *core.CVRPInstance, seasonNum int) {
 				}
 
 				// Actualizar métricas del jugador
-				UpdatePlayerQuality(player)
+				UpdatePlayerQuality(player, dist)
 
 				// Mostrar detalle del jugador
 				if player.Quality < oldQ-0.001 {
@@ -496,7 +497,7 @@ func isStagnated(prev, curr SeasonStats) bool {
 // UTILIDADES Y AYUDANTES
 // ============================================================================
 
-func initializeTeams(solutions [][]*core.Route) []*Team {
+func initializeTeams(solutions [][]*core.Route, distMatrix [][]float64) []*Team {
 	numTeams := 4
 	teams := make([]*Team, numTeams)
 	for i := 0; i < numTeams; i++ {
@@ -512,7 +513,7 @@ func initializeTeams(solutions [][]*core.Route) []*Team {
 			Routes: deepCopyRoutes(r),
 			Team:   teams[teamIdx],
 		}
-		UpdatePlayerQuality(p)
+		UpdatePlayerQuality(p, distMatrix)
 		teams[teamIdx].Players = append(teams[teamIdx].Players, p)
 	}
 
@@ -524,12 +525,8 @@ func initializeTeams(solutions [][]*core.Route) []*Team {
 	return teams
 }
 
-func UpdatePlayerQuality(player *Player) {
-	totalDist := 0.0
-	for _, r := range player.Routes {
-		totalDist += r.TotalDistance()
-	}
-	player.Quality = totalDist
+func UpdatePlayerQuality(player *Player, distMatrix [][]float64) {
+	player.Quality = core.TotalCost(player.Routes, distMatrix)
 }
 
 func UpdateCaptain(t *Team) {

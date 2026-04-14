@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"fmt"
-	"math"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -36,7 +35,16 @@ func PrologScriptPath() string {
 // ExportToProlog exporta una zona de conflicto a un archivo .pl que el
 // optimizador de Prolog puede cargar. Filtra el depósito (ID=0) ya que
 // Prolog solo re-optimiza nodos clientes.
-func ExportToProlog(zone ConflictZone, filename string, maxCap int) error {
+func distanceForProlog(a, b core.Location, distMatrix [][]float64) float64 {
+	if distMatrix != nil &&
+		a.ID >= 0 && a.ID < len(distMatrix) &&
+		b.ID >= 0 && b.ID < len(distMatrix[a.ID]) {
+		return distMatrix[a.ID][b.ID]
+	}
+	return a.Distance(b)
+}
+
+func ExportToProlog(zone ConflictZone, filename string, maxCap int, distMatrix [][]float64) error {
 	dataDir := PrologDataDir()
 	if err := os.MkdirAll(dataDir, 0755); err != nil {
 		return fmt.Errorf("no se pudo crear directorio %s: %w", dataDir, err)
@@ -67,16 +75,15 @@ func ExportToProlog(zone ConflictZone, filename string, maxCap int) error {
 	fmt.Fprintln(f, "% Auto-generated — do not edit manually")
 	fmt.Fprintln(f)
 
-	// Matriz de distancias entre todos los nodos clientes de la zona
+	// Distancias entre nodos clientes de la zona.
+	// Preferimos la matriz de la instancia (si fue precalculada o explícita),
+	// y usamos distancia euclidiana solo como fallback seguro.
 	for _, n1 := range clientNodes {
 		for _, n2 := range clientNodes {
 			if n1.Location.ID == n2.Location.ID {
 				continue
 			}
-			dist := math.Sqrt(
-				math.Pow(n1.Location.X-n2.Location.X, 2) +
-					math.Pow(n1.Location.Y-n2.Location.Y, 2),
-			)
+			dist := distanceForProlog(n1.Location, n2.Location, distMatrix)
 			fmt.Fprintf(f, "dist(%d, %d, %.2f).\n", n1.Location.ID, n2.Location.ID, dist)
 		}
 	}
@@ -258,7 +265,7 @@ func ApplyPrologSolution(output string, zone ConflictZone, routes []*core.Route,
 
 	restoreAndFail := func(msg string) (func(), error) {
 		rollback()
-		return func() {}, fmt.Errorf(msg)
+		return func() {}, fmt.Errorf("%s", msg)
 	}
 
 	// 4. Re-enlazar internos

@@ -23,6 +23,11 @@ type Individual struct {
 	Cost   float64
 }
 
+func costKey(cost float64) int64 {
+	const precision = 10000.0
+	return int64(math.Round(cost * precision))
+}
+
 // ScatterSearch implementa el algoritmo canónico
 func ScatterSearch(locations []core.Location, capacity int) []*core.Route {
 	
@@ -64,7 +69,7 @@ func ScatterSearch(locations []core.Location, capacity int) []*core.Route {
 					operators.TwoOpt(r, distMatrix)
 				}
 
-				childCost := calculateTotalCost(childRoutes)
+				childCost := calculateTotalCost(childRoutes, distMatrix)
 				
 				// Evitar duplicados exactos en costo
 				if math.Abs(childCost-parentA.Cost) > 0.001 && math.Abs(childCost-parentB.Cost) > 0.001 {
@@ -100,7 +105,7 @@ func generateDiversePool(locs []core.Location, cap int, dist [][]float64) []*Ind
 	pool := []*Individual{}
 	
 	// Usamos un mapa para evitar soluciones idénticas
-	seenCosts := make(map[float64]bool)
+	seenCosts := make(map[int64]bool)
 
 	attempts := 0
 	for len(pool) < PSize && attempts < PSize*5 {
@@ -114,12 +119,13 @@ func generateDiversePool(locs []core.Location, cap int, dist [][]float64) []*Ind
 			operators.TwoOpt(r, dist)
 		}
 		
-		cost := calculateTotalCost(routes)
+		cost := calculateTotalCost(routes, dist)
 
 		// Si es único, lo agregamos
-		if !seenCosts[cost] {
+		key := costKey(cost)
+		if !seenCosts[key] {
 			pool = append(pool, &Individual{Routes: routes, Cost: cost})
-			seenCosts[cost] = true
+			seenCosts[key] = true
 		}
 	}
 	return pool
@@ -264,28 +270,27 @@ func getEdges(routes []*core.Route) map[string]bool {
 }
 
 // Helper para costo
-func calculateTotalCost(routes []*core.Route) float64 {
-	total := 0.0
-	for _, r := range routes {
-		total += r.TotalDistance()
-	}
-	return total
+func calculateTotalCost(routes []*core.Route, distMatrix [][]float64) float64 {
+	return core.TotalCost(routes, distMatrix)
 }
 
 func ScatterSearchPool(
 	initialSolutions [][]*core.Route,
 	locations []core.Location,
+	distMatrix [][]float64,
 	capacity int,
 	maxIterations int,
 ) [][]*core.Route {
 
-	distMatrix := core.BuildDistanceMatrix(locations)
+	if distMatrix == nil {
+		distMatrix = core.BuildDistanceMatrix(locations)
+	}
 
 	fmt.Println("--- ScatterSearchPool: Construyendo pool inicial ---")
 
 	// 1. Convertir soluciones externas a Individuals y mejorarlas
 	pool := make([]*Individual, 0, len(initialSolutions))
-	seenCosts := make(map[float64]bool)
+	seenCosts := make(map[int64]bool)
 
 	for _, routes := range initialSolutions {
 		// Mejora ligera para el pool: solo 2-opt intra-ruta (rápido)
@@ -293,10 +298,11 @@ func ScatterSearchPool(
 			operators.TwoOpt(r, distMatrix)
 		}
 
-		cost := calculateTotalCost(routes)
-		if !seenCosts[cost] {
+		cost := calculateTotalCost(routes, distMatrix)
+		key := costKey(cost)
+		if !seenCosts[key] {
 			pool = append(pool, &Individual{Routes: routes, Cost: cost})
-			seenCosts[cost] = true
+			seenCosts[key] = true
 		}
 	}
 
@@ -328,7 +334,7 @@ func ScatterSearchPool(
 					operators.TwoOpt(r, distMatrix)
 				}
 
-				childCost := calculateTotalCost(childRoutes)
+				childCost := calculateTotalCost(childRoutes, distMatrix)
 
 				// Evitar duplicados exactos
 				if math.Abs(childCost-parentA.Cost) > 0.001 && math.Abs(childCost-parentB.Cost) > 0.001 {

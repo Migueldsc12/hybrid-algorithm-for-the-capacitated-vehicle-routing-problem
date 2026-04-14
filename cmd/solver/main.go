@@ -79,7 +79,7 @@ func main() {
 	for i := 0; i < numChristofides; i++ {
 		christofidesSol := population.Christofidescore(instance.Locations, instance.Capacity, distMatrix)
 		initialSolutions = append(initialSolutions, christofidesSol)
-		cost := calculateTotalCost(christofidesSol)
+		cost := calculateTotalCost(christofidesSol, distMatrix)
 		if bestChristofidesCost == -1 || cost < bestChristofidesCost {
 			bestChristofidesCost = cost
 			bestChristofidesRutas = len(christofidesSol)
@@ -109,13 +109,14 @@ func main() {
 	refinedSolutions := principal.ScatterSearchPool(
 		initialSolutions,
 		instance.Locations,
+		distMatrix,
 		instance.Capacity,
 		*ssIterations,
 	)
 	elapsedSS := time.Since(startSS)
 
 	// Mostrar resumen del Scatter Search
-	bestSSCost := calculateTotalCost(refinedSolutions[0])
+	bestSSCost := calculateTotalCost(refinedSolutions[0], distMatrix)
 	fmt.Printf("✅ Scatter Search completado en %s\n", elapsedSS)
 	fmt.Printf("   Soluciones refinadas: %d | Mejor costo: %.4f\n", len(refinedSolutions), bestSSCost)
 
@@ -140,12 +141,12 @@ func main() {
 	fmt.Println("══════════════════════════════════════════════════")
 
 	startThreeOpt := time.Now()
-	preThreeOptCost := calculateTotalCost(bestSolution)
+	preThreeOptCost := calculateTotalCost(bestSolution, distMatrix)
 
 	for i, route := range bestSolution {
-		costBefore := route.TotalDistance()
+		costBefore := route.TotalDistanceWithMatrix(distMatrix)
 		operators.ThreeOpt(route, distMatrix)
-		costAfter := route.TotalDistance()
+		costAfter := route.TotalDistanceWithMatrix(distMatrix)
 		delta := costBefore - costAfter
 		if delta > 0.01 {
 			fmt.Printf("  ✅ Ruta %d: %.2f → %.2f (mejora: %.2f)\n", i+1, costBefore, costAfter, delta)
@@ -153,7 +154,7 @@ func main() {
 	}
 
 	elapsedThreeOpt := time.Since(startThreeOpt)
-	postThreeOptCost := calculateTotalCost(bestSolution)
+	postThreeOptCost := calculateTotalCost(bestSolution, distMatrix)
 	threeOptImprovement := ((preThreeOptCost - postThreeOptCost) / preThreeOptCost) * 100
 
 	fmt.Printf("✅ 3-opt completado en %s\n", elapsedThreeOpt)
@@ -167,7 +168,7 @@ func main() {
 	fmt.Println("══════════════════════════════════════════════════")
 
 	startProlog := time.Now()
-	prePrologCost := calculateTotalCost(bestSolution)
+	prePrologCost := calculateTotalCost(bestSolution, distMatrix)
 
 	spatial := spatialGrid.NewSpatialGrid(instance)
 	spatial.IndexRoutes(bestSolution)
@@ -179,13 +180,13 @@ func main() {
 
 	for idx, zone := range zones {
 		filename := fmt.Sprintf("zone_%d.pl", idx+1)
-		if err := spatialGrid.ExportToProlog(zone, filename, instance.Capacity); err != nil {
+		if err := spatialGrid.ExportToProlog(zone, filename, instance.Capacity, distMatrix); err != nil {
 			fmt.Fprintf(os.Stderr, "  ⚠️  Zona %d: error exportando — %v\n", idx+1, err)
 			continue
 		}
 
 		prologData := filepath.Join(spatialGrid.PrologDataDir(), filename)
-		costBefore := calculateTotalCost(bestSolution)
+		costBefore := calculateTotalCost(bestSolution, distMatrix)
 
 		output, err := spatialGrid.SolveWithProlog(prologScript, prologData)
 		if err != nil {
@@ -199,7 +200,7 @@ func main() {
 			continue
 		}
 
-		costAfter := calculateTotalCost(bestSolution)
+		costAfter := calculateTotalCost(bestSolution, distMatrix)
 		delta := costBefore - costAfter
 
 		if delta > 0.01 {
@@ -212,7 +213,7 @@ func main() {
 	}
 
 	elapsedProlog := time.Since(startProlog)
-	postPrologCost := calculateTotalCost(bestSolution)
+	postPrologCost := calculateTotalCost(bestSolution, distMatrix)
 	prologImprovement := prePrologCost - postPrologCost
 	prologImprovementPct := 0.0
 	if prePrologCost > 0 {
@@ -230,7 +231,7 @@ func main() {
 	fmt.Println("  🏆 RESULTADO FINAL")
 	fmt.Println("══════════════════════════════════════════════════")
 
-	finalCost := calculateTotalCost(bestSolution)
+	finalCost := calculateTotalCost(bestSolution, distMatrix)
 	printSolution("Mejor Solución Global", bestSolution, finalCost)
 
 	// Resumen de tiempos
@@ -287,12 +288,8 @@ func printSolution(label string, routes []*core.Route, cost float64) {
 	}
 }
 
-func calculateTotalCost(routes []*core.Route) float64 {
-	total := 0.0
-	for _, r := range routes {
-		total += r.TotalDistance()
-	}
-	return total
+func calculateTotalCost(routes []*core.Route, distMatrix [][]float64) float64 {
+	return core.TotalCost(routes, distMatrix)
 }
 
 func saveSolution(instanceName string, routes []*core.Route, cost float64) error {
