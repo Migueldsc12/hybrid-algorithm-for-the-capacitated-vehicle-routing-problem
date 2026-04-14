@@ -15,6 +15,14 @@ for dir in "$TARGET_DIR"/*/; do
   dir=${dir%/}
   dirname=$(basename "$dir")
 
+  # Ignorar la carpeta AGS
+  if [ "$dirname" = "AGS" ]; then
+    echo "========================================"
+    echo "Saltando directorio: $dirname"
+    echo "========================================"
+    continue
+  fi
+
   echo "========================================"
   echo "Procesando directorio: $dirname"
   echo "========================================"
