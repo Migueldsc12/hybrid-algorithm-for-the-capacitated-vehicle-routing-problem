@@ -1,7 +1,109 @@
 ========================================
  REPORTE DE COMPARACIÓN DE SOLUCIONES
- Fecha: Tue Apr 14 02:19:40 -04 2026
+ Fecha: Wed Apr 15 11:04:15 -04 2026
 ========================================
+
+========================================
+Carpeta: AGS
+========================================
+--- Comparando Instancia: Antwerp1 ---
+Costo Óptimo:   477,277.00
+Costo Actual:   503,841.00
+Gap (Desvío):   5.5657%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: Antwerp2 ---
+Costo Óptimo:   291,350.00
+Costo Actual:   322,417.00
+Gap (Desvío):   10.6631%
+🔴 El Gap es alto (> 10%), se recomienda revisar el algoritmo.
+----------------------------------------
+--- Comparando Instancia: Leuven1 ---
+Costo Óptimo:   192,848.00
+Costo Actual:   202,273.00
+Gap (Desvío):   4.8873%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+
+>> Resumen Carpeta AGS: 3 instancias | Gap Promedio = 7.0387%
+
+========================================
+Carpeta: DIMACS
+========================================
+--- Comparando Instancia: Loggi-n1001-k31 ---
+Costo Óptimo:   284,356.00
+Costo Actual:   301,457.00
+Gap (Desvío):   6.0139%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: Loggi-n401-k23 ---
+Costo Óptimo:   336,903.00
+Costo Actual:   348,872.00
+Gap (Desvío):   3.5527%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: Loggi-n501-k24 ---
+Costo Óptimo:   177,176.00
+Costo Actual:   184,167.00
+Gap (Desvío):   3.9458%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: Loggi-n601-k19 ---
+Costo Óptimo:   113,155.00
+Costo Actual:   117,183.00
+Gap (Desvío):   3.5597%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: Loggi-n601-k42 ---
+Costo Óptimo:   347,046.00
+Costo Actual:   362,328.00
+Gap (Desvío):   4.4035%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: Loggi-n901-k42 ---
+Costo Óptimo:   246,301.00
+Costo Actual:   259,669.00
+Gap (Desvío):   5.4275%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+--- Comparando Instancia: ORTEC-n242-k12 ---
+Costo Óptimo:   123,750.00
+Costo Actual:   129,211.00
+Gap (Desvío):   4.4129%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: ORTEC-n323-k21 ---
+Costo Óptimo:   214,071.00
+Costo Actual:   221,451.00
+Gap (Desvío):   3.4475%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: ORTEC-n405-k18 ---
+Costo Óptimo:   200,986.00
+Costo Actual:   207,397.00
+Gap (Desvío):   3.1898%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: ORTEC-n455-k41 ---
+Costo Óptimo:   292,485.00
+Costo Actual:   295,054.00
+Gap (Desvío):   0.8783%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: ORTEC-n510-k23 ---
+Costo Óptimo:   184,529.00
+Costo Actual:   191,194.00
+Gap (Desvío):   3.6119%
+✅ Excelente resultado (Gap < 5%)
+----------------------------------------
+--- Comparando Instancia: ORTEC-n701-k64 ---
+Costo Óptimo:   445,541.00
+Costo Actual:   469,240.00
+Gap (Desvío):   5.3192%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
+
+>> Resumen Carpeta DIMACS: 12 instancias | Gap Promedio = 3.9802%
 
 ========================================
 Carpeta: Golden
@@ -738,6 +840,6 @@ Gap (Desvío):   4.0193%
 ========================================
  RESUMEN GLOBAL
 ========================================
-Total de comparaciones realizadas: 120
-Gap Promedio Global: 3.9094%
+Total de comparaciones realizadas: 135
+Gap Promedio Global: 3.9852%
 ========================================

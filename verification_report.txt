@@ -1,0 +1,1800 @@
+========================================
+ REPORTE DE VERIFICACION DE SOLUCIONES
+ Fecha: Wed Apr 15 11:03:02 -04 2026
+========================================
+
+========================================
+SOLUCION: data/our_solutions/Antwerp1.sol
+INSTANCIA: data/instances/AGS/Antwerp1.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/AGS/Antwerp1.vrp
+Solution: data/our_solutions/Antwerp1.sol
+----------------------------------------
+Reported Cost:   503841.0
+Calculated Cost: 503840.78
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Antwerp2.sol
+INSTANCIA: data/instances/AGS/Antwerp2.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/AGS/Antwerp2.vrp
+Solution: data/our_solutions/Antwerp2.sol
+----------------------------------------
+Reported Cost:   322417.0
+Calculated Cost: 322416.78
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_1.sol
+INSTANCIA: data/instances/Golden/Golden_1.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_1.vrp
+Solution: data/our_solutions/Golden_1.sol
+----------------------------------------
+Reported Cost:   5642.0
+Calculated Cost: 5642.34
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_10.sol
+INSTANCIA: data/instances/Golden/Golden_10.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_10.vrp
+Solution: data/our_solutions/Golden_10.sol
+----------------------------------------
+Reported Cost:   736.0
+Calculated Cost: 736.20
+----------------------------------------
+❌ FAILED: Solution is INVALID.
+  - Missing clients: 39 nodes (e.g., [7, 266, 11, 143, 16])
+  - Duplicate clients: 2 nodes (e.g., [23, 99])
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_11.sol
+INSTANCIA: data/instances/Golden/Golden_11.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_11.vrp
+Solution: data/our_solutions/Golden_11.sol
+----------------------------------------
+Reported Cost:   966.0
+Calculated Cost: 966.27
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_12.sol
+INSTANCIA: data/instances/Golden/Golden_12.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_12.vrp
+Solution: data/our_solutions/Golden_12.sol
+----------------------------------------
+Reported Cost:   1151.0
+Calculated Cost: 1152.19
+WARNING: Cost mismatch! Difference: 1.19
+----------------------------------------
+❌ FAILED: Solution is INVALID.
+  - Missing clients: 28 nodes (e.g., [133, 134, 272, 273, 150])
+  - Duplicate clients: 1 nodes (e.g., [64])
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_13.sol
+INSTANCIA: data/instances/Golden/Golden_13.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_13.vrp
+Solution: data/our_solutions/Golden_13.sol
+----------------------------------------
+Reported Cost:   892.0
+Calculated Cost: 891.80
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_14.sol
+INSTANCIA: data/instances/Golden/Golden_14.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_14.vrp
+Solution: data/our_solutions/Golden_14.sol
+----------------------------------------
+Reported Cost:   1115.0
+Calculated Cost: 1114.52
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_15.sol
+INSTANCIA: data/instances/Golden/Golden_15.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_15.vrp
+Solution: data/our_solutions/Golden_15.sol
+----------------------------------------
+Reported Cost:   1401.0
+Calculated Cost: 1401.46
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_16.sol
+INSTANCIA: data/instances/Golden/Golden_16.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_16.vrp
+Solution: data/our_solutions/Golden_16.sol
+----------------------------------------
+Reported Cost:   1695.0
+Calculated Cost: 1694.67
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_17.sol
+INSTANCIA: data/instances/Golden/Golden_17.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_17.vrp
+Solution: data/our_solutions/Golden_17.sol
+----------------------------------------
+Reported Cost:   733.0
+Calculated Cost: 732.89
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_18.sol
+INSTANCIA: data/instances/Golden/Golden_18.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_18.vrp
+Solution: data/our_solutions/Golden_18.sol
+----------------------------------------
+Reported Cost:   1044.0
+Calculated Cost: 1043.69
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_19.sol
+INSTANCIA: data/instances/Golden/Golden_19.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_19.vrp
+Solution: data/our_solutions/Golden_19.sol
+----------------------------------------
+Reported Cost:   1421.0
+Calculated Cost: 1420.60
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_2.sol
+INSTANCIA: data/instances/Golden/Golden_2.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_2.vrp
+Solution: data/our_solutions/Golden_2.sol
+----------------------------------------
+Reported Cost:   8732.0
+Calculated Cost: 8731.60
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_20.sol
+INSTANCIA: data/instances/Golden/Golden_20.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_20.vrp
+Solution: data/our_solutions/Golden_20.sol
+----------------------------------------
+Reported Cost:   1930.0
+Calculated Cost: 1930.28
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_3.sol
+INSTANCIA: data/instances/Golden/Golden_3.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_3.vrp
+Solution: data/our_solutions/Golden_3.sol
+----------------------------------------
+Reported Cost:   11534.0
+Calculated Cost: 11534.45
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_4.sol
+INSTANCIA: data/instances/Golden/Golden_4.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_4.vrp
+Solution: data/our_solutions/Golden_4.sol
+----------------------------------------
+Reported Cost:   14313.0
+Calculated Cost: 14312.61
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_5.sol
+INSTANCIA: data/instances/Golden/Golden_5.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_5.vrp
+Solution: data/our_solutions/Golden_5.sol
+----------------------------------------
+Reported Cost:   6474.0
+Calculated Cost: 6474.48
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_6.sol
+INSTANCIA: data/instances/Golden/Golden_6.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_6.vrp
+Solution: data/our_solutions/Golden_6.sol
+----------------------------------------
+Reported Cost:   8696.0
+Calculated Cost: 8696.01
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_7.sol
+INSTANCIA: data/instances/Golden/Golden_7.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_7.vrp
+Solution: data/our_solutions/Golden_7.sol
+----------------------------------------
+Reported Cost:   10599.0
+Calculated Cost: 10599.47
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_8.sol
+INSTANCIA: data/instances/Golden/Golden_8.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_8.vrp
+Solution: data/our_solutions/Golden_8.sol
+----------------------------------------
+Reported Cost:   12280.0
+Calculated Cost: 12279.78
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Golden_9.sol
+INSTANCIA: data/instances/Golden/Golden_9.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/Golden/Golden_9.vrp
+Solution: data/our_solutions/Golden_9.sol
+----------------------------------------
+Reported Cost:   598.0
+Calculated Cost: 598.27
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Leuven1.sol
+INSTANCIA: data/instances/AGS/Leuven1.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/AGS/Leuven1.vrp
+Solution: data/our_solutions/Leuven1.sol
+----------------------------------------
+Reported Cost:   202273.0
+Calculated Cost: 202273.19
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Loggi-n1001-k31.sol
+INSTANCIA: data/instances/DIMACS/Loggi-n1001-k31.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/DIMACS/Loggi-n1001-k31.vrp
+Solution: data/our_solutions/Loggi-n1001-k31.sol
+----------------------------------------
+Reported Cost:   301457.0
+Calculated Cost: 29241.85
+WARNING: Cost mismatch! Difference: 272215.15
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Loggi-n401-k23.sol
+INSTANCIA: data/instances/DIMACS/Loggi-n401-k23.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/DIMACS/Loggi-n401-k23.vrp
+Solution: data/our_solutions/Loggi-n401-k23.sol
+----------------------------------------
+Reported Cost:   348872.0
+Calculated Cost: 42926.94
+WARNING: Cost mismatch! Difference: 305945.06
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Loggi-n501-k24.sol
+INSTANCIA: data/instances/DIMACS/Loggi-n501-k24.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/DIMACS/Loggi-n501-k24.vrp
+Solution: data/our_solutions/Loggi-n501-k24.sol
+----------------------------------------
+Reported Cost:   184167.0
+Calculated Cost: 20062.57
+WARNING: Cost mismatch! Difference: 164104.43
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Loggi-n601-k19.sol
+INSTANCIA: data/instances/DIMACS/Loggi-n601-k19.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/DIMACS/Loggi-n601-k19.vrp
+Solution: data/our_solutions/Loggi-n601-k19.sol
+----------------------------------------
+Reported Cost:   117183.0
+Calculated Cost: 15301.66
+WARNING: Cost mismatch! Difference: 101881.34
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Loggi-n601-k42.sol
+INSTANCIA: data/instances/DIMACS/Loggi-n601-k42.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/DIMACS/Loggi-n601-k42.vrp
+Solution: data/our_solutions/Loggi-n601-k42.sol
+----------------------------------------
+Reported Cost:   362328.0
+Calculated Cost: 36125.85
+WARNING: Cost mismatch! Difference: 326202.15
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Loggi-n901-k42.sol
+INSTANCIA: data/instances/DIMACS/Loggi-n901-k42.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/DIMACS/Loggi-n901-k42.vrp
+Solution: data/our_solutions/Loggi-n901-k42.sol
+----------------------------------------
+Reported Cost:   259669.0
+Calculated Cost: 30040.22
+WARNING: Cost mismatch! Difference: 229628.78
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/ORTEC-n242-k12.sol
+INSTANCIA: data/instances/DIMACS/ORTEC-n242-k12.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/DIMACS/ORTEC-n242-k12.vrp
+Solution: data/our_solutions/ORTEC-n242-k12.sol
+----------------------------------------
+Reported Cost:   129211.0
+Calculated Cost: 21314.12
+WARNING: Cost mismatch! Difference: 107896.88
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/ORTEC-n323-k21.sol
+INSTANCIA: data/instances/DIMACS/ORTEC-n323-k21.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/DIMACS/ORTEC-n323-k21.vrp
+Solution: data/our_solutions/ORTEC-n323-k21.sol
+----------------------------------------
+Reported Cost:   221451.0
+Calculated Cost: 29183.63
+WARNING: Cost mismatch! Difference: 192267.37
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/ORTEC-n405-k18.sol
+INSTANCIA: data/instances/DIMACS/ORTEC-n405-k18.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/DIMACS/ORTEC-n405-k18.vrp
+Solution: data/our_solutions/ORTEC-n405-k18.sol
+----------------------------------------
+Reported Cost:   207397.0
+Calculated Cost: 26879.17
+WARNING: Cost mismatch! Difference: 180517.83
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/ORTEC-n455-k41.sol
+INSTANCIA: data/instances/DIMACS/ORTEC-n455-k41.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/DIMACS/ORTEC-n455-k41.vrp
+Solution: data/our_solutions/ORTEC-n455-k41.sol
+----------------------------------------
+Reported Cost:   295054.0
+Calculated Cost: 28522.64
+WARNING: Cost mismatch! Difference: 266531.36
+----------------------------------------
+❌ FAILED: Solution is INVALID.
+  - Missing clients: 13 nodes (e.g., [385, 292, 395, 427, 143])
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/ORTEC-n510-k23.sol
+INSTANCIA: data/instances/DIMACS/ORTEC-n510-k23.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/DIMACS/ORTEC-n510-k23.vrp
+Solution: data/our_solutions/ORTEC-n510-k23.sol
+----------------------------------------
+Reported Cost:   191194.0
+Calculated Cost: 45540.37
+WARNING: Cost mismatch! Difference: 145653.63
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/ORTEC-n701-k64.sol
+INSTANCIA: data/instances/DIMACS/ORTEC-n701-k64.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/DIMACS/ORTEC-n701-k64.vrp
+Solution: data/our_solutions/ORTEC-n701-k64.sol
+----------------------------------------
+Reported Cost:   469240.0
+Calculated Cost: 54446.59
+WARNING: Cost mismatch! Difference: 414793.41
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n1001-k43.sol
+INSTANCIA: data/instances/X/X-n1001-k43.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n1001-k43.vrp
+Solution: data/our_solutions/X-n1001-k43.sol
+----------------------------------------
+Reported Cost:   76973.0
+Calculated Cost: 76973.40
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n101-k25.sol
+INSTANCIA: data/instances/X/X-n101-k25.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n101-k25.vrp
+Solution: data/our_solutions/X-n101-k25.sol
+----------------------------------------
+Reported Cost:   28222.0
+Calculated Cost: 28221.99
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n106-k14.sol
+INSTANCIA: data/instances/X/X-n106-k14.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n106-k14.vrp
+Solution: data/our_solutions/X-n106-k14.sol
+----------------------------------------
+Reported Cost:   26974.0
+Calculated Cost: 26974.34
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n110-k13.sol
+INSTANCIA: data/instances/X/X-n110-k13.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n110-k13.vrp
+Solution: data/our_solutions/X-n110-k13.sol
+----------------------------------------
+Reported Cost:   15191.0
+Calculated Cost: 15191.44
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n115-k10.sol
+INSTANCIA: data/instances/X/X-n115-k10.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n115-k10.vrp
+Solution: data/our_solutions/X-n115-k10.sol
+----------------------------------------
+Reported Cost:   12793.0
+Calculated Cost: 12793.38
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n120-k6.sol
+INSTANCIA: data/instances/X/X-n120-k6.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n120-k6.vrp
+Solution: data/our_solutions/X-n120-k6.sol
+----------------------------------------
+Reported Cost:   13634.0
+Calculated Cost: 13765.27
+WARNING: Cost mismatch! Difference: 131.27
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n125-k30.sol
+INSTANCIA: data/instances/X/X-n125-k30.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n125-k30.vrp
+Solution: data/our_solutions/X-n125-k30.sol
+----------------------------------------
+Reported Cost:   57166.0
+Calculated Cost: 57165.80
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n129-k18.sol
+INSTANCIA: data/instances/X/X-n129-k18.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n129-k18.vrp
+Solution: data/our_solutions/X-n129-k18.sol
+----------------------------------------
+Reported Cost:   29496.0
+Calculated Cost: 29495.64
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n134-k13.sol
+INSTANCIA: data/instances/X/X-n134-k13.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n134-k13.vrp
+Solution: data/our_solutions/X-n134-k13.sol
+----------------------------------------
+Reported Cost:   11390.0
+Calculated Cost: 11390.03
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n139-k10.sol
+INSTANCIA: data/instances/X/X-n139-k10.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n139-k10.vrp
+Solution: data/our_solutions/X-n139-k10.sol
+----------------------------------------
+Reported Cost:   14240.0
+Calculated Cost: 14240.23
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n143-k7.sol
+INSTANCIA: data/instances/X/X-n143-k7.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n143-k7.vrp
+Solution: data/our_solutions/X-n143-k7.sol
+----------------------------------------
+Reported Cost:   16397.0
+Calculated Cost: 16638.52
+WARNING: Cost mismatch! Difference: 241.52
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n148-k46.sol
+INSTANCIA: data/instances/X/X-n148-k46.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n148-k46.vrp
+Solution: data/our_solutions/X-n148-k46.sol
+----------------------------------------
+Reported Cost:   44167.0
+Calculated Cost: 44167.11
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n153-k22.sol
+INSTANCIA: data/instances/X/X-n153-k22.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n153-k22.vrp
+Solution: data/our_solutions/X-n153-k22.sol
+----------------------------------------
+Reported Cost:   22055.0
+Calculated Cost: 22425.40
+WARNING: Cost mismatch! Difference: 370.40
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n157-k13.sol
+INSTANCIA: data/instances/X/X-n157-k13.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n157-k13.vrp
+Solution: data/our_solutions/X-n157-k13.sol
+----------------------------------------
+Reported Cost:   17201.0
+Calculated Cost: 17200.52
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n162-k11.sol
+INSTANCIA: data/instances/X/X-n162-k11.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n162-k11.vrp
+Solution: data/our_solutions/X-n162-k11.sol
+----------------------------------------
+Reported Cost:   14452.0
+Calculated Cost: 14452.15
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n167-k10.sol
+INSTANCIA: data/instances/X/X-n167-k10.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n167-k10.vrp
+Solution: data/our_solutions/X-n167-k10.sol
+----------------------------------------
+Reported Cost:   21303.0
+Calculated Cost: 21303.43
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n172-k51.sol
+INSTANCIA: data/instances/X/X-n172-k51.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n172-k51.vrp
+Solution: data/our_solutions/X-n172-k51.sol
+----------------------------------------
+Reported Cost:   46284.0
+Calculated Cost: 46284.11
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n176-k26.sol
+INSTANCIA: data/instances/X/X-n176-k26.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n176-k26.vrp
+Solution: data/our_solutions/X-n176-k26.sol
+----------------------------------------
+Reported Cost:   49492.0
+Calculated Cost: 49492.33
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n181-k23.sol
+INSTANCIA: data/instances/X/X-n181-k23.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n181-k23.vrp
+Solution: data/our_solutions/X-n181-k23.sol
+----------------------------------------
+Reported Cost:   25944.0
+Calculated Cost: 25943.61
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n186-k15.sol
+INSTANCIA: data/instances/X/X-n186-k15.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n186-k15.vrp
+Solution: data/our_solutions/X-n186-k15.sol
+----------------------------------------
+Reported Cost:   25251.0
+Calculated Cost: 25250.65
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n190-k8.sol
+INSTANCIA: data/instances/X/X-n190-k8.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n190-k8.vrp
+Solution: data/our_solutions/X-n190-k8.sol
+----------------------------------------
+Reported Cost:   17427.0
+Calculated Cost: 18384.92
+WARNING: Cost mismatch! Difference: 957.92
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n195-k51.sol
+INSTANCIA: data/instances/X/X-n195-k51.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n195-k51.vrp
+Solution: data/our_solutions/X-n195-k51.sol
+----------------------------------------
+Reported Cost:   45599.0
+Calculated Cost: 45599.50
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n200-k36.sol
+INSTANCIA: data/instances/X/X-n200-k36.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n200-k36.vrp
+Solution: data/our_solutions/X-n200-k36.sol
+----------------------------------------
+Reported Cost:   60542.0
+Calculated Cost: 60542.47
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n204-k19.sol
+INSTANCIA: data/instances/X/X-n204-k19.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n204-k19.vrp
+Solution: data/our_solutions/X-n204-k19.sol
+----------------------------------------
+Reported Cost:   20462.0
+Calculated Cost: 20462.14
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n209-k16.sol
+INSTANCIA: data/instances/X/X-n209-k16.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n209-k16.vrp
+Solution: data/our_solutions/X-n209-k16.sol
+----------------------------------------
+Reported Cost:   32129.0
+Calculated Cost: 32129.33
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n214-k11.sol
+INSTANCIA: data/instances/X/X-n214-k11.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n214-k11.vrp
+Solution: data/our_solutions/X-n214-k11.sol
+----------------------------------------
+Reported Cost:   11418.0
+Calculated Cost: 11417.82
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n219-k73.sol
+INSTANCIA: data/instances/X/X-n219-k73.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n219-k73.vrp
+Solution: data/our_solutions/X-n219-k73.sol
+----------------------------------------
+Reported Cost:   118218.0
+Calculated Cost: 118217.54
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n223-k34.sol
+INSTANCIA: data/instances/X/X-n223-k34.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n223-k34.vrp
+Solution: data/our_solutions/X-n223-k34.sol
+----------------------------------------
+Reported Cost:   41368.0
+Calculated Cost: 41549.83
+WARNING: Cost mismatch! Difference: 181.83
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n228-k23.sol
+INSTANCIA: data/instances/X/X-n228-k23.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n228-k23.vrp
+Solution: data/our_solutions/X-n228-k23.sol
+----------------------------------------
+Reported Cost:   26685.0
+Calculated Cost: 26684.70
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n233-k16.sol
+INSTANCIA: data/instances/X/X-n233-k16.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n233-k16.vrp
+Solution: data/our_solutions/X-n233-k16.sol
+----------------------------------------
+Reported Cost:   20238.0
+Calculated Cost: 20238.05
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n237-k14.sol
+INSTANCIA: data/instances/X/X-n237-k14.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n237-k14.vrp
+Solution: data/our_solutions/X-n237-k14.sol
+----------------------------------------
+Reported Cost:   28230.0
+Calculated Cost: 28229.96
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n242-k48.sol
+INSTANCIA: data/instances/X/X-n242-k48.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n242-k48.vrp
+Solution: data/our_solutions/X-n242-k48.sol
+----------------------------------------
+Reported Cost:   84610.0
+Calculated Cost: 84610.45
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n247-k50.sol
+INSTANCIA: data/instances/X/X-n247-k50.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n247-k50.vrp
+Solution: data/our_solutions/X-n247-k50.sol
+----------------------------------------
+Reported Cost:   38327.0
+Calculated Cost: 38327.31
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n251-k28.sol
+INSTANCIA: data/instances/X/X-n251-k28.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n251-k28.vrp
+Solution: data/our_solutions/X-n251-k28.sol
+----------------------------------------
+Reported Cost:   39893.0
+Calculated Cost: 39892.59
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n256-k16.sol
+INSTANCIA: data/instances/X/X-n256-k16.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n256-k16.vrp
+Solution: data/our_solutions/X-n256-k16.sol
+----------------------------------------
+Reported Cost:   19315.0
+Calculated Cost: 19314.62
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n261-k13.sol
+INSTANCIA: data/instances/X/X-n261-k13.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n261-k13.vrp
+Solution: data/our_solutions/X-n261-k13.sol
+----------------------------------------
+Reported Cost:   27691.0
+Calculated Cost: 27903.90
+WARNING: Cost mismatch! Difference: 212.90
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n266-k58.sol
+INSTANCIA: data/instances/X/X-n266-k58.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n266-k58.vrp
+Solution: data/our_solutions/X-n266-k58.sol
+----------------------------------------
+Reported Cost:   78177.0
+Calculated Cost: 78176.86
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n270-k35.sol
+INSTANCIA: data/instances/X/X-n270-k35.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n270-k35.vrp
+Solution: data/our_solutions/X-n270-k35.sol
+----------------------------------------
+Reported Cost:   35358.0
+Calculated Cost: 35358.19
+----------------------------------------
+❌ FAILED: Solution is INVALID.
+  - Missing clients: 7 nodes (e.g., [224, 257, 134, 175, 144])
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n275-k28.sol
+INSTANCIA: data/instances/X/X-n275-k28.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n275-k28.vrp
+Solution: data/our_solutions/X-n275-k28.sol
+----------------------------------------
+Reported Cost:   21949.0
+Calculated Cost: 21948.86
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n280-k17.sol
+INSTANCIA: data/instances/X/X-n280-k17.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n280-k17.vrp
+Solution: data/our_solutions/X-n280-k17.sol
+----------------------------------------
+Reported Cost:   35502.0
+Calculated Cost: 35501.68
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n284-k15.sol
+INSTANCIA: data/instances/X/X-n284-k15.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n284-k15.vrp
+Solution: data/our_solutions/X-n284-k15.sol
+----------------------------------------
+Reported Cost:   21525.0
+Calculated Cost: 21525.32
+----------------------------------------
+❌ FAILED: Solution is INVALID.
+  - Missing clients: 14 nodes (e.g., [3, 104, 233, 12, 45])
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n289-k60.sol
+INSTANCIA: data/instances/X/X-n289-k60.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n289-k60.vrp
+Solution: data/our_solutions/X-n289-k60.sol
+----------------------------------------
+Reported Cost:   99185.0
+Calculated Cost: 99185.35
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n294-k50.sol
+INSTANCIA: data/instances/X/X-n294-k50.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n294-k50.vrp
+Solution: data/our_solutions/X-n294-k50.sol
+----------------------------------------
+Reported Cost:   48581.0
+Calculated Cost: 48581.26
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n298-k31.sol
+INSTANCIA: data/instances/X/X-n298-k31.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n298-k31.vrp
+Solution: data/our_solutions/X-n298-k31.sol
+----------------------------------------
+Reported Cost:   36305.0
+Calculated Cost: 36305.42
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n303-k21.sol
+INSTANCIA: data/instances/X/X-n303-k21.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n303-k21.vrp
+Solution: data/our_solutions/X-n303-k21.sol
+----------------------------------------
+Reported Cost:   23059.0
+Calculated Cost: 23058.67
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n308-k13.sol
+INSTANCIA: data/instances/X/X-n308-k13.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n308-k13.vrp
+Solution: data/our_solutions/X-n308-k13.sol
+----------------------------------------
+Reported Cost:   27045.0
+Calculated Cost: 27199.28
+WARNING: Cost mismatch! Difference: 154.28
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n313-k71.sol
+INSTANCIA: data/instances/X/X-n313-k71.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n313-k71.vrp
+Solution: data/our_solutions/X-n313-k71.sol
+----------------------------------------
+Reported Cost:   96597.0
+Calculated Cost: 96596.83
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n317-k53.sol
+INSTANCIA: data/instances/X/X-n317-k53.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n317-k53.vrp
+Solution: data/our_solutions/X-n317-k53.sol
+----------------------------------------
+Reported Cost:   78996.0
+Calculated Cost: 78995.56
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n322-k28.sol
+INSTANCIA: data/instances/X/X-n322-k28.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n322-k28.vrp
+Solution: data/our_solutions/X-n322-k28.sol
+----------------------------------------
+Reported Cost:   30958.0
+Calculated Cost: 30957.81
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n327-k20.sol
+INSTANCIA: data/instances/X/X-n327-k20.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n327-k20.vrp
+Solution: data/our_solutions/X-n327-k20.sol
+----------------------------------------
+Reported Cost:   28777.0
+Calculated Cost: 28777.31
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n331-k15.sol
+INSTANCIA: data/instances/X/X-n331-k15.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n331-k15.vrp
+Solution: data/our_solutions/X-n331-k15.sol
+----------------------------------------
+Reported Cost:   33092.0
+Calculated Cost: 33091.87
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n336-k84.sol
+INSTANCIA: data/instances/X/X-n336-k84.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n336-k84.vrp
+Solution: data/our_solutions/X-n336-k84.sol
+----------------------------------------
+Reported Cost:   143486.0
+Calculated Cost: 143486.02
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n344-k43.sol
+INSTANCIA: data/instances/X/X-n344-k43.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n344-k43.vrp
+Solution: data/our_solutions/X-n344-k43.sol
+----------------------------------------
+Reported Cost:   43548.0
+Calculated Cost: 43548.20
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n351-k40.sol
+INSTANCIA: data/instances/X/X-n351-k40.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n351-k40.vrp
+Solution: data/our_solutions/X-n351-k40.sol
+----------------------------------------
+Reported Cost:   27178.0
+Calculated Cost: 27178.39
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n359-k29.sol
+INSTANCIA: data/instances/X/X-n359-k29.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n359-k29.vrp
+Solution: data/our_solutions/X-n359-k29.sol
+----------------------------------------
+Reported Cost:   53581.0
+Calculated Cost: 53581.19
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n367-k17.sol
+INSTANCIA: data/instances/X/X-n367-k17.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n367-k17.vrp
+Solution: data/our_solutions/X-n367-k17.sol
+----------------------------------------
+Reported Cost:   24682.0
+Calculated Cost: 24681.81
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n376-k94.sol
+INSTANCIA: data/instances/X/X-n376-k94.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n376-k94.vrp
+Solution: data/our_solutions/X-n376-k94.sol
+----------------------------------------
+Reported Cost:   148846.0
+Calculated Cost: 148846.46
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n384-k52.sol
+INSTANCIA: data/instances/X/X-n384-k52.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n384-k52.vrp
+Solution: data/our_solutions/X-n384-k52.sol
+----------------------------------------
+Reported Cost:   68476.0
+Calculated Cost: 68475.91
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n393-k38.sol
+INSTANCIA: data/instances/X/X-n393-k38.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n393-k38.vrp
+Solution: data/our_solutions/X-n393-k38.sol
+----------------------------------------
+Reported Cost:   40091.0
+Calculated Cost: 40090.57
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n401-k29.sol
+INSTANCIA: data/instances/X/X-n401-k29.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n401-k29.vrp
+Solution: data/our_solutions/X-n401-k29.sol
+----------------------------------------
+Reported Cost:   68296.0
+Calculated Cost: 68296.07
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n411-k19.sol
+INSTANCIA: data/instances/X/X-n411-k19.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n411-k19.vrp
+Solution: data/our_solutions/X-n411-k19.sol
+----------------------------------------
+Reported Cost:   20855.0
+Calculated Cost: 20855.41
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n420-k130.sol
+INSTANCIA: data/instances/X/X-n420-k130.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n420-k130.vrp
+Solution: data/our_solutions/X-n420-k130.sol
+----------------------------------------
+Reported Cost:   110116.0
+Calculated Cost: 110115.83
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n429-k61.sol
+INSTANCIA: data/instances/X/X-n429-k61.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n429-k61.vrp
+Solution: data/our_solutions/X-n429-k61.sol
+----------------------------------------
+Reported Cost:   68152.0
+Calculated Cost: 68152.23
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n439-k37.sol
+INSTANCIA: data/instances/X/X-n439-k37.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n439-k37.vrp
+Solution: data/our_solutions/X-n439-k37.sol
+----------------------------------------
+Reported Cost:   38200.0
+Calculated Cost: 38199.52
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n449-k29.sol
+INSTANCIA: data/instances/X/X-n449-k29.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n449-k29.vrp
+Solution: data/our_solutions/X-n449-k29.sol
+----------------------------------------
+Reported Cost:   58561.0
+Calculated Cost: 58561.06
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n459-k26.sol
+INSTANCIA: data/instances/X/X-n459-k26.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n459-k26.vrp
+Solution: data/our_solutions/X-n459-k26.sol
+----------------------------------------
+Reported Cost:   25760.0
+Calculated Cost: 25759.88
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n469-k138.sol
+INSTANCIA: data/instances/X/X-n469-k138.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n469-k138.vrp
+Solution: data/our_solutions/X-n469-k138.sol
+----------------------------------------
+Reported Cost:   231727.0
+Calculated Cost: 231974.02
+WARNING: Cost mismatch! Difference: 247.02
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n480-k70.sol
+INSTANCIA: data/instances/X/X-n480-k70.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n480-k70.vrp
+Solution: data/our_solutions/X-n480-k70.sol
+----------------------------------------
+Reported Cost:   92583.0
+Calculated Cost: 92583.44
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n491-k59.sol
+INSTANCIA: data/instances/X/X-n491-k59.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n491-k59.vrp
+Solution: data/our_solutions/X-n491-k59.sol
+----------------------------------------
+Reported Cost:   69222.0
+Calculated Cost: 69221.53
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n502-k39.sol
+INSTANCIA: data/instances/X/X-n502-k39.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n502-k39.vrp
+Solution: data/our_solutions/X-n502-k39.sol
+----------------------------------------
+Reported Cost:   70435.0
+Calculated Cost: 70434.69
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n513-k21.sol
+INSTANCIA: data/instances/X/X-n513-k21.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n513-k21.vrp
+Solution: data/our_solutions/X-n513-k21.sol
+----------------------------------------
+Reported Cost:   25835.0
+Calculated Cost: 25834.71
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n524-k153.sol
+INSTANCIA: data/instances/X/X-n524-k153.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n524-k153.vrp
+Solution: data/our_solutions/X-n524-k153.sol
+----------------------------------------
+Reported Cost:   158680.0
+Calculated Cost: 159539.55
+WARNING: Cost mismatch! Difference: 859.55
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n536-k96.sol
+INSTANCIA: data/instances/X/X-n536-k96.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n536-k96.vrp
+Solution: data/our_solutions/X-n536-k96.sol
+----------------------------------------
+Reported Cost:   98608.0
+Calculated Cost: 98608.49
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n548-k50.sol
+INSTANCIA: data/instances/X/X-n548-k50.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n548-k50.vrp
+Solution: data/our_solutions/X-n548-k50.sol
+----------------------------------------
+Reported Cost:   89360.0
+Calculated Cost: 89360.12
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n561-k42.sol
+INSTANCIA: data/instances/X/X-n561-k42.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n561-k42.vrp
+Solution: data/our_solutions/X-n561-k42.sol
+----------------------------------------
+Reported Cost:   45018.0
+Calculated Cost: 45018.46
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n573-k30.sol
+INSTANCIA: data/instances/X/X-n573-k30.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n573-k30.vrp
+Solution: data/our_solutions/X-n573-k30.sol
+----------------------------------------
+Reported Cost:   52517.0
+Calculated Cost: 52516.93
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n586-k159.sol
+INSTANCIA: data/instances/X/X-n586-k159.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n586-k159.vrp
+Solution: data/our_solutions/X-n586-k159.sol
+----------------------------------------
+Reported Cost:   197772.0
+Calculated Cost: 197771.58
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n599-k92.sol
+INSTANCIA: data/instances/X/X-n599-k92.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n599-k92.vrp
+Solution: data/our_solutions/X-n599-k92.sol
+----------------------------------------
+Reported Cost:   112750.0
+Calculated Cost: 112750.14
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n613-k62.sol
+INSTANCIA: data/instances/X/X-n613-k62.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n613-k62.vrp
+Solution: data/our_solutions/X-n613-k62.sol
+----------------------------------------
+Reported Cost:   63168.0
+Calculated Cost: 63167.96
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n627-k43.sol
+INSTANCIA: data/instances/X/X-n627-k43.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n627-k43.vrp
+Solution: data/our_solutions/X-n627-k43.sol
+----------------------------------------
+Reported Cost:   64554.0
+Calculated Cost: 64909.92
+WARNING: Cost mismatch! Difference: 355.92
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n641-k35.sol
+INSTANCIA: data/instances/X/X-n641-k35.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n641-k35.vrp
+Solution: data/our_solutions/X-n641-k35.sol
+----------------------------------------
+Reported Cost:   67163.0
+Calculated Cost: 67163.17
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n655-k131.sol
+INSTANCIA: data/instances/X/X-n655-k131.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n655-k131.vrp
+Solution: data/our_solutions/X-n655-k131.sol
+----------------------------------------
+Reported Cost:   107719.0
+Calculated Cost: 107719.06
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n670-k130.sol
+INSTANCIA: data/instances/X/X-n670-k130.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n670-k130.vrp
+Solution: data/our_solutions/X-n670-k130.sol
+----------------------------------------
+Reported Cost:   154833.0
+Calculated Cost: 154832.84
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n685-k75.sol
+INSTANCIA: data/instances/X/X-n685-k75.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n685-k75.vrp
+Solution: data/our_solutions/X-n685-k75.sol
+----------------------------------------
+Reported Cost:   72143.0
+Calculated Cost: 72143.15
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n701-k44.sol
+INSTANCIA: data/instances/X/X-n701-k44.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n701-k44.vrp
+Solution: data/our_solutions/X-n701-k44.sol
+----------------------------------------
+Reported Cost:   84877.0
+Calculated Cost: 85208.37
+WARNING: Cost mismatch! Difference: 331.37
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n716-k35.sol
+INSTANCIA: data/instances/X/X-n716-k35.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n716-k35.vrp
+Solution: data/our_solutions/X-n716-k35.sol
+----------------------------------------
+Reported Cost:   45888.0
+Calculated Cost: 45887.98
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n733-k159.sol
+INSTANCIA: data/instances/X/X-n733-k159.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n733-k159.vrp
+Solution: data/our_solutions/X-n733-k159.sol
+----------------------------------------
+Reported Cost:   140985.0
+Calculated Cost: 140985.01
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n749-k98.sol
+INSTANCIA: data/instances/X/X-n749-k98.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n749-k98.vrp
+Solution: data/our_solutions/X-n749-k98.sol
+----------------------------------------
+Reported Cost:   81303.0
+Calculated Cost: 81303.46
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n766-k71.sol
+INSTANCIA: data/instances/X/X-n766-k71.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n766-k71.vrp
+Solution: data/our_solutions/X-n766-k71.sol
+----------------------------------------
+Reported Cost:   121230.0
+Calculated Cost: 121230.31
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n783-k48.sol
+INSTANCIA: data/instances/X/X-n783-k48.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n783-k48.vrp
+Solution: data/our_solutions/X-n783-k48.sol
+----------------------------------------
+Reported Cost:   76300.0
+Calculated Cost: 76300.34
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n801-k40.sol
+INSTANCIA: data/instances/X/X-n801-k40.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n801-k40.vrp
+Solution: data/our_solutions/X-n801-k40.sol
+----------------------------------------
+Reported Cost:   77121.0
+Calculated Cost: 77121.39
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n819-k171.sol
+INSTANCIA: data/instances/X/X-n819-k171.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n819-k171.vrp
+Solution: data/our_solutions/X-n819-k171.sol
+----------------------------------------
+Reported Cost:   164619.0
+Calculated Cost: 164618.96
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n837-k142.sol
+INSTANCIA: data/instances/X/X-n837-k142.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n837-k142.vrp
+Solution: data/our_solutions/X-n837-k142.sol
+----------------------------------------
+Reported Cost:   201234.0
+Calculated Cost: 201233.87
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n856-k95.sol
+INSTANCIA: data/instances/X/X-n856-k95.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n856-k95.vrp
+Solution: data/our_solutions/X-n856-k95.sol
+----------------------------------------
+Reported Cost:   91617.0
+Calculated Cost: 91617.25
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n876-k59.sol
+INSTANCIA: data/instances/X/X-n876-k59.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n876-k59.vrp
+Solution: data/our_solutions/X-n876-k59.sol
+----------------------------------------
+Reported Cost:   102953.0
+Calculated Cost: 102952.78
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n895-k37.sol
+INSTANCIA: data/instances/X/X-n895-k37.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n895-k37.vrp
+Solution: data/our_solutions/X-n895-k37.sol
+----------------------------------------
+Reported Cost:   57738.0
+Calculated Cost: 57738.17
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n916-k207.sol
+INSTANCIA: data/instances/X/X-n916-k207.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n916-k207.vrp
+Solution: data/our_solutions/X-n916-k207.sol
+----------------------------------------
+Reported Cost:   340628.0
+Calculated Cost: 340628.10
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n936-k151.sol
+INSTANCIA: data/instances/X/X-n936-k151.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n936-k151.vrp
+Solution: data/our_solutions/X-n936-k151.sol
+----------------------------------------
+Reported Cost:   142214.0
+Calculated Cost: 142213.63
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n957-k87.sol
+INSTANCIA: data/instances/X/X-n957-k87.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n957-k87.vrp
+Solution: data/our_solutions/X-n957-k87.sol
+----------------------------------------
+Reported Cost:   88833.0
+Calculated Cost: 88833.44
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/X-n979-k58.sol
+INSTANCIA: data/instances/X/X-n979-k58.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/X/X-n979-k58.vrp
+Solution: data/our_solutions/X-n979-k58.sol
+----------------------------------------
+Reported Cost:   123758.0
+Calculated Cost: 123758.11
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+
+========================================
+ RESUMEN FINAL
+========================================
+Soluciones verificadas: 135
+Validas: 130
+Invalidas: 5
+Sin instancia asociada: 0
+========================================

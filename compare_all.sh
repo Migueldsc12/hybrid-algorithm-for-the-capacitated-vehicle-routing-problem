@@ -29,11 +29,6 @@ for dir in "$INSTANCES_DIR"/*/; do
   dir=${dir%/}
   dirname=$(basename "$dir")
   
-  # Omitir AGS y DIMACS al igual que con la ejecución
-  if [ "$dirname" = "AGS" ] || [ "$dirname" = "DIMACS" ]; then
-    continue
-  fi
-
   echo "========================================" | tee -a "$REPORT_FILE"
   echo "Carpeta: $dirname" | tee -a "$REPORT_FILE"
   echo "========================================" | tee -a "$REPORT_FILE"
