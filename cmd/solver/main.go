@@ -97,6 +97,8 @@ func main() {
 
 	elapsedGen := time.Since(startGen)
 	fmt.Printf("✅ %d soluciones iniciales generadas en %s\n", len(initialSolutions), elapsedGen)
+	bestPopulationCost := minCostFromPool(initialSolutions, distMatrix)
+	fmt.Printf("   Mejor costo de población inicial: %.4f\n", bestPopulationCost)
 
 	// =====================================================================
 	// PASO 3: SCATTER SEARCH (Refinamiento)
@@ -116,7 +118,7 @@ func main() {
 	elapsedSS := time.Since(startSS)
 
 	// Mostrar resumen del Scatter Search
-	bestSSCost := calculateTotalCost(refinedSolutions[0], distMatrix)
+	bestSSCost := minCostFromPool(refinedSolutions, distMatrix)
 	fmt.Printf("✅ Scatter Search completado en %s\n", elapsedSS)
 	fmt.Printf("   Soluciones refinadas: %d | Mejor costo: %.4f\n", len(refinedSolutions), bestSSCost)
 
@@ -130,8 +132,10 @@ func main() {
 	startGB := time.Now()
 	bestSolution := principal.GoldenBall(refinedSolutions, instance, *gbSeasons)
 	elapsedGB := time.Since(startGB)
+	postGoldenCost := calculateTotalCost(bestSolution, distMatrix)
 
 	fmt.Printf("✅ Golden Ball completado en %s\n", elapsedGB)
+	fmt.Printf("   Costo post-Golden: %.4f\n", postGoldenCost)
 
 	// =====================================================================
 	// PASO 4.5: REFINAMIENTO 3-OPT (Intra-ruta)
@@ -258,7 +262,22 @@ func main() {
 	}
 
 	// Guardar la solución en un archivo .sol
-	err = saveSolution(instance.Name, bestSolution, finalCost)
+	err = saveSolution(
+		instance.Name,
+		instance.Dimension,
+		bestSolution,
+		finalCost,
+		elapsedGen,
+		elapsedSS,
+		elapsedGB,
+		elapsedThreeOpt,
+		elapsedProlog,
+		bestPopulationCost,
+		bestSSCost,
+		postGoldenCost,
+		postThreeOptCost,
+		postPrologCost,
+	)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error guardando solución: %v\n", err)
 	} else {
@@ -292,7 +311,33 @@ func calculateTotalCost(routes []*core.Route, distMatrix [][]float64) float64 {
 	return core.TotalCost(routes, distMatrix)
 }
 
-func saveSolution(instanceName string, routes []*core.Route, cost float64) error {
+func minCostFromPool(pool [][]*core.Route, distMatrix [][]float64) float64 {
+	best := -1.0
+	for _, solution := range pool {
+		cost := calculateTotalCost(solution, distMatrix)
+		if best < 0 || cost < best {
+			best = cost
+		}
+	}
+	return best
+}
+
+func saveSolution(
+	instanceName string,
+	dimension int,
+	routes []*core.Route,
+	cost float64,
+	elapsedGen time.Duration,
+	elapsedSS time.Duration,
+	elapsedGB time.Duration,
+	elapsedThreeOpt time.Duration,
+	elapsedProlog time.Duration,
+	stagePopulationCost float64,
+	stageScatterCost float64,
+	stageGoldenCost float64,
+	stageThreeOptCost float64,
+	stagePrologCost float64,
+) error {
 	dir := filepath.Join("data", "our_solutions")
 	if err := os.MkdirAll(dir, 0755); err != nil {
 		return err
@@ -317,6 +362,17 @@ func saveSolution(instanceName string, routes []*core.Route, cost float64) error
 		fmt.Fprintln(file)
 	}
 	fmt.Fprintf(file, "Cost %.0f\n", cost)
+	fmt.Fprintf(file, "# Dimension: %d\n", dimension)
+	fmt.Fprintf(file, "# Time Population Seconds: %.6f\n", elapsedGen.Seconds())
+	fmt.Fprintf(file, "# Time Scatter Seconds: %.6f\n", elapsedSS.Seconds())
+	fmt.Fprintf(file, "# Time Golden Seconds: %.6f\n", elapsedGB.Seconds())
+	fmt.Fprintf(file, "# Time 3Opt Seconds: %.6f\n", elapsedThreeOpt.Seconds())
+	fmt.Fprintf(file, "# Time Prolog Seconds: %.6f\n", elapsedProlog.Seconds())
+	fmt.Fprintf(file, "# Stage Population Cost: %.6f\n", stagePopulationCost)
+	fmt.Fprintf(file, "# Stage Scatter Cost: %.6f\n", stageScatterCost)
+	fmt.Fprintf(file, "# Stage Golden Cost: %.6f\n", stageGoldenCost)
+	fmt.Fprintf(file, "# Stage 3Opt Cost: %.6f\n", stageThreeOptCost)
+	fmt.Fprintf(file, "# Stage Prolog Cost: %.6f\n", stagePrologCost)
 
 	return nil
 }

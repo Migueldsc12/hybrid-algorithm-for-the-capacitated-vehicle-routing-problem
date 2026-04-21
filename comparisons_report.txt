@@ -1,6 +1,6 @@
 ========================================
  REPORTE DE COMPARACIÓN DE SOLUCIONES
- Fecha: Tue Apr 21 10:42:52 -04 2026
+ Fecha: Tue Apr 21 11:56:48 -04 2026
 ========================================
 
 ========================================
@@ -10,48 +10,176 @@ Carpeta: AGS
 Costo Óptimo:   477,277.00
 Costo Actual:   503,841.00
 Gap (Desvío):   5.5657%
+Nodos:          6001
+Tiempo Población: N/D
+Tiempo Scatter:   N/D
+Tiempo Golden:    N/D
+Tiempo 3-opt:     N/D
+Tiempo Prolog:    N/D
+Resultado Población: N/D
+Resultado Scatter:   N/D
+Resultado Golden:    N/D
+Resultado 3-opt:     N/D
+Resultado Prolog:    N/D
+Mejora Población→Scatter: N/D
+Mejora Scatter→Golden:   N/D
+Mejora Golden→3-opt:     N/D
+Mejora 3-opt→Prolog:     N/D
+Mejora Total (Población→Prolog): N/D
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: Antwerp2 ---
 Costo Óptimo:   291,350.00
 Costo Actual:   322,417.00
 Gap (Desvío):   10.6631%
+Nodos:          7001
+Tiempo Población: N/D
+Tiempo Scatter:   N/D
+Tiempo Golden:    N/D
+Tiempo 3-opt:     N/D
+Tiempo Prolog:    N/D
+Resultado Población: N/D
+Resultado Scatter:   N/D
+Resultado Golden:    N/D
+Resultado 3-opt:     N/D
+Resultado Prolog:    N/D
+Mejora Población→Scatter: N/D
+Mejora Scatter→Golden:   N/D
+Mejora Golden→3-opt:     N/D
+Mejora 3-opt→Prolog:     N/D
+Mejora Total (Población→Prolog): N/D
 🔴 El Gap es alto (> 10%), se recomienda revisar el algoritmo.
 ----------------------------------------
 --- Comparando Instancia: Brussels1 ---
 Costo Óptimo:   501,719.00
 Costo Actual:   537,677.00
 Gap (Desvío):   7.1670%
+Nodos:          15001
+Tiempo Población: N/D
+Tiempo Scatter:   N/D
+Tiempo Golden:    N/D
+Tiempo 3-opt:     N/D
+Tiempo Prolog:    N/D
+Resultado Población: N/D
+Resultado Scatter:   N/D
+Resultado Golden:    N/D
+Resultado 3-opt:     N/D
+Resultado Prolog:    N/D
+Mejora Población→Scatter: N/D
+Mejora Scatter→Golden:   N/D
+Mejora Golden→3-opt:     N/D
+Mejora 3-opt→Prolog:     N/D
+Mejora Total (Población→Prolog): N/D
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: Brussels2 ---
 Costo Óptimo:   345,468.00
 Costo Actual:   384,852.00
 Gap (Desvío):   11.4002%
+Nodos:          16001
+Tiempo Población: N/D
+Tiempo Scatter:   N/D
+Tiempo Golden:    N/D
+Tiempo 3-opt:     N/D
+Tiempo Prolog:    N/D
+Resultado Población: N/D
+Resultado Scatter:   N/D
+Resultado Golden:    N/D
+Resultado 3-opt:     N/D
+Resultado Prolog:    N/D
+Mejora Población→Scatter: N/D
+Mejora Scatter→Golden:   N/D
+Mejora Golden→3-opt:     N/D
+Mejora 3-opt→Prolog:     N/D
+Mejora Total (Población→Prolog): N/D
 🔴 El Gap es alto (> 10%), se recomienda revisar el algoritmo.
 ----------------------------------------
 --- Comparando Instancia: Ghent1 ---
 Costo Óptimo:   469,531.00
 Costo Actual:   493,533.00
 Gap (Desvío):   5.1119%
+Nodos:          10001
+Tiempo Población: N/D
+Tiempo Scatter:   N/D
+Tiempo Golden:    N/D
+Tiempo 3-opt:     N/D
+Tiempo Prolog:    N/D
+Resultado Población: N/D
+Resultado Scatter:   N/D
+Resultado Golden:    N/D
+Resultado 3-opt:     N/D
+Resultado Prolog:    N/D
+Mejora Población→Scatter: N/D
+Mejora Scatter→Golden:   N/D
+Mejora Golden→3-opt:     N/D
+Mejora 3-opt→Prolog:     N/D
+Mejora Total (Población→Prolog): N/D
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: Ghent2 ---
 Costo Óptimo:   257,749.00
 Costo Actual:   285,644.00
 Gap (Desvío):   10.8225%
+Nodos:          11001
+Tiempo Población: N/D
+Tiempo Scatter:   N/D
+Tiempo Golden:    N/D
+Tiempo 3-opt:     N/D
+Tiempo Prolog:    N/D
+Resultado Población: N/D
+Resultado Scatter:   N/D
+Resultado Golden:    N/D
+Resultado 3-opt:     N/D
+Resultado Prolog:    N/D
+Mejora Población→Scatter: N/D
+Mejora Scatter→Golden:   N/D
+Mejora Golden→3-opt:     N/D
+Mejora 3-opt→Prolog:     N/D
+Mejora Total (Población→Prolog): N/D
 🔴 El Gap es alto (> 10%), se recomienda revisar el algoritmo.
 ----------------------------------------
 --- Comparando Instancia: Leuven1 ---
 Costo Óptimo:   192,848.00
 Costo Actual:   202,273.00
 Gap (Desvío):   4.8873%
+Nodos:          3001
+Tiempo Población: N/D
+Tiempo Scatter:   N/D
+Tiempo Golden:    N/D
+Tiempo 3-opt:     N/D
+Tiempo Prolog:    N/D
+Resultado Población: N/D
+Resultado Scatter:   N/D
+Resultado Golden:    N/D
+Resultado 3-opt:     N/D
+Resultado Prolog:    N/D
+Mejora Población→Scatter: N/D
+Mejora Scatter→Golden:   N/D
+Mejora Golden→3-opt:     N/D
+Mejora 3-opt→Prolog:     N/D
+Mejora Total (Población→Prolog): N/D
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Leuven2 ---
 Costo Óptimo:   111,395.00
 Costo Actual:   123,357.00
 Gap (Desvío):   10.7384%
+Nodos:          4001
+Tiempo Población: N/D
+Tiempo Scatter:   N/D
+Tiempo Golden:    N/D
+Tiempo 3-opt:     N/D
+Tiempo Prolog:    N/D
+Resultado Población: N/D
+Resultado Scatter:   N/D
+Resultado Golden:    N/D
+Resultado 3-opt:     N/D
+Resultado Prolog:    N/D
+Mejora Población→Scatter: N/D
+Mejora Scatter→Golden:   N/D
+Mejora Golden→3-opt:     N/D
+Mejora 3-opt→Prolog:     N/D
+Mejora Total (Población→Prolog): N/D
 🔴 El Gap es alto (> 10%), se recomienda revisar el algoritmo.
 ----------------------------------------
 
@@ -62,814 +190,2926 @@ Carpeta: DIMACS
 ========================================
 --- Comparando Instancia: Loggi-n1001-k31 ---
 Costo Óptimo:   284,356.00
-Costo Actual:   301,457.00
-Gap (Desvío):   6.0139%
+Costo Actual:   304,746.00
+Gap (Desvío):   7.1706%
+Nodos:          1001
+Tiempo Población: 0.278675s
+Tiempo Scatter:   18.639555s
+Tiempo Golden:    23.278326s
+Tiempo 3-opt:     0.002846s
+Tiempo Prolog:    0.245396s
+Resultado Población: 346,292.00
+Resultado Scatter:   308,803.00
+Resultado Golden:    304,756.00
+Resultado 3-opt:     304,746.00
+Resultado Prolog:    304,746.00
+Mejora Población→Scatter: 10.8258%
+Mejora Scatter→Golden:   1.3105%
+Mejora Golden→3-opt:     0.0033%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 11.9974%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: Loggi-n401-k23 ---
 Costo Óptimo:   336,903.00
-Costo Actual:   348,872.00
-Gap (Desvío):   3.5527%
+Costo Actual:   347,722.00
+Gap (Desvío):   3.2113%
+Nodos:          401
+Tiempo Población: 0.063267s
+Tiempo Scatter:   2.493068s
+Tiempo Golden:    1.508749s
+Tiempo 3-opt:     0.000343s
+Tiempo Prolog:    0.238886s
+Resultado Población: 364,427.00
+Resultado Scatter:   348,454.00
+Resultado Golden:    347,722.00
+Resultado 3-opt:     347,722.00
+Resultado Prolog:    347,722.00
+Mejora Población→Scatter: 4.3830%
+Mejora Scatter→Golden:   0.2101%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 4.5839%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Loggi-n501-k24 ---
 Costo Óptimo:   177,176.00
-Costo Actual:   184,167.00
-Gap (Desvío):   3.9458%
+Costo Actual:   185,020.00
+Gap (Desvío):   4.4272%
+Nodos:          501
+Tiempo Población: 0.084354s
+Tiempo Scatter:   4.129724s
+Tiempo Golden:    2.851785s
+Tiempo 3-opt:     0.000592s
+Tiempo Prolog:    0.240732s
+Resultado Población: 208,050.00
+Resultado Scatter:   185,813.00
+Resultado Golden:    185,020.00
+Resultado 3-opt:     185,020.00
+Resultado Prolog:    185,020.00
+Mejora Población→Scatter: 10.6883%
+Mejora Scatter→Golden:   0.4268%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 11.0695%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Loggi-n601-k19 ---
 Costo Óptimo:   113,155.00
-Costo Actual:   117,183.00
-Gap (Desvío):   3.5597%
+Costo Actual:   116,394.00
+Gap (Desvío):   2.8624%
+Nodos:          601
+Tiempo Población: 0.108338s
+Tiempo Scatter:   6.580712s
+Tiempo Golden:    5.594377s
+Tiempo 3-opt:     0.001513s
+Tiempo Prolog:    0.241638s
+Resultado Población: 138,695.00
+Resultado Scatter:   117,466.00
+Resultado Golden:    116,394.00
+Resultado 3-opt:     116,394.00
+Resultado Prolog:    116,394.00
+Mejora Población→Scatter: 15.3062%
+Mejora Scatter→Golden:   0.9126%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 16.0792%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Loggi-n601-k42 ---
 Costo Óptimo:   347,046.00
-Costo Actual:   362,328.00
-Gap (Desvío):   4.4035%
+Costo Actual:   363,110.00
+Gap (Desvío):   4.6288%
+Nodos:          601
+Tiempo Población: 0.108279s
+Tiempo Scatter:   5.287874s
+Tiempo Golden:    3.215941s
+Tiempo 3-opt:     0.000332s
+Tiempo Prolog:    0.238923s
+Resultado Población: 395,950.00
+Resultado Scatter:   365,254.00
+Resultado Golden:    363,110.00
+Resultado 3-opt:     363,110.00
+Resultado Prolog:    363,110.00
+Mejora Población→Scatter: 7.7525%
+Mejora Scatter→Golden:   0.5870%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.2940%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Loggi-n901-k42 ---
 Costo Óptimo:   246,301.00
-Costo Actual:   259,669.00
-Gap (Desvío):   5.4275%
+Costo Actual:   258,810.00
+Gap (Desvío):   5.0787%
+Nodos:          901
+Tiempo Población: 0.233624s
+Tiempo Scatter:   9.407547s
+Tiempo Golden:    9.746299s
+Tiempo 3-opt:     0.001088s
+Tiempo Prolog:    0.240469s
+Resultado Población: 284,244.00
+Resultado Scatter:   260,237.00
+Resultado Golden:    258,810.00
+Resultado 3-opt:     258,810.00
+Resultado Prolog:    258,810.00
+Mejora Población→Scatter: 8.4459%
+Mejora Scatter→Golden:   0.5483%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.9479%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: ORTEC-n242-k12 ---
 Costo Óptimo:   123,750.00
-Costo Actual:   129,211.00
-Gap (Desvío):   4.4129%
+Costo Actual:   126,565.00
+Gap (Desvío):   2.2747%
+Nodos:          242
+Tiempo Población: 0.023584s
+Tiempo Scatter:   0.779066s
+Tiempo Golden:    0.559905s
+Tiempo 3-opt:     0.000226s
+Tiempo Prolog:    0.238776s
+Resultado Población: 140,875.00
+Resultado Scatter:   129,844.00
+Resultado Golden:    129,408.00
+Resultado 3-opt:     129,408.00
+Resultado Prolog:    126,565.00
+Mejora Población→Scatter: 7.8303%
+Mejora Scatter→Golden:   0.3358%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     2.1969%
+Mejora Total (Población→Prolog): 10.1579%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: ORTEC-n323-k21 ---
 Costo Óptimo:   214,071.00
-Costo Actual:   221,451.00
-Gap (Desvío):   3.4475%
+Costo Actual:   222,756.00
+Gap (Desvío):   4.0571%
+Nodos:          323
+Tiempo Población: 0.039206s
+Tiempo Scatter:   0.719171s
+Tiempo Golden:    0.797715s
+Tiempo 3-opt:     0.000207s
+Tiempo Prolog:    0.242812s
+Resultado Población: 242,715.00
+Resultado Scatter:   224,047.00
+Resultado Golden:    222,917.00
+Resultado 3-opt:     222,756.00
+Resultado Prolog:    222,756.00
+Mejora Población→Scatter: 7.6913%
+Mejora Scatter→Golden:   0.5044%
+Mejora Golden→3-opt:     0.0722%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.2232%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: ORTEC-n405-k18 ---
 Costo Óptimo:   200,986.00
-Costo Actual:   207,397.00
-Gap (Desvío):   3.1898%
+Costo Actual:   206,318.00
+Gap (Desvío):   2.6529%
+Nodos:          405
+Tiempo Población: 0.053944s
+Tiempo Scatter:   1.519264s
+Tiempo Golden:    1.816284s
+Tiempo 3-opt:     0.000557s
+Tiempo Prolog:    0.238162s
+Resultado Población: 232,203.00
+Resultado Scatter:   209,480.00
+Resultado Golden:    206,365.00
+Resultado 3-opt:     206,318.00
+Resultado Prolog:    206,318.00
+Mejora Población→Scatter: 9.7858%
+Mejora Scatter→Golden:   1.4870%
+Mejora Golden→3-opt:     0.0228%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 11.1476%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: ORTEC-n455-k41 ---
 Costo Óptimo:   292,485.00
-Costo Actual:   295,054.00
-Gap (Desvío):   0.8783%
-✅ Excelente resultado (Gap < 5%)
+Costo Actual:   291,990.00
+Gap (Desvío):   -0.1692%
+Nodos:          455
+Tiempo Población: 0.069792s
+Tiempo Scatter:   2.013033s
+Tiempo Golden:    1.504132s
+Tiempo 3-opt:     0.000164s
+Tiempo Prolog:    0.237810s
+Resultado Población: 328,828.00
+Resultado Scatter:   302,330.00
+Resultado Golden:    300,357.00
+Resultado 3-opt:     300,357.00
+Resultado Prolog:    291,990.00
+Mejora Población→Scatter: 8.0583%
+Mejora Scatter→Golden:   0.6526%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     2.7857%
+Mejora Total (Población→Prolog): 11.2028%
+🏆 ¡Increíble! Has alcanzado o mejorado la solución óptima.
 ----------------------------------------
 --- Comparando Instancia: ORTEC-n510-k23 ---
 Costo Óptimo:   184,529.00
-Costo Actual:   191,194.00
-Gap (Desvío):   3.6119%
+Costo Actual:   190,090.00
+Gap (Desvío):   3.0136%
+Nodos:          510
+Tiempo Población: 0.078878s
+Tiempo Scatter:   1.737702s
+Tiempo Golden:    2.769297s
+Tiempo 3-opt:     0.000686s
+Tiempo Prolog:    0.238329s
+Resultado Población: 203,803.00
+Resultado Scatter:   191,645.00
+Resultado Golden:    190,090.00
+Resultado 3-opt:     190,090.00
+Resultado Prolog:    190,090.00
+Mejora Población→Scatter: 5.9656%
+Mejora Scatter→Golden:   0.8114%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 6.7286%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: ORTEC-n701-k64 ---
 Costo Óptimo:   445,541.00
-Costo Actual:   469,240.00
-Gap (Desvío):   5.3192%
-🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+Costo Actual:   463,499.00
+Gap (Desvío):   4.0306%
+Nodos:          701
+Tiempo Población: 0.141041s
+Tiempo Scatter:   4.199862s
+Tiempo Golden:    3.320223s
+Tiempo 3-opt:     0.000240s
+Tiempo Prolog:    0.240798s
+Resultado Población: 498,188.00
+Resultado Scatter:   468,500.00
+Resultado Golden:    465,011.00
+Resultado 3-opt:     464,963.00
+Resultado Prolog:    463,499.00
+Mejora Población→Scatter: 5.9592%
+Mejora Scatter→Golden:   0.7447%
+Mejora Golden→3-opt:     0.0103%
+Mejora 3-opt→Prolog:     0.3149%
+Mejora Total (Población→Prolog): 6.9630%
+✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 
->> Resumen Carpeta DIMACS: 12 instancias | Gap Promedio = 3.9802%
+>> Resumen Carpeta DIMACS: 12 instancias | Gap Promedio = 3.6032%
 
 ========================================
 Carpeta: Golden
 ========================================
 --- Comparando Instancia: Golden_1 ---
 Costo Óptimo:   5,623.47
-Costo Actual:   5,642.00
-Gap (Desvío):   0.3295%
+Costo Actual:   5,634.00
+Gap (Desvío):   0.1873%
+Nodos:          241
+Tiempo Población: 0.017317s
+Tiempo Scatter:   0.786008s
+Tiempo Golden:    0.749920s
+Tiempo 3-opt:     0.000433s
+Tiempo Prolog:    0.239627s
+Resultado Población: 5,784.76
+Resultado Scatter:   5,635.83
+Resultado Golden:    5,633.76
+Resultado 3-opt:     5,633.76
+Resultado Prolog:    5,633.76
+Mejora Población→Scatter: 2.5744%
+Mejora Scatter→Golden:   0.0368%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 2.6103%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Golden_10 ---
 Costo Óptimo:   735.43
-Costo Actual:   736.00
-Gap (Desvío):   0.0779%
+Costo Actual:   751.00
+Gap (Desvío):   2.1175%
+Nodos:          324
+Tiempo Población: 0.028898s
+Tiempo Scatter:   1.375759s
+Tiempo Golden:    1.134371s
+Tiempo 3-opt:     0.000549s
+Tiempo Prolog:    0.234348s
+Resultado Población: 863.34
+Resultado Scatter:   781.82
+Resultado Golden:    781.00
+Resultado 3-opt:     781.00
+Resultado Prolog:    750.86
+Mejora Población→Scatter: 9.4415%
+Mejora Scatter→Golden:   0.1048%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     3.8602%
+Mejora Total (Población→Prolog): 13.0284%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Golden_11 ---
 Costo Óptimo:   911.98
-Costo Actual:   966.00
-Gap (Desvío):   5.9234%
+Costo Actual:   979.00
+Gap (Desvío):   7.3488%
+Nodos:          400
+Tiempo Población: 0.037693s
+Tiempo Scatter:   0.898668s
+Tiempo Golden:    2.785555s
+Tiempo 3-opt:     0.000827s
+Tiempo Prolog:    0.239312s
+Resultado Población: 1,092.64
+Resultado Scatter:   1,000.26
+Resultado Golden:    978.84
+Resultado 3-opt:     978.84
+Resultado Prolog:    978.84
+Mejora Población→Scatter: 8.4553%
+Mejora Scatter→Golden:   2.1414%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 10.4157%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: Golden_12 ---
 Costo Óptimo:   1,100.67
-Costo Actual:   1,151.00
-Gap (Desvío):   4.5731%
-✅ Excelente resultado (Gap < 5%)
+Costo Actual:   1,164.00
+Gap (Desvío):   5.7542%
+Nodos:          484
+Tiempo Población: 0.054172s
+Tiempo Scatter:   2.306827s
+Tiempo Golden:    3.694846s
+Tiempo 3-opt:     0.001162s
+Tiempo Prolog:    0.234001s
+Resultado Población: 1,289.58
+Resultado Scatter:   1,186.43
+Resultado Golden:    1,164.16
+Resultado 3-opt:     1,164.16
+Resultado Prolog:    1,164.16
+Mejora Población→Scatter: 7.9989%
+Mejora Scatter→Golden:   1.8773%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 9.7260%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: Golden_13 ---
 Costo Óptimo:   857.19
-Costo Actual:   892.00
-Gap (Desvío):   4.0611%
+Costo Actual:   894.00
+Gap (Desvío):   4.2944%
+Nodos:          253
+Tiempo Población: 0.021390s
+Tiempo Scatter:   1.058073s
+Tiempo Golden:    0.423757s
+Tiempo 3-opt:     0.000086s
+Tiempo Prolog:    0.236276s
+Resultado Población: 1,041.53
+Resultado Scatter:   896.42
+Resultado Golden:    893.80
+Resultado 3-opt:     893.80
+Resultado Prolog:    893.80
+Mejora Población→Scatter: 13.9317%
+Mejora Scatter→Golden:   0.2933%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 14.1841%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Golden_14 ---
 Costo Óptimo:   1,080.55
-Costo Actual:   1,115.00
-Gap (Desvío):   3.1882%
+Costo Actual:   1,118.00
+Gap (Desvío):   3.4658%
+Nodos:          321
+Tiempo Población: 0.031374s
+Tiempo Scatter:   1.889749s
+Tiempo Golden:    0.726789s
+Tiempo 3-opt:     0.000143s
+Tiempo Prolog:    0.237484s
+Resultado Población: 1,330.27
+Resultado Scatter:   1,131.31
+Resultado Golden:    1,118.40
+Resultado 3-opt:     1,118.40
+Resultado Prolog:    1,118.40
+Mejora Población→Scatter: 14.9569%
+Mejora Scatter→Golden:   1.1406%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 15.9269%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Golden_15 ---
 Costo Óptimo:   1,337.27
-Costo Actual:   1,401.00
-Gap (Desvío):   4.7659%
+Costo Actual:   1,395.00
+Gap (Desvío):   4.3172%
+Nodos:          397
+Tiempo Población: 0.040841s
+Tiempo Scatter:   1.774435s
+Tiempo Golden:    1.086455s
+Tiempo 3-opt:     0.000211s
+Tiempo Prolog:    0.241800s
+Resultado Población: 1,630.12
+Resultado Scatter:   1,406.66
+Resultado Golden:    1,395.42
+Resultado 3-opt:     1,395.42
+Resultado Prolog:    1,395.42
+Mejora Población→Scatter: 13.7078%
+Mejora Scatter→Golden:   0.7995%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 14.3977%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Golden_16 ---
 Costo Óptimo:   1,611.28
-Costo Actual:   1,695.00
-Gap (Desvío):   5.1961%
-🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+Costo Actual:   1,690.00
+Gap (Desvío):   4.8858%
+Nodos:          481
+Tiempo Población: 0.060884s
+Tiempo Scatter:   3.213152s
+Tiempo Golden:    1.975437s
+Tiempo 3-opt:     0.000320s
+Tiempo Prolog:    0.242836s
+Resultado Población: 2,010.39
+Resultado Scatter:   1,717.91
+Resultado Golden:    1,693.46
+Resultado 3-opt:     1,690.18
+Resultado Prolog:    1,690.18
+Mejora Población→Scatter: 14.5482%
+Mejora Scatter→Golden:   1.4232%
+Mejora Golden→3-opt:     0.1941%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 15.9279%
+✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Golden_17 ---
 Costo Óptimo:   707.76
-Costo Actual:   733.00
-Gap (Desvío):   3.5668%
+Costo Actual:   729.00
+Gap (Desvío):   3.0016%
+Nodos:          241
+Tiempo Población: 0.022027s
+Tiempo Scatter:   0.918670s
+Tiempo Golden:    0.376360s
+Tiempo 3-opt:     0.000080s
+Tiempo Prolog:    0.236824s
+Resultado Población: 858.01
+Resultado Scatter:   731.88
+Resultado Golden:    728.80
+Resultado 3-opt:     728.80
+Resultado Prolog:    728.80
+Mejora Población→Scatter: 14.7000%
+Mejora Scatter→Golden:   0.4219%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 15.0599%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Golden_18 ---
 Costo Óptimo:   995.13
-Costo Actual:   1,044.00
-Gap (Desvío):   4.9106%
+Costo Actual:   1,029.00
+Gap (Desvío):   3.4033%
+Nodos:          301
+Tiempo Población: 0.031101s
+Tiempo Scatter:   1.862006s
+Tiempo Golden:    0.653862s
+Tiempo 3-opt:     0.000103s
+Tiempo Prolog:    0.243248s
+Resultado Población: 1,200.21
+Resultado Scatter:   1,033.77
+Resultado Golden:    1,029.35
+Resultado 3-opt:     1,029.35
+Resultado Prolog:    1,029.35
+Mejora Población→Scatter: 13.8675%
+Mejora Scatter→Golden:   0.4274%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 14.2356%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Golden_19 ---
 Costo Óptimo:   1,365.60
-Costo Actual:   1,421.00
-Gap (Desvío):   4.0568%
+Costo Actual:   1,426.00
+Gap (Desvío):   4.4230%
+Nodos:          361
+Tiempo Población: 0.040493s
+Tiempo Scatter:   2.300694s
+Tiempo Golden:    1.067752s
+Tiempo 3-opt:     0.000140s
+Tiempo Prolog:    0.241152s
+Resultado Población: 1,646.24
+Resultado Scatter:   1,432.11
+Resultado Golden:    1,426.77
+Resultado 3-opt:     1,426.28
+Resultado Prolog:    1,426.28
+Mejora Población→Scatter: 13.0070%
+Mejora Scatter→Golden:   0.3731%
+Mejora Golden→3-opt:     0.0345%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 13.3615%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Golden_2 ---
 Costo Óptimo:   8,404.61
-Costo Actual:   8,732.00
-Gap (Desvío):   3.8954%
+Costo Actual:   8,628.00
+Gap (Desvío):   2.6579%
+Nodos:          321
+Tiempo Población: 0.029236s
+Tiempo Scatter:   1.429723s
+Tiempo Golden:    1.769979s
+Tiempo 3-opt:     0.000827s
+Tiempo Prolog:    0.243178s
+Resultado Población: 9,448.94
+Resultado Scatter:   8,731.97
+Resultado Golden:    8,627.79
+Resultado 3-opt:     8,627.79
+Resultado Prolog:    8,627.79
+Mejora Población→Scatter: 7.5878%
+Mejora Scatter→Golden:   1.1931%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.6904%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Golden_20 ---
 Costo Óptimo:   1,817.59
-Costo Actual:   1,930.00
-Gap (Desvío):   6.1846%
-🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+Costo Actual:   1,899.00
+Gap (Desvío):   4.4790%
+Nodos:          421
+Tiempo Población: 0.049587s
+Tiempo Scatter:   3.373111s
+Tiempo Golden:    1.502384s
+Tiempo 3-opt:     0.000182s
+Tiempo Prolog:    0.238032s
+Resultado Población: 2,195.93
+Resultado Scatter:   1,908.43
+Resultado Golden:    1,898.62
+Resultado 3-opt:     1,898.62
+Resultado Prolog:    1,898.62
+Mejora Población→Scatter: 13.0927%
+Mejora Scatter→Golden:   0.5138%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 13.5392%
+✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Golden_3 ---
 Costo Óptimo:   10,997.80
-Costo Actual:   11,534.00
-Gap (Desvío):   4.8755%
+Costo Actual:   11,539.00
+Gap (Desvío):   4.9210%
+Nodos:          401
+Tiempo Población: 0.041505s
+Tiempo Scatter:   2.522103s
+Tiempo Golden:    3.798455s
+Tiempo 3-opt:     0.001561s
+Tiempo Prolog:    0.245597s
+Resultado Población: 12,216.86
+Resultado Scatter:   11,625.01
+Resultado Golden:    11,538.66
+Resultado 3-opt:     11,538.66
+Resultado Prolog:    11,538.66
+Mejora Población→Scatter: 4.8446%
+Mejora Scatter→Golden:   0.7428%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 5.5514%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Golden_4 ---
 Costo Óptimo:   13,588.60
-Costo Actual:   14,313.00
-Gap (Desvío):   5.3309%
-🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+Costo Actual:   14,241.00
+Gap (Desvío):   4.8011%
+Nodos:          481
+Tiempo Población: 0.056901s
+Tiempo Scatter:   4.044070s
+Tiempo Golden:    8.001481s
+Tiempo 3-opt:     0.002455s
+Tiempo Prolog:    0.246422s
+Resultado Población: 15,623.83
+Resultado Scatter:   14,863.15
+Resultado Golden:    14,264.51
+Resultado 3-opt:     14,241.31
+Resultado Prolog:    14,241.31
+Mejora Población→Scatter: 4.8687%
+Mejora Scatter→Golden:   4.0277%
+Mejora Golden→3-opt:     0.1627%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.8488%
+✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Golden_5 ---
 Costo Óptimo:   6,460.98
-Costo Actual:   6,474.00
-Gap (Desvío):   0.2015%
+Costo Actual:   6,668.00
+Gap (Desvío):   3.2042%
+Nodos:          201
+Tiempo Población: 0.012199s
+Tiempo Scatter:   0.693703s
+Tiempo Golden:    0.886825s
+Tiempo 3-opt:     0.000727s
+Tiempo Prolog:    0.247847s
+Resultado Población: 7,544.19
+Resultado Scatter:   6,708.94
+Resultado Golden:    6,667.50
+Resultado 3-opt:     6,667.50
+Resultado Prolog:    6,667.50
+Mejora Población→Scatter: 11.0714%
+Mejora Scatter→Golden:   0.6176%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 11.6207%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Golden_6 ---
 Costo Óptimo:   8,400.33
-Costo Actual:   8,696.00
-Gap (Desvío):   3.5197%
+Costo Actual:   8,694.00
+Gap (Desvío):   3.4959%
+Nodos:          281
+Tiempo Población: 0.022831s
+Tiempo Scatter:   2.113601s
+Tiempo Golden:    1.941305s
+Tiempo 3-opt:     0.000986s
+Tiempo Prolog:    0.245821s
+Resultado Población: 9,488.18
+Resultado Scatter:   8,905.61
+Resultado Golden:    8,694.20
+Resultado 3-opt:     8,694.20
+Resultado Prolog:    8,694.20
+Mejora Población→Scatter: 6.1399%
+Mejora Scatter→Golden:   2.3739%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.3681%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Golden_7 ---
 Costo Óptimo:   10,102.70
-Costo Actual:   10,599.00
-Gap (Desvío):   4.9125%
+Costo Actual:   10,395.00
+Gap (Desvío):   2.8933%
+Nodos:          361
+Tiempo Población: 0.035866s
+Tiempo Scatter:   3.198503s
+Tiempo Golden:    2.938136s
+Tiempo 3-opt:     0.001444s
+Tiempo Prolog:    0.245113s
+Resultado Población: 11,231.18
+Resultado Scatter:   10,640.12
+Resultado Golden:    10,395.35
+Resultado 3-opt:     10,395.35
+Resultado Prolog:    10,395.35
+Mejora Población→Scatter: 5.2627%
+Mejora Scatter→Golden:   2.3004%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 7.4420%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Golden_8 ---
 Costo Óptimo:   11,635.30
-Costo Actual:   12,280.00
-Gap (Desvío):   5.5409%
+Costo Actual:   12,298.00
+Gap (Desvío):   5.6956%
+Nodos:          441
+Tiempo Población: 0.047398s
+Tiempo Scatter:   3.578657s
+Tiempo Golden:    4.422631s
+Tiempo 3-opt:     0.001726s
+Tiempo Prolog:    0.248345s
+Resultado Población: 13,370.36
+Resultado Scatter:   12,322.02
+Resultado Golden:    12,298.28
+Resultado 3-opt:     12,298.28
+Resultado Prolog:    12,298.28
+Mejora Población→Scatter: 7.8408%
+Mejora Scatter→Golden:   0.1927%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.0183%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: Golden_9 ---
 Costo Óptimo:   579.70
-Costo Actual:   598.00
-Gap (Desvío):   3.1564%
-✅ Excelente resultado (Gap < 5%)
+Costo Actual:   577.00
+Gap (Desvío):   -0.4661%
+Nodos:          256
+Tiempo Población: 0.019313s
+Tiempo Scatter:   1.350970s
+Tiempo Golden:    0.697367s
+Tiempo 3-opt:     0.000492s
+Tiempo Prolog:    0.243199s
+Resultado Población: 682.95
+Resultado Scatter:   600.44
+Resultado Golden:    597.64
+Resultado 3-opt:     597.64
+Resultado Prolog:    577.27
+Mejora Población→Scatter: 12.0816%
+Mejora Scatter→Golden:   0.4657%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     3.4097%
+Mejora Total (Población→Prolog): 15.4747%
+🏆 ¡Increíble! Has alcanzado o mejorado la solución óptima.
 ----------------------------------------
 
->> Resumen Carpeta Golden: 20 instancias | Gap Promedio = 3.9133%
+>> Resumen Carpeta Golden: 20 instancias | Gap Promedio = 3.7440%
 
 ========================================
 Carpeta: X
 ========================================
 --- Comparando Instancia: X-n1001-k43 ---
 Costo Óptimo:   72,355.00
-Costo Actual:   76,973.00
-Gap (Desvío):   6.3824%
+Costo Actual:   77,141.00
+Gap (Desvío):   6.6146%
+Nodos:          1001
+Tiempo Población: 0.272387s
+Tiempo Scatter:   13.508495s
+Tiempo Golden:    16.418086s
+Tiempo 3-opt:     0.001529s
+Tiempo Prolog:    0.240161s
+Resultado Población: 84,903.02
+Resultado Scatter:   77,800.67
+Resultado Golden:    77,149.63
+Resultado 3-opt:     77,149.63
+Resultado Prolog:    77,140.76
+Mejora Población→Scatter: 8.3653%
+Mejora Scatter→Golden:   0.8368%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0115%
+Mejora Total (Población→Prolog): 9.1425%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n101-k25 ---
 Costo Óptimo:   27,591.00
-Costo Actual:   28,222.00
-Gap (Desvío):   2.2870%
+Costo Actual:   28,174.00
+Gap (Desvío):   2.1130%
+Nodos:          101
+Tiempo Población: 0.005032s
+Tiempo Scatter:   0.154640s
+Tiempo Golden:    0.070439s
+Tiempo 3-opt:     0.000007s
+Tiempo Prolog:    0.232278s
+Resultado Población: 31,519.76
+Resultado Scatter:   28,193.14
+Resultado Golden:    28,174.36
+Resultado 3-opt:     28,174.36
+Resultado Prolog:    28,174.36
+Mejora Población→Scatter: 10.5541%
+Mejora Scatter→Golden:   0.0666%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 10.6137%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n106-k14 ---
 Costo Óptimo:   26,362.00
-Costo Actual:   26,974.00
-Gap (Desvío):   2.3215%
+Costo Actual:   26,855.00
+Gap (Desvío):   1.8701%
+Nodos:          106
+Tiempo Población: 0.005879s
+Tiempo Scatter:   0.102183s
+Tiempo Golden:    0.075006s
+Tiempo 3-opt:     0.000017s
+Tiempo Prolog:    0.237146s
+Resultado Población: 28,322.42
+Resultado Scatter:   26,925.27
+Resultado Golden:    26,855.30
+Resultado 3-opt:     26,855.30
+Resultado Prolog:    26,855.30
+Mejora Población→Scatter: 4.9330%
+Mejora Scatter→Golden:   0.2599%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 5.1801%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n110-k13 ---
 Costo Óptimo:   14,971.00
-Costo Actual:   15,191.00
-Gap (Desvío):   1.4695%
+Costo Actual:   15,240.00
+Gap (Desvío):   1.7968%
+Nodos:          110
+Tiempo Población: 0.005629s
+Tiempo Scatter:   0.143629s
+Tiempo Golden:    0.076447s
+Tiempo 3-opt:     0.000022s
+Tiempo Prolog:    0.242803s
+Resultado Población: 17,217.32
+Resultado Scatter:   15,243.03
+Resultado Golden:    15,239.96
+Resultado 3-opt:     15,239.96
+Resultado Prolog:    15,239.96
+Mejora Población→Scatter: 11.4669%
+Mejora Scatter→Golden:   0.0201%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 11.4847%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n115-k10 ---
 Costo Óptimo:   12,747.00
-Costo Actual:   12,793.00
-Gap (Desvío):   0.3609%
+Costo Actual:   12,884.00
+Gap (Desvío):   1.0748%
+Nodos:          115
+Tiempo Población: 0.006578s
+Tiempo Scatter:   0.253297s
+Tiempo Golden:    0.122003s
+Tiempo 3-opt:     0.000064s
+Tiempo Prolog:    0.236048s
+Resultado Población: 15,529.75
+Resultado Scatter:   12,885.33
+Resultado Golden:    12,883.62
+Resultado 3-opt:     12,883.62
+Resultado Prolog:    12,883.62
+Mejora Población→Scatter: 17.0281%
+Mejora Scatter→Golden:   0.0132%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 17.0391%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n120-k6 ---
 Costo Óptimo:   13,332.00
-Costo Actual:   13,634.00
-Gap (Desvío):   2.2652%
+Costo Actual:   13,575.00
+Gap (Desvío):   1.8227%
+Nodos:          120
+Tiempo Población: 0.006762s
+Tiempo Scatter:   0.161614s
+Tiempo Golden:    0.151521s
+Tiempo 3-opt:     0.000121s
+Tiempo Prolog:    0.234980s
+Resultado Población: 16,124.85
+Resultado Scatter:   13,833.82
+Resultado Golden:    13,574.95
+Resultado 3-opt:     13,574.95
+Resultado Prolog:    13,574.95
+Mejora Población→Scatter: 14.2081%
+Mejora Scatter→Golden:   1.8712%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 15.8135%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n125-k30 ---
 Costo Óptimo:   55,539.00
-Costo Actual:   57,166.00
-Gap (Desvío):   2.9295%
+Costo Actual:   57,251.00
+Gap (Desvío):   3.0825%
+Nodos:          125
+Tiempo Población: 0.008005s
+Tiempo Scatter:   0.336810s
+Tiempo Golden:    0.111981s
+Tiempo 3-opt:     0.000013s
+Tiempo Prolog:    0.236639s
+Resultado Población: 63,707.90
+Resultado Scatter:   57,372.78
+Resultado Golden:    57,250.98
+Resultado 3-opt:     57,250.98
+Resultado Prolog:    57,250.98
+Mejora Población→Scatter: 9.9440%
+Mejora Scatter→Golden:   0.2123%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 10.1352%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n129-k18 ---
 Costo Óptimo:   28,940.00
-Costo Actual:   29,496.00
-Gap (Desvío):   1.9212%
+Costo Actual:   29,435.00
+Gap (Desvío):   1.7104%
+Nodos:          129
+Tiempo Población: 0.008388s
+Tiempo Scatter:   0.264726s
+Tiempo Golden:    0.109583s
+Tiempo 3-opt:     0.000028s
+Tiempo Prolog:    0.240346s
+Resultado Población: 32,056.53
+Resultado Scatter:   29,447.91
+Resultado Golden:    29,435.10
+Resultado 3-opt:     29,435.10
+Resultado Prolog:    29,435.10
+Mejora Población→Scatter: 8.1376%
+Mejora Scatter→Golden:   0.0435%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.1775%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n134-k13 ---
 Costo Óptimo:   10,916.00
-Costo Actual:   11,390.00
-Gap (Desvío):   4.3422%
+Costo Actual:   11,183.00
+Gap (Desvío):   2.4460%
+Nodos:          134
+Tiempo Población: 0.008627s
+Tiempo Scatter:   0.263755s
+Tiempo Golden:    0.141952s
+Tiempo 3-opt:     0.000064s
+Tiempo Prolog:    0.238038s
+Resultado Población: 12,745.31
+Resultado Scatter:   11,192.96
+Resultado Golden:    11,183.04
+Resultado 3-opt:     11,183.04
+Resultado Prolog:    11,183.04
+Mejora Población→Scatter: 12.1798%
+Mejora Scatter→Golden:   0.0886%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 12.2576%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n139-k10 ---
 Costo Óptimo:   13,590.00
-Costo Actual:   14,240.00
-Gap (Desvío):   4.7829%
+Costo Actual:   13,755.00
+Gap (Desvío):   1.2141%
+Nodos:          139
+Tiempo Población: 0.009015s
+Tiempo Scatter:   0.286702s
+Tiempo Golden:    0.150463s
+Tiempo 3-opt:     0.000071s
+Tiempo Prolog:    0.239842s
+Resultado Población: 16,560.69
+Resultado Scatter:   13,762.55
+Resultado Golden:    13,755.14
+Resultado 3-opt:     13,755.14
+Resultado Prolog:    13,755.14
+Mejora Población→Scatter: 16.8963%
+Mejora Scatter→Golden:   0.0538%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 16.9410%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n143-k7 ---
 Costo Óptimo:   15,700.00
-Costo Actual:   16,397.00
-Gap (Desvío):   4.4395%
+Costo Actual:   16,220.00
+Gap (Desvío):   3.3121%
+Nodos:          143
+Tiempo Población: 0.009581s
+Tiempo Scatter:   0.245734s
+Tiempo Golden:    0.231699s
+Tiempo 3-opt:     0.000181s
+Tiempo Prolog:    0.239579s
+Resultado Población: 19,580.57
+Resultado Scatter:   16,345.93
+Resultado Golden:    16,219.55
+Resultado 3-opt:     16,219.55
+Resultado Prolog:    16,219.55
+Mejora Población→Scatter: 16.5196%
+Mejora Scatter→Golden:   0.7732%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 17.1651%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n148-k46 ---
 Costo Óptimo:   43,448.00
-Costo Actual:   44,167.00
-Gap (Desvío):   1.6549%
+Costo Actual:   44,216.00
+Gap (Desvío):   1.7676%
+Nodos:          148
+Tiempo Población: 0.010733s
+Tiempo Scatter:   0.329267s
+Tiempo Golden:    0.132905s
+Tiempo 3-opt:     0.000008s
+Tiempo Prolog:    0.234397s
+Resultado Población: 49,602.22
+Resultado Scatter:   44,302.91
+Resultado Golden:    44,215.59
+Resultado 3-opt:     44,215.59
+Resultado Prolog:    44,215.59
+Mejora Población→Scatter: 10.6836%
+Mejora Scatter→Golden:   0.1971%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 10.8597%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n153-k22 ---
 Costo Óptimo:   21,220.00
-Costo Actual:   22,055.00
-Gap (Desvío):   3.9350%
+Costo Actual:   22,017.00
+Gap (Desvío):   3.7559%
+Nodos:          153
+Tiempo Población: 0.010858s
+Tiempo Scatter:   0.922150s
+Tiempo Golden:    0.187105s
+Tiempo 3-opt:     0.000043s
+Tiempo Prolog:    0.236853s
+Resultado Población: 26,720.85
+Resultado Scatter:   22,027.73
+Resultado Golden:    22,017.13
+Resultado 3-opt:     22,017.13
+Resultado Prolog:    22,017.13
+Mejora Población→Scatter: 17.5635%
+Mejora Scatter→Golden:   0.0481%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 17.6032%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n157-k13 ---
 Costo Óptimo:   16,876.00
-Costo Actual:   17,201.00
-Gap (Desvío):   1.9258%
+Costo Actual:   17,127.00
+Gap (Desvío):   1.4873%
+Nodos:          157
+Tiempo Población: 0.010444s
+Tiempo Scatter:   0.180679s
+Tiempo Golden:    0.174397s
+Tiempo 3-opt:     0.000071s
+Tiempo Prolog:    0.239423s
+Resultado Población: 18,736.81
+Resultado Scatter:   17,215.13
+Resultado Golden:    17,126.52
+Resultado 3-opt:     17,126.52
+Resultado Prolog:    17,126.52
+Mejora Población→Scatter: 8.1213%
+Mejora Scatter→Golden:   0.5147%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.5942%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n162-k11 ---
 Costo Óptimo:   14,138.00
-Costo Actual:   14,452.00
-Gap (Desvío):   2.2210%
+Costo Actual:   14,446.00
+Gap (Desvío):   2.1785%
+Nodos:          162
+Tiempo Población: 0.011057s
+Tiempo Scatter:   0.204031s
+Tiempo Golden:    0.126323s
+Tiempo 3-opt:     0.000092s
+Tiempo Prolog:    0.244896s
+Resultado Población: 17,566.96
+Resultado Scatter:   14,447.00
+Resultado Golden:    14,446.23
+Resultado 3-opt:     14,446.23
+Resultado Prolog:    14,446.23
+Mejora Población→Scatter: 17.7604%
+Mejora Scatter→Golden:   0.0053%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 17.7648%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n167-k10 ---
 Costo Óptimo:   20,557.00
-Costo Actual:   21,303.00
-Gap (Desvío):   3.6289%
-✅ Excelente resultado (Gap < 5%)
+Costo Actual:   20,314.00
+Gap (Desvío):   -1.1821%
+Nodos:          167
+Tiempo Población: 0.011970s
+Tiempo Scatter:   0.252700s
+Tiempo Golden:    0.290572s
+Tiempo 3-opt:     0.000131s
+Tiempo Prolog:    0.233983s
+Resultado Población: 24,670.83
+Resultado Scatter:   21,537.01
+Resultado Golden:    21,161.60
+Resultado 3-opt:     21,161.60
+Resultado Prolog:    20,314.20
+Mejora Población→Scatter: 12.7025%
+Mejora Scatter→Golden:   1.7431%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     4.0044%
+Mejora Total (Población→Prolog): 17.6590%
+🏆 ¡Increíble! Has alcanzado o mejorado la solución óptima.
 ----------------------------------------
 --- Comparando Instancia: X-n172-k51 ---
 Costo Óptimo:   45,607.00
-Costo Actual:   46,284.00
-Gap (Desvío):   1.4844%
+Costo Actual:   46,596.00
+Gap (Desvío):   2.1685%
+Nodos:          172
+Tiempo Población: 0.012601s
+Tiempo Scatter:   0.456655s
+Tiempo Golden:    0.183943s
+Tiempo 3-opt:     0.000015s
+Tiempo Prolog:    0.276774s
+Resultado Población: 51,652.37
+Resultado Scatter:   46,811.04
+Resultado Golden:    46,595.95
+Resultado 3-opt:     46,595.95
+Resultado Prolog:    46,595.95
+Mejora Población→Scatter: 9.3729%
+Mejora Scatter→Golden:   0.4595%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 9.7893%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n176-k26 ---
 Costo Óptimo:   47,812.00
-Costo Actual:   49,492.00
-Gap (Desvío):   3.5138%
+Costo Actual:   48,977.00
+Gap (Desvío):   2.4366%
+Nodos:          176
+Tiempo Población: 0.013609s
+Tiempo Scatter:   0.825680s
+Tiempo Golden:    0.261604s
+Tiempo 3-opt:     0.000036s
+Tiempo Prolog:    0.232996s
+Resultado Población: 60,100.24
+Resultado Scatter:   49,396.77
+Resultado Golden:    49,384.67
+Resultado 3-opt:     49,384.67
+Resultado Prolog:    48,977.15
+Mejora Población→Scatter: 17.8094%
+Mejora Scatter→Golden:   0.0245%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.8252%
+Mejora Total (Población→Prolog): 18.5076%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n181-k23 ---
 Costo Óptimo:   25,569.00
-Costo Actual:   25,944.00
-Gap (Desvío):   1.4666%
+Costo Actual:   25,783.00
+Gap (Desvío):   0.8370%
+Nodos:          181
+Tiempo Población: 0.014164s
+Tiempo Scatter:   0.357717s
+Tiempo Golden:    0.221595s
+Tiempo 3-opt:     0.000032s
+Tiempo Prolog:    0.240350s
+Resultado Población: 27,780.66
+Resultado Scatter:   25,873.97
+Resultado Golden:    25,782.72
+Resultado 3-opt:     25,782.72
+Resultado Prolog:    25,782.72
+Mejora Población→Scatter: 6.8634%
+Mejora Scatter→Golden:   0.3527%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 7.1918%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n186-k15 ---
 Costo Óptimo:   24,145.00
-Costo Actual:   25,251.00
-Gap (Desvío):   4.5807%
+Costo Actual:   25,307.00
+Gap (Desvío):   4.8126%
+Nodos:          186
+Tiempo Población: 0.014591s
+Tiempo Scatter:   0.250888s
+Tiempo Golden:    0.236576s
+Tiempo 3-opt:     0.000076s
+Tiempo Prolog:    0.250659s
+Resultado Población: 28,674.10
+Resultado Scatter:   25,629.79
+Resultado Golden:    25,307.00
+Resultado 3-opt:     25,307.00
+Resultado Prolog:    25,307.00
+Mejora Población→Scatter: 10.6169%
+Mejora Scatter→Golden:   1.2594%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 11.7426%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n190-k8 ---
 Costo Óptimo:   16,980.00
-Costo Actual:   17,427.00
-Gap (Desvío):   2.6325%
+Costo Actual:   17,589.00
+Gap (Desvío):   3.5866%
+Nodos:          190
+Tiempo Población: 0.014817s
+Tiempo Scatter:   0.471058s
+Tiempo Golden:    0.513861s
+Tiempo 3-opt:     0.000290s
+Tiempo Prolog:    0.245739s
+Resultado Población: 19,450.33
+Resultado Scatter:   17,642.64
+Resultado Golden:    17,588.73
+Resultado 3-opt:     17,588.73
+Resultado Prolog:    17,588.73
+Mejora Población→Scatter: 9.2939%
+Mejora Scatter→Golden:   0.3056%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 9.5711%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n195-k51 ---
 Costo Óptimo:   44,225.00
-Costo Actual:   45,599.00
-Gap (Desvío):   3.1068%
+Costo Actual:   44,847.00
+Gap (Desvío):   1.4064%
+Nodos:          195
+Tiempo Población: 0.015738s
+Tiempo Scatter:   0.702949s
+Tiempo Golden:    0.246878s
+Tiempo 3-opt:     0.000013s
+Tiempo Prolog:    0.240036s
+Resultado Población: 50,283.23
+Resultado Scatter:   45,075.23
+Resultado Golden:    44,847.18
+Resultado 3-opt:     44,847.18
+Resultado Prolog:    44,847.18
+Mejora Población→Scatter: 10.3573%
+Mejora Scatter→Golden:   0.5059%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 10.8109%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n200-k36 ---
 Costo Óptimo:   58,578.00
-Costo Actual:   60,542.00
-Gap (Desvío):   3.3528%
+Costo Actual:   60,290.00
+Gap (Desvío):   2.9226%
+Nodos:          200
+Tiempo Población: 0.016524s
+Tiempo Scatter:   0.416512s
+Tiempo Golden:    0.278160s
+Tiempo 3-opt:     0.000020s
+Tiempo Prolog:    0.233913s
+Resultado Población: 64,796.20
+Resultado Scatter:   60,423.81
+Resultado Golden:    60,290.08
+Resultado 3-opt:     60,290.08
+Resultado Prolog:    60,290.08
+Mejora Población→Scatter: 6.7479%
+Mejora Scatter→Golden:   0.2213%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 6.9543%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n204-k19 ---
 Costo Óptimo:   19,565.00
-Costo Actual:   20,462.00
-Gap (Desvío):   4.5847%
+Costo Actual:   20,248.00
+Gap (Desvío):   3.4909%
+Nodos:          204
+Tiempo Población: 0.016860s
+Tiempo Scatter:   0.348282s
+Tiempo Golden:    0.243237s
+Tiempo 3-opt:     0.000068s
+Tiempo Prolog:    0.241584s
+Resultado Población: 22,895.55
+Resultado Scatter:   20,271.68
+Resultado Golden:    20,248.34
+Resultado 3-opt:     20,248.34
+Resultado Prolog:    20,248.34
+Mejora Población→Scatter: 11.4602%
+Mejora Scatter→Golden:   0.1151%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 11.5621%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n209-k16 ---
 Costo Óptimo:   30,656.00
-Costo Actual:   32,129.00
-Gap (Desvío):   4.8049%
+Costo Actual:   32,025.00
+Gap (Desvío):   4.4657%
+Nodos:          209
+Tiempo Población: 0.017529s
+Tiempo Scatter:   0.454556s
+Tiempo Golden:    0.347355s
+Tiempo 3-opt:     0.000098s
+Tiempo Prolog:    0.242748s
+Resultado Población: 35,430.18
+Resultado Scatter:   32,302.93
+Resultado Golden:    32,025.27
+Resultado 3-opt:     32,025.27
+Resultado Prolog:    32,025.27
+Mejora Población→Scatter: 8.8265%
+Mejora Scatter→Golden:   0.8595%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 9.6102%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n214-k11 ---
 Costo Óptimo:   10,856.00
-Costo Actual:   11,418.00
-Gap (Desvío):   5.1769%
+Costo Actual:   11,440.00
+Gap (Desvío):   5.3795%
+Nodos:          214
+Tiempo Población: 0.019144s
+Tiempo Scatter:   1.167033s
+Tiempo Golden:    0.421588s
+Tiempo 3-opt:     0.000217s
+Tiempo Prolog:    0.248926s
+Resultado Población: 13,392.41
+Resultado Scatter:   11,454.48
+Resultado Golden:    11,445.54
+Resultado 3-opt:     11,440.04
+Resultado Prolog:    11,440.04
+Mejora Población→Scatter: 14.4703%
+Mejora Scatter→Golden:   0.0780%
+Mejora Golden→3-opt:     0.0481%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 14.5782%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n219-k73 ---
 Costo Óptimo:   117,595.00
-Costo Actual:   118,218.00
-Gap (Desvío):   0.5298%
+Costo Actual:   118,008.00
+Gap (Desvío):   0.3512%
+Nodos:          219
+Tiempo Población: 0.019772s
+Tiempo Scatter:   0.265175s
+Tiempo Golden:    0.296464s
+Tiempo 3-opt:     0.000008s
+Tiempo Prolog:    0.240901s
+Resultado Población: 119,348.93
+Resultado Scatter:   118,352.92
+Resultado Golden:    118,008.32
+Resultado 3-opt:     118,008.32
+Resultado Prolog:    118,008.32
+Mejora Población→Scatter: 0.8345%
+Mejora Scatter→Golden:   0.2912%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 1.1233%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n223-k34 ---
 Costo Óptimo:   40,437.00
-Costo Actual:   41,368.00
-Gap (Desvío):   2.3023%
+Costo Actual:   41,900.00
+Gap (Desvío):   3.6180%
+Nodos:          223
+Tiempo Población: 0.019631s
+Tiempo Scatter:   0.873569s
+Tiempo Golden:    0.349343s
+Tiempo 3-opt:     0.000038s
+Tiempo Prolog:    0.241246s
+Resultado Población: 46,085.61
+Resultado Scatter:   42,334.93
+Resultado Golden:    41,900.17
+Resultado 3-opt:     41,900.15
+Resultado Prolog:    41,900.15
+Mejora Población→Scatter: 8.1385%
+Mejora Scatter→Golden:   1.0270%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 9.0819%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n228-k23 ---
 Costo Óptimo:   25,742.00
-Costo Actual:   26,685.00
-Gap (Desvío):   3.6633%
+Costo Actual:   26,390.00
+Gap (Desvío):   2.5173%
+Nodos:          228
+Tiempo Población: 0.021813s
+Tiempo Scatter:   1.580454s
+Tiempo Golden:    0.508186s
+Tiempo 3-opt:     0.000102s
+Tiempo Prolog:    0.250190s
+Resultado Población: 32,987.76
+Resultado Scatter:   26,504.19
+Resultado Golden:    26,389.88
+Resultado 3-opt:     26,389.88
+Resultado Prolog:    26,389.88
+Mejora Población→Scatter: 19.6545%
+Mejora Scatter→Golden:   0.4313%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 20.0010%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n233-k16 ---
 Costo Óptimo:   19,230.00
-Costo Actual:   20,238.00
-Gap (Desvío):   5.2418%
-🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+Costo Actual:   20,186.00
+Gap (Desvío):   4.9714%
+Nodos:          233
+Tiempo Población: 0.022635s
+Tiempo Scatter:   0.815285s
+Tiempo Golden:    0.427156s
+Tiempo 3-opt:     0.000197s
+Tiempo Prolog:    0.256102s
+Resultado Población: 23,483.97
+Resultado Scatter:   20,196.34
+Resultado Golden:    20,186.21
+Resultado 3-opt:     20,186.21
+Resultado Prolog:    20,186.21
+Mejora Población→Scatter: 13.9995%
+Mejora Scatter→Golden:   0.0501%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 14.0426%
+✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n237-k14 ---
 Costo Óptimo:   27,042.00
-Costo Actual:   28,230.00
-Gap (Desvío):   4.3932%
-✅ Excelente resultado (Gap < 5%)
+Costo Actual:   28,530.00
+Gap (Desvío):   5.5026%
+Nodos:          237
+Tiempo Población: 0.022946s
+Tiempo Scatter:   0.526867s
+Tiempo Golden:    0.629440s
+Tiempo 3-opt:     0.000261s
+Tiempo Prolog:    0.249444s
+Resultado Población: 32,217.93
+Resultado Scatter:   28,798.82
+Resultado Golden:    28,555.26
+Resultado 3-opt:     28,530.27
+Resultado Prolog:    28,530.27
+Mejora Población→Scatter: 10.6124%
+Mejora Scatter→Golden:   0.8457%
+Mejora Golden→3-opt:     0.0875%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 11.4460%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n242-k48 ---
 Costo Óptimo:   82,751.00
-Costo Actual:   84,610.00
-Gap (Desvío):   2.2465%
+Costo Actual:   84,591.00
+Gap (Desvío):   2.2235%
+Nodos:          242
+Tiempo Población: 0.024508s
+Tiempo Scatter:   0.908322s
+Tiempo Golden:    0.376111s
+Tiempo 3-opt:     0.000028s
+Tiempo Prolog:    0.242844s
+Resultado Población: 93,436.78
+Resultado Scatter:   85,169.84
+Resultado Golden:    84,595.16
+Resultado 3-opt:     84,590.62
+Resultado Prolog:    84,590.62
+Mejora Población→Scatter: 8.8476%
+Mejora Scatter→Golden:   0.6748%
+Mejora Golden→3-opt:     0.0054%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 9.4675%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n247-k50 ---
 Costo Óptimo:   37,274.00
-Costo Actual:   38,327.00
-Gap (Desvío):   2.8250%
+Costo Actual:   38,293.00
+Gap (Desvío):   2.7338%
+Nodos:          247
+Tiempo Población: 0.026196s
+Tiempo Scatter:   3.039358s
+Tiempo Golden:    0.543331s
+Tiempo 3-opt:     0.000054s
+Tiempo Prolog:    0.248528s
+Resultado Población: 47,587.46
+Resultado Scatter:   38,304.25
+Resultado Golden:    38,292.67
+Resultado 3-opt:     38,292.67
+Resultado Prolog:    38,292.67
+Mejora Población→Scatter: 19.5077%
+Mejora Scatter→Golden:   0.0302%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 19.5320%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n251-k28 ---
 Costo Óptimo:   38,684.00
-Costo Actual:   39,893.00
-Gap (Desvío):   3.1253%
+Costo Actual:   39,970.00
+Gap (Desvío):   3.3244%
+Nodos:          251
+Tiempo Población: 0.024689s
+Tiempo Scatter:   0.694406s
+Tiempo Golden:    0.428018s
+Tiempo 3-opt:     0.000067s
+Tiempo Prolog:    0.246848s
+Resultado Población: 43,542.80
+Resultado Scatter:   40,102.22
+Resultado Golden:    39,970.10
+Resultado 3-opt:     39,970.10
+Resultado Prolog:    39,970.10
+Mejora Población→Scatter: 7.9016%
+Mejora Scatter→Golden:   0.3295%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.2050%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n256-k16 ---
 Costo Óptimo:   18,839.00
-Costo Actual:   19,315.00
-Gap (Desvío):   2.5267%
+Costo Actual:   19,132.00
+Gap (Desvío):   1.5553%
+Nodos:          256
+Tiempo Población: 0.024118s
+Tiempo Scatter:   1.109237s
+Tiempo Golden:    0.513859s
+Tiempo 3-opt:     0.000180s
+Tiempo Prolog:    0.244766s
+Resultado Población: 22,676.81
+Resultado Scatter:   19,176.35
+Resultado Golden:    19,132.02
+Resultado 3-opt:     19,132.02
+Resultado Prolog:    19,132.02
+Mejora Población→Scatter: 15.4363%
+Mejora Scatter→Golden:   0.2312%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 15.6318%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n261-k13 ---
 Costo Óptimo:   26,558.00
-Costo Actual:   27,691.00
-Gap (Desvío):   4.2661%
-✅ Excelente resultado (Gap < 5%)
+Costo Actual:   28,269.00
+Gap (Desvío):   6.4425%
+Nodos:          261
+Tiempo Población: 0.027446s
+Tiempo Scatter:   1.078169s
+Tiempo Golden:    0.760564s
+Tiempo 3-opt:     0.000317s
+Tiempo Prolog:    0.243355s
+Resultado Población: 32,140.93
+Resultado Scatter:   28,454.86
+Resultado Golden:    28,268.84
+Resultado 3-opt:     28,268.84
+Resultado Prolog:    28,268.84
+Mejora Población→Scatter: 11.4685%
+Mejora Scatter→Golden:   0.6537%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 12.0472%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n266-k58 ---
 Costo Óptimo:   75,478.00
-Costo Actual:   78,177.00
-Gap (Desvío):   3.5759%
+Costo Actual:   78,284.00
+Gap (Desvío):   3.7176%
+Nodos:          266
+Tiempo Población: 0.029004s
+Tiempo Scatter:   0.538345s
+Tiempo Golden:    0.498940s
+Tiempo 3-opt:     0.000017s
+Tiempo Prolog:    0.240028s
+Resultado Población: 83,771.18
+Resultado Scatter:   79,036.41
+Resultado Golden:    78,283.53
+Resultado 3-opt:     78,283.53
+Resultado Prolog:    78,283.53
+Mejora Población→Scatter: 5.6520%
+Mejora Scatter→Golden:   0.9526%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 6.5508%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n270-k35 ---
 Costo Óptimo:   35,291.00
-Costo Actual:   35,358.00
-Gap (Desvío):   0.1899%
+Costo Actual:   36,041.00
+Gap (Desvío):   2.1252%
+Nodos:          270
+Tiempo Población: 0.027998s
+Tiempo Scatter:   0.809748s
+Tiempo Golden:    0.440134s
+Tiempo 3-opt:     0.000046s
+Tiempo Prolog:    0.245678s
+Resultado Población: 39,677.73
+Resultado Scatter:   36,269.58
+Resultado Golden:    36,041.41
+Resultado 3-opt:     36,041.41
+Resultado Prolog:    36,041.41
+Mejora Población→Scatter: 8.5896%
+Mejora Scatter→Golden:   0.6291%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 9.1647%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n275-k28 ---
 Costo Óptimo:   21,245.00
-Costo Actual:   21,949.00
-Gap (Desvío):   3.3137%
+Costo Actual:   21,734.00
+Gap (Desvío):   2.3017%
+Nodos:          275
+Tiempo Población: 0.028923s
+Tiempo Scatter:   0.572163s
+Tiempo Golden:    0.591106s
+Tiempo 3-opt:     0.000075s
+Tiempo Prolog:    0.246772s
+Resultado Población: 23,819.09
+Resultado Scatter:   21,927.89
+Resultado Golden:    21,734.34
+Resultado 3-opt:     21,734.34
+Resultado Prolog:    21,734.34
+Mejora Población→Scatter: 7.9399%
+Mejora Scatter→Golden:   0.8827%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.7525%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n280-k17 ---
 Costo Óptimo:   33,503.00
-Costo Actual:   35,502.00
-Gap (Desvío):   5.9666%
+Costo Actual:   35,202.00
+Gap (Desvío):   5.0712%
+Nodos:          280
+Tiempo Población: 0.029539s
+Tiempo Scatter:   2.137652s
+Tiempo Golden:    0.931126s
+Tiempo 3-opt:     0.000253s
+Tiempo Prolog:    0.243946s
+Resultado Población: 42,068.98
+Resultado Scatter:   35,431.74
+Resultado Golden:    35,201.76
+Resultado 3-opt:     35,201.76
+Resultado Prolog:    35,201.76
+Mejora Población→Scatter: 15.7771%
+Mejora Scatter→Golden:   0.6491%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 16.3237%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n284-k15 ---
 Costo Óptimo:   20,226.00
-Costo Actual:   21,525.00
-Gap (Desvío):   6.4224%
-🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+Costo Actual:   21,215.00
+Gap (Desvío):   4.8897%
+Nodos:          284
+Tiempo Población: 0.031532s
+Tiempo Scatter:   1.091743s
+Tiempo Golden:    1.084360s
+Tiempo 3-opt:     0.000327s
+Tiempo Prolog:    0.307360s
+Resultado Población: 24,198.00
+Resultado Scatter:   21,363.27
+Resultado Golden:    21,214.93
+Resultado 3-opt:     21,214.93
+Resultado Prolog:    21,214.93
+Mejora Población→Scatter: 11.7147%
+Mejora Scatter→Golden:   0.6944%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 12.3277%
+✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n289-k60 ---
 Costo Óptimo:   95,151.00
-Costo Actual:   99,185.00
-Gap (Desvío):   4.2396%
+Costo Actual:   98,283.00
+Gap (Desvío):   3.2916%
+Nodos:          289
+Tiempo Población: 0.034050s
+Tiempo Scatter:   1.080408s
+Tiempo Golden:    0.593225s
+Tiempo 3-opt:     0.000036s
+Tiempo Prolog:    0.239549s
+Resultado Población: 105,597.55
+Resultado Scatter:   99,236.58
+Resultado Golden:    98,282.87
+Resultado 3-opt:     98,282.87
+Resultado Prolog:    98,282.87
+Mejora Población→Scatter: 6.0238%
+Mejora Scatter→Golden:   0.9610%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 6.9269%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n294-k50 ---
 Costo Óptimo:   47,161.00
-Costo Actual:   48,581.00
-Gap (Desvío):   3.0110%
+Costo Actual:   48,792.00
+Gap (Desvío):   3.4584%
+Nodos:          294
+Tiempo Población: 0.033511s
+Tiempo Scatter:   1.458180s
+Tiempo Golden:    0.584635s
+Tiempo 3-opt:     0.000034s
+Tiempo Prolog:    0.245572s
+Resultado Población: 54,666.01
+Resultado Scatter:   48,970.87
+Resultado Golden:    48,792.47
+Resultado 3-opt:     48,792.47
+Resultado Prolog:    48,792.47
+Mejora Población→Scatter: 10.4181%
+Mejora Scatter→Golden:   0.3643%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 10.7444%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n298-k31 ---
 Costo Óptimo:   34,231.00
-Costo Actual:   36,305.00
-Gap (Desvío):   6.0588%
-🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+Costo Actual:   35,701.00
+Gap (Desvío):   4.2944%
+Nodos:          298
+Tiempo Población: 0.033178s
+Tiempo Scatter:   0.870404s
+Tiempo Golden:    0.525920s
+Tiempo 3-opt:     0.000096s
+Tiempo Prolog:    0.247413s
+Resultado Población: 40,427.22
+Resultado Scatter:   35,950.68
+Resultado Golden:    35,700.73
+Resultado 3-opt:     35,700.73
+Resultado Prolog:    35,700.73
+Mejora Población→Scatter: 11.0731%
+Mejora Scatter→Golden:   0.6952%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 11.6913%
+✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n303-k21 ---
 Costo Óptimo:   21,736.00
-Costo Actual:   23,059.00
-Gap (Desvío):   6.0867%
-🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+Costo Actual:   22,684.00
+Gap (Desvío):   4.3614%
+Nodos:          303
+Tiempo Población: 0.034562s
+Tiempo Scatter:   1.095082s
+Tiempo Golden:    0.632026s
+Tiempo 3-opt:     0.000194s
+Tiempo Prolog:    0.256555s
+Resultado Población: 26,032.62
+Resultado Scatter:   22,697.03
+Resultado Golden:    22,684.06
+Resultado 3-opt:     22,684.06
+Resultado Prolog:    22,684.06
+Mejora Población→Scatter: 12.8131%
+Mejora Scatter→Golden:   0.0571%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 12.8629%
+✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n308-k13 ---
 Costo Óptimo:   25,859.00
-Costo Actual:   27,045.00
-Gap (Desvío):   4.5864%
+Costo Actual:   26,979.00
+Gap (Desvío):   4.3312%
+Nodos:          308
+Tiempo Población: 0.037991s
+Tiempo Scatter:   2.370076s
+Tiempo Golden:    1.563821s
+Tiempo 3-opt:     0.000610s
+Tiempo Prolog:    0.256106s
+Resultado Población: 32,953.90
+Resultado Scatter:   27,636.51
+Resultado Golden:    27,189.71
+Resultado 3-opt:     27,189.71
+Resultado Prolog:    26,979.18
+Mejora Población→Scatter: 16.1358%
+Mejora Scatter→Golden:   1.6167%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.7743%
+Mejora Total (Población→Prolog): 18.1305%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n313-k71 ---
 Costo Óptimo:   94,043.00
-Costo Actual:   96,597.00
-Gap (Desvío):   2.7158%
+Costo Actual:   96,469.00
+Gap (Desvío):   2.5797%
+Nodos:          313
+Tiempo Población: 0.037176s
+Tiempo Scatter:   1.751268s
+Tiempo Golden:    0.690769s
+Tiempo 3-opt:     0.000033s
+Tiempo Prolog:    0.238060s
+Resultado Población: 106,977.10
+Resultado Scatter:   97,390.55
+Resultado Golden:    96,469.22
+Resultado 3-opt:     96,469.22
+Resultado Prolog:    96,469.22
+Mejora Población→Scatter: 8.9613%
+Mejora Scatter→Golden:   0.9460%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 9.8226%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n317-k53 ---
 Costo Óptimo:   78,355.00
-Costo Actual:   78,996.00
-Gap (Desvío):   0.8181%
+Costo Actual:   79,014.00
+Gap (Desvío):   0.8410%
+Nodos:          317
+Tiempo Población: 0.043007s
+Tiempo Scatter:   0.406472s
+Tiempo Golden:    0.695910s
+Tiempo 3-opt:     0.000041s
+Tiempo Prolog:    0.239125s
+Resultado Población: 81,018.33
+Resultado Scatter:   79,528.12
+Resultado Golden:    79,017.12
+Resultado 3-opt:     79,013.84
+Resultado Prolog:    79,013.84
+Mejora Población→Scatter: 1.8394%
+Mejora Scatter→Golden:   0.6425%
+Mejora Golden→3-opt:     0.0042%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 2.4741%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n322-k28 ---
 Costo Óptimo:   29,834.00
-Costo Actual:   30,958.00
-Gap (Desvío):   3.7675%
+Costo Actual:   31,116.00
+Gap (Desvío):   4.2971%
+Nodos:          322
+Tiempo Población: 0.038841s
+Tiempo Scatter:   1.376155s
+Tiempo Golden:    0.740550s
+Tiempo 3-opt:     0.000107s
+Tiempo Prolog:    0.247639s
+Resultado Población: 35,304.75
+Resultado Scatter:   31,478.44
+Resultado Golden:    31,116.32
+Resultado 3-opt:     31,116.32
+Resultado Prolog:    31,116.32
+Mejora Población→Scatter: 10.8379%
+Mejora Scatter→Golden:   1.1504%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 11.8636%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n327-k20 ---
 Costo Óptimo:   27,532.00
-Costo Actual:   28,777.00
-Gap (Desvío):   4.5220%
-✅ Excelente resultado (Gap < 5%)
+Costo Actual:   29,337.00
+Gap (Desvío):   6.5560%
+Nodos:          327
+Tiempo Población: 0.042761s
+Tiempo Scatter:   1.333678s
+Tiempo Golden:    0.953528s
+Tiempo 3-opt:     0.000231s
+Tiempo Prolog:    0.251310s
+Resultado Población: 32,353.99
+Resultado Scatter:   29,510.15
+Resultado Golden:    29,337.13
+Resultado 3-opt:     29,337.13
+Resultado Prolog:    29,337.13
+Mejora Población→Scatter: 8.7898%
+Mejora Scatter→Golden:   0.5863%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 9.3245%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n331-k15 ---
 Costo Óptimo:   31,102.00
-Costo Actual:   33,092.00
-Gap (Desvío):   6.3983%
-🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+Costo Actual:   32,251.00
+Gap (Desvío):   3.6943%
+Nodos:          331
+Tiempo Población: 0.041699s
+Tiempo Scatter:   1.635137s
+Tiempo Golden:    1.305580s
+Tiempo 3-opt:     0.000433s
+Tiempo Prolog:    0.241813s
+Resultado Población: 37,699.71
+Resultado Scatter:   32,871.14
+Resultado Golden:    32,626.43
+Resultado 3-opt:     32,626.43
+Resultado Prolog:    32,250.72
+Mejora Población→Scatter: 12.8080%
+Mejora Scatter→Golden:   0.7445%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     1.1515%
+Mejora Total (Población→Prolog): 14.4537%
+✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n336-k84 ---
 Costo Óptimo:   139,111.00
-Costo Actual:   143,486.00
-Gap (Desvío):   3.1450%
+Costo Actual:   144,613.00
+Gap (Desvío):   3.9551%
+Nodos:          336
+Tiempo Población: 0.041003s
+Tiempo Scatter:   1.570948s
+Tiempo Golden:    0.986142s
+Tiempo 3-opt:     0.000036s
+Tiempo Prolog:    0.233825s
+Resultado Población: 158,480.97
+Resultado Scatter:   146,649.34
+Resultado Golden:    144,612.98
+Resultado 3-opt:     144,612.98
+Resultado Prolog:    144,612.98
+Mejora Población→Scatter: 7.4656%
+Mejora Scatter→Golden:   1.3886%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.7506%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n344-k43 ---
 Costo Óptimo:   42,050.00
-Costo Actual:   43,548.00
-Gap (Desvío):   3.5624%
+Costo Actual:   43,696.00
+Gap (Desvío):   3.9144%
+Nodos:          344
+Tiempo Población: 0.040253s
+Tiempo Scatter:   1.136919s
+Tiempo Golden:    0.813199s
+Tiempo 3-opt:     0.000081s
+Tiempo Prolog:    0.236563s
+Resultado Población: 47,909.22
+Resultado Scatter:   44,009.48
+Resultado Golden:    43,747.17
+Resultado 3-opt:     43,695.55
+Resultado Prolog:    43,695.55
+Mejora Población→Scatter: 8.1398%
+Mejora Scatter→Golden:   0.5960%
+Mejora Golden→3-opt:     0.1180%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.7951%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n351-k40 ---
 Costo Óptimo:   25,896.00
-Costo Actual:   27,178.00
-Gap (Desvío):   4.9506%
+Costo Actual:   26,986.00
+Gap (Desvío):   4.2091%
+Nodos:          351
+Tiempo Población: 0.043235s
+Tiempo Scatter:   1.863672s
+Tiempo Golden:    0.845162s
+Tiempo 3-opt:     0.000085s
+Tiempo Prolog:    0.243612s
+Resultado Población: 30,359.94
+Resultado Scatter:   27,039.25
+Resultado Golden:    26,985.79
+Resultado 3-opt:     26,985.79
+Resultado Prolog:    26,985.79
+Mejora Población→Scatter: 10.9377%
+Mejora Scatter→Golden:   0.1977%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 11.1138%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n359-k29 ---
 Costo Óptimo:   51,505.00
-Costo Actual:   53,581.00
-Gap (Desvío):   4.0307%
+Costo Actual:   53,987.00
+Gap (Desvío):   4.8189%
+Nodos:          359
+Tiempo Población: 0.044854s
+Tiempo Scatter:   1.999785s
+Tiempo Golden:    1.137310s
+Tiempo 3-opt:     0.000164s
+Tiempo Prolog:    0.242350s
+Resultado Población: 58,491.50
+Resultado Scatter:   54,356.58
+Resultado Golden:    53,996.07
+Resultado 3-opt:     53,987.24
+Resultado Prolog:    53,987.24
+Mejora Población→Scatter: 7.0693%
+Mejora Scatter→Golden:   0.6632%
+Mejora Golden→3-opt:     0.0164%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 7.7007%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n367-k17 ---
 Costo Óptimo:   22,814.00
-Costo Actual:   24,682.00
-Gap (Desvío):   8.1880%
+Costo Actual:   24,477.00
+Gap (Desvío):   7.2894%
+Nodos:          367
+Tiempo Población: 0.046716s
+Tiempo Scatter:   2.316568s
+Tiempo Golden:    1.852189s
+Tiempo 3-opt:     0.000560s
+Tiempo Prolog:    0.243483s
+Resultado Población: 28,715.92
+Resultado Scatter:   24,664.19
+Resultado Golden:    24,477.47
+Resultado 3-opt:     24,477.47
+Resultado Prolog:    24,477.47
+Mejora Población→Scatter: 14.1097%
+Mejora Scatter→Golden:   0.7571%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 14.7599%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n376-k94 ---
 Costo Óptimo:   147,713.00
-Costo Actual:   148,846.00
-Gap (Desvío):   0.7670%
+Costo Actual:   148,659.00
+Gap (Desvío):   0.6404%
+Nodos:          376
+Tiempo Población: 0.048758s
+Tiempo Scatter:   0.512789s
+Tiempo Golden:    0.913875s
+Tiempo 3-opt:     0.000020s
+Tiempo Prolog:    0.234761s
+Resultado Población: 151,037.88
+Resultado Scatter:   149,436.37
+Resultado Golden:    148,658.69
+Resultado 3-opt:     148,658.69
+Resultado Prolog:    148,658.69
+Mejora Población→Scatter: 1.0603%
+Mejora Scatter→Golden:   0.5204%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 1.5752%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n384-k52 ---
 Costo Óptimo:   65,940.00
-Costo Actual:   68,476.00
-Gap (Desvío):   3.8459%
+Costo Actual:   68,195.00
+Gap (Desvío):   3.4198%
+Nodos:          384
+Tiempo Población: 0.049443s
+Tiempo Scatter:   1.055629s
+Tiempo Golden:    1.158485s
+Tiempo 3-opt:     0.000055s
+Tiempo Prolog:    0.239847s
+Resultado Población: 73,585.64
+Resultado Scatter:   68,967.59
+Resultado Golden:    68,194.52
+Resultado 3-opt:     68,194.52
+Resultado Prolog:    68,194.52
+Mejora Población→Scatter: 6.2757%
+Mejora Scatter→Golden:   1.1209%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 7.3263%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n393-k38 ---
 Costo Óptimo:   38,260.00
-Costo Actual:   40,091.00
-Gap (Desvío):   4.7857%
+Costo Actual:   39,826.00
+Gap (Desvío):   4.0930%
+Nodos:          393
+Tiempo Población: 0.051500s
+Tiempo Scatter:   1.530246s
+Tiempo Golden:    1.264415s
+Tiempo 3-opt:     0.000137s
+Tiempo Prolog:    0.247031s
+Resultado Población: 44,081.30
+Resultado Scatter:   40,115.88
+Resultado Golden:    39,831.73
+Resultado 3-opt:     39,826.29
+Resultado Prolog:    39,826.29
+Mejora Población→Scatter: 8.9957%
+Mejora Scatter→Golden:   0.7083%
+Mejora Golden→3-opt:     0.0137%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 9.6526%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n401-k29 ---
 Costo Óptimo:   66,154.00
-Costo Actual:   68,296.00
-Gap (Desvío):   3.2379%
+Costo Actual:   67,868.00
+Gap (Desvío):   2.5909%
+Nodos:          401
+Tiempo Población: 0.054113s
+Tiempo Scatter:   2.307909s
+Tiempo Golden:    1.638121s
+Tiempo 3-opt:     0.000342s
+Tiempo Prolog:    0.245790s
+Resultado Población: 73,308.12
+Resultado Scatter:   68,150.67
+Resultado Golden:    67,868.03
+Resultado 3-opt:     67,868.03
+Resultado Prolog:    67,868.03
+Mejora Población→Scatter: 7.0353%
+Mejora Scatter→Golden:   0.4147%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 7.4209%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n411-k19 ---
 Costo Óptimo:   19,712.00
-Costo Actual:   20,855.00
-Gap (Desvío):   5.7985%
+Costo Actual:   20,990.00
+Gap (Desvío):   6.4834%
+Nodos:          411
+Tiempo Población: 0.054021s
+Tiempo Scatter:   2.725044s
+Tiempo Golden:    2.347894s
+Tiempo 3-opt:     0.000665s
+Tiempo Prolog:    0.270389s
+Resultado Población: 25,304.66
+Resultado Scatter:   21,218.72
+Resultado Golden:    20,989.71
+Resultado 3-opt:     20,989.71
+Resultado Prolog:    20,989.71
+Mejora Población→Scatter: 16.1470%
+Mejora Scatter→Golden:   1.0793%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 17.0520%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n420-k130 ---
 Costo Óptimo:   107,798.00
-Costo Actual:   110,116.00
-Gap (Desvío):   2.1503%
+Costo Actual:   111,002.00
+Gap (Desvío):   2.9722%
+Nodos:          420
+Tiempo Población: 0.060205s
+Tiempo Scatter:   2.317400s
+Tiempo Golden:    1.333393s
+Tiempo 3-opt:     0.000021s
+Tiempo Prolog:    0.303370s
+Resultado Población: 125,421.32
+Resultado Scatter:   112,662.66
+Resultado Golden:    111,001.73
+Resultado 3-opt:     111,001.73
+Resultado Prolog:    111,001.73
+Mejora Población→Scatter: 10.1726%
+Mejora Scatter→Golden:   1.4743%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 11.4969%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n429-k61 ---
 Costo Óptimo:   65,449.00
-Costo Actual:   68,152.00
-Gap (Desvío):   4.1299%
+Costo Actual:   68,127.00
+Gap (Desvío):   4.0917%
+Nodos:          429
+Tiempo Población: 0.059843s
+Tiempo Scatter:   1.486894s
+Tiempo Golden:    1.134546s
+Tiempo 3-opt:     0.000064s
+Tiempo Prolog:    0.242878s
+Resultado Población: 73,613.53
+Resultado Scatter:   68,463.47
+Resultado Golden:    68,126.74
+Resultado 3-opt:     68,126.74
+Resultado Prolog:    68,126.74
+Mejora Población→Scatter: 6.9961%
+Mejora Scatter→Golden:   0.4918%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 7.4535%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n439-k37 ---
 Costo Óptimo:   36,391.00
-Costo Actual:   38,200.00
-Gap (Desvío):   4.9710%
+Costo Actual:   37,651.00
+Gap (Desvío):   3.4624%
+Nodos:          439
+Tiempo Población: 0.058412s
+Tiempo Scatter:   1.404036s
+Tiempo Golden:    1.271583s
+Tiempo 3-opt:     0.000164s
+Tiempo Prolog:    0.248275s
+Resultado Población: 41,849.44
+Resultado Scatter:   38,111.48
+Resultado Golden:    37,650.94
+Resultado 3-opt:     37,650.94
+Resultado Prolog:    37,650.94
+Mejora Población→Scatter: 8.9319%
+Mejora Scatter→Golden:   1.2084%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 10.0324%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n449-k29 ---
 Costo Óptimo:   55,233.00
-Costo Actual:   58,561.00
-Gap (Desvío):   6.0254%
+Costo Actual:   58,680.00
+Gap (Desvío):   6.2408%
+Nodos:          449
+Tiempo Población: 0.064096s
+Tiempo Scatter:   2.139931s
+Tiempo Golden:    2.211505s
+Tiempo 3-opt:     0.000312s
+Tiempo Prolog:    0.241912s
+Resultado Población: 64,591.79
+Resultado Scatter:   59,236.40
+Resultado Golden:    58,680.21
+Resultado 3-opt:     58,680.21
+Resultado Prolog:    58,680.21
+Mejora Población→Scatter: 8.2911%
+Mejora Scatter→Golden:   0.9389%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 9.1522%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n459-k26 ---
 Costo Óptimo:   24,139.00
-Costo Actual:   25,760.00
-Gap (Desvío):   6.7153%
+Costo Actual:   25,858.00
+Gap (Desvío):   7.1213%
+Nodos:          459
+Tiempo Población: 0.069669s
+Tiempo Scatter:   3.261963s
+Tiempo Golden:    3.080416s
+Tiempo 3-opt:     0.000509s
+Tiempo Prolog:    0.256913s
+Resultado Población: 29,088.92
+Resultado Scatter:   26,098.09
+Resultado Golden:    25,857.99
+Resultado 3-opt:     25,857.99
+Resultado Prolog:    25,857.99
+Mejora Población→Scatter: 10.2817%
+Mejora Scatter→Golden:   0.9200%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 11.1071%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n469-k138 ---
 Costo Óptimo:   221,824.00
-Costo Actual:   231,727.00
-Gap (Desvío):   4.4644%
+Costo Actual:   229,965.00
+Gap (Desvío):   3.6700%
+Nodos:          469
+Tiempo Población: 0.075042s
+Tiempo Scatter:   1.904980s
+Tiempo Golden:    2.186632s
+Tiempo 3-opt:     0.000021s
+Tiempo Prolog:    0.238078s
+Resultado Población: 248,687.86
+Resultado Scatter:   234,204.12
+Resultado Golden:    229,964.55
+Resultado 3-opt:     229,964.55
+Resultado Prolog:    229,964.55
+Mejora Población→Scatter: 5.8241%
+Mejora Scatter→Golden:   1.8102%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 7.5288%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n480-k70 ---
 Costo Óptimo:   89,449.00
-Costo Actual:   92,583.00
-Gap (Desvío):   3.5037%
+Costo Actual:   92,750.00
+Gap (Desvío):   3.6904%
+Nodos:          480
+Tiempo Población: 0.075293s
+Tiempo Scatter:   1.763029s
+Tiempo Golden:    1.908401s
+Tiempo 3-opt:     0.000073s
+Tiempo Prolog:    0.249880s
+Resultado Población: 98,441.12
+Resultado Scatter:   93,651.97
+Resultado Golden:    92,750.13
+Resultado 3-opt:     92,750.13
+Resultado Prolog:    92,750.13
+Mejora Población→Scatter: 4.8650%
+Mejora Scatter→Golden:   0.9630%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 5.7811%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n491-k59 ---
 Costo Óptimo:   66,483.00
-Costo Actual:   69,222.00
-Gap (Desvío):   4.1199%
+Costo Actual:   69,600.00
+Gap (Desvío):   4.6884%
+Nodos:          491
+Tiempo Población: 0.076289s
+Tiempo Scatter:   3.687077s
+Tiempo Golden:    1.894968s
+Tiempo 3-opt:     0.000116s
+Tiempo Prolog:    0.242642s
+Resultado Población: 76,408.44
+Resultado Scatter:   70,235.70
+Resultado Golden:    69,599.57
+Resultado 3-opt:     69,599.57
+Resultado Prolog:    69,599.57
+Mejora Población→Scatter: 8.0786%
+Mejora Scatter→Golden:   0.9057%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.9112%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n502-k39 ---
 Costo Óptimo:   69,226.00
-Costo Actual:   70,435.00
-Gap (Desvío):   1.7465%
+Costo Actual:   70,179.00
+Gap (Desvío):   1.3767%
+Nodos:          502
+Tiempo Población: 0.081801s
+Tiempo Scatter:   0.939356s
+Tiempo Golden:    2.312644s
+Tiempo 3-opt:     0.000235s
+Tiempo Prolog:    0.244703s
+Resultado Población: 72,885.77
+Resultado Scatter:   70,567.80
+Resultado Golden:    70,184.59
+Resultado 3-opt:     70,178.52
+Resultado Prolog:    70,178.52
+Mejora Población→Scatter: 3.1803%
+Mejora Scatter→Golden:   0.5430%
+Mejora Golden→3-opt:     0.0086%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 3.7144%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n513-k21 ---
 Costo Óptimo:   24,201.00
-Costo Actual:   25,835.00
-Gap (Desvío):   6.7518%
+Costo Actual:   26,009.00
+Gap (Desvío):   7.4708%
+Nodos:          513
+Tiempo Población: 0.080694s
+Tiempo Scatter:   4.948621s
+Tiempo Golden:    3.448994s
+Tiempo 3-opt:     0.000821s
+Tiempo Prolog:    0.261870s
+Resultado Población: 30,098.66
+Resultado Scatter:   26,331.08
+Resultado Golden:    26,100.54
+Resultado 3-opt:     26,008.57
+Resultado Prolog:    26,008.57
+Mejora Población→Scatter: 12.5174%
+Mejora Scatter→Golden:   0.8755%
+Mejora Golden→3-opt:     0.3524%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 13.5890%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n524-k153 ---
 Costo Óptimo:   154,593.00
-Costo Actual:   158,680.00
-Gap (Desvío):   2.6437%
+Costo Actual:   159,042.00
+Gap (Desvío):   2.8779%
+Nodos:          524
+Tiempo Población: 0.083115s
+Tiempo Scatter:   18.965218s
+Tiempo Golden:    2.961909s
+Tiempo 3-opt:     0.000050s
+Tiempo Prolog:    0.239568s
+Resultado Población: 191,999.70
+Resultado Scatter:   160,657.97
+Resultado Golden:    159,042.44
+Resultado 3-opt:     159,042.44
+Resultado Prolog:    159,042.44
+Mejora Población→Scatter: 16.3238%
+Mejora Scatter→Golden:   1.0056%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 17.1653%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n536-k96 ---
 Costo Óptimo:   94,846.00
-Costo Actual:   98,608.00
-Gap (Desvío):   3.9664%
+Costo Actual:   98,702.00
+Gap (Desvío):   4.0655%
+Nodos:          536
+Tiempo Población: 0.087068s
+Tiempo Scatter:   3.107110s
+Tiempo Golden:    2.313971s
+Tiempo 3-opt:     0.000086s
+Tiempo Prolog:    0.232785s
+Resultado Población: 106,275.11
+Resultado Scatter:   99,799.95
+Resultado Golden:    98,709.02
+Resultado 3-opt:     98,701.87
+Resultado Prolog:    98,701.87
+Mejora Población→Scatter: 6.0928%
+Mejora Scatter→Golden:   1.0931%
+Mejora Golden→3-opt:     0.0072%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 7.1261%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n548-k50 ---
 Costo Óptimo:   86,700.00
-Costo Actual:   89,360.00
-Gap (Desvío):   3.0681%
+Costo Actual:   89,323.00
+Gap (Desvío):   3.0254%
+Nodos:          548
+Tiempo Población: 0.088282s
+Tiempo Scatter:   0.859771s
+Tiempo Golden:    3.234012s
+Tiempo 3-opt:     0.000184s
+Tiempo Prolog:    0.238214s
+Resultado Población: 93,738.39
+Resultado Scatter:   90,957.53
+Resultado Golden:    89,323.35
+Resultado 3-opt:     89,323.35
+Resultado Prolog:    89,323.35
+Mejora Población→Scatter: 2.9666%
+Mejora Scatter→Golden:   1.7966%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 4.7100%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n561-k42 ---
 Costo Óptimo:   42,717.00
-Costo Actual:   45,018.00
-Gap (Desvío):   5.3866%
+Costo Actual:   45,365.00
+Gap (Desvío):   6.1989%
+Nodos:          561
+Tiempo Población: 0.089985s
+Tiempo Scatter:   2.871944s
+Tiempo Golden:    2.260940s
+Tiempo 3-opt:     0.000282s
+Tiempo Prolog:    0.239203s
+Resultado Población: 51,125.32
+Resultado Scatter:   45,813.83
+Resultado Golden:    45,366.01
+Resultado 3-opt:     45,366.01
+Resultado Prolog:    45,365.32
+Mejora Población→Scatter: 10.3891%
+Mejora Scatter→Golden:   0.9775%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0015%
+Mejora Total (Población→Prolog): 11.2664%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n573-k30 ---
 Costo Óptimo:   50,673.00
-Costo Actual:   52,517.00
-Gap (Desvío):   3.6390%
+Costo Actual:   52,151.00
+Gap (Desvío):   2.9167%
+Nodos:          573
+Tiempo Población: 0.098048s
+Tiempo Scatter:   8.330728s
+Tiempo Golden:    4.944881s
+Tiempo 3-opt:     0.000811s
+Tiempo Prolog:    0.238896s
+Resultado Población: 60,053.14
+Resultado Scatter:   53,105.60
+Resultado Golden:    52,682.94
+Resultado 3-opt:     52,681.94
+Resultado Prolog:    52,150.50
+Mejora Población→Scatter: 11.5690%
+Mejora Scatter→Golden:   0.7959%
+Mejora Golden→3-opt:     0.0019%
+Mejora 3-opt→Prolog:     1.0088%
+Mejora Total (Población→Prolog): 13.1594%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n586-k159 ---
 Costo Óptimo:   190,316.00
-Costo Actual:   197,772.00
-Gap (Desvío):   3.9177%
+Costo Actual:   197,674.00
+Gap (Desvío):   3.8662%
+Nodos:          586
+Tiempo Población: 0.103304s
+Tiempo Scatter:   2.880182s
+Tiempo Golden:    3.772610s
+Tiempo 3-opt:     0.000033s
+Tiempo Prolog:    0.233147s
+Resultado Población: 214,286.32
+Resultado Scatter:   201,265.14
+Resultado Golden:    197,676.98
+Resultado 3-opt:     197,674.48
+Resultado Prolog:    197,674.48
+Mejora Población→Scatter: 6.0765%
+Mejora Scatter→Golden:   1.7828%
+Mejora Golden→3-opt:     0.0013%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 7.7522%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n599-k92 ---
 Costo Óptimo:   108,451.00
-Costo Actual:   112,750.00
-Gap (Desvío):   3.9640%
+Costo Actual:   112,483.00
+Gap (Desvío):   3.7178%
+Nodos:          599
+Tiempo Población: 0.103870s
+Tiempo Scatter:   2.972930s
+Tiempo Golden:    2.757920s
+Tiempo 3-opt:     0.000084s
+Tiempo Prolog:    0.237278s
+Resultado Población: 119,871.51
+Resultado Scatter:   113,310.94
+Resultado Golden:    112,486.04
+Resultado 3-opt:     112,483.42
+Resultado Prolog:    112,483.42
+Mejora Población→Scatter: 5.4730%
+Mejora Scatter→Golden:   0.7280%
+Mejora Golden→3-opt:     0.0023%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 6.1633%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n613-k62 ---
 Costo Óptimo:   59,535.00
-Costo Actual:   63,168.00
-Gap (Desvío):   6.1023%
+Costo Actual:   62,908.00
+Gap (Desvío):   5.6656%
+Nodos:          613
+Tiempo Población: 0.105049s
+Tiempo Scatter:   6.339812s
+Tiempo Golden:    2.644964s
+Tiempo 3-opt:     0.000195s
+Tiempo Prolog:    0.253246s
+Resultado Población: 70,034.06
+Resultado Scatter:   63,152.27
+Resultado Golden:    62,908.24
+Resultado 3-opt:     62,908.24
+Resultado Prolog:    62,908.24
+Mejora Población→Scatter: 9.8263%
+Mejora Scatter→Golden:   0.3864%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 10.1748%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n627-k43 ---
 Costo Óptimo:   62,164.00
-Costo Actual:   64,554.00
-Gap (Desvío):   3.8447%
+Costo Actual:   64,202.00
+Gap (Desvío):   3.2784%
+Nodos:          627
+Tiempo Población: 0.115398s
+Tiempo Scatter:   2.612471s
+Tiempo Golden:    3.714410s
+Tiempo 3-opt:     0.000424s
+Tiempo Prolog:    0.239717s
+Resultado Población: 69,288.43
+Resultado Scatter:   65,819.18
+Resultado Golden:    64,748.36
+Resultado 3-opt:     64,668.94
+Resultado Prolog:    64,202.05
+Mejora Población→Scatter: 5.0070%
+Mejora Scatter→Golden:   1.6269%
+Mejora Golden→3-opt:     0.1227%
+Mejora 3-opt→Prolog:     0.7220%
+Mejora Total (Población→Prolog): 7.3409%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n641-k35 ---
 Costo Óptimo:   63,684.00
-Costo Actual:   67,163.00
-Gap (Desvío):   5.4629%
+Costo Actual:   67,028.00
+Gap (Desvío):   5.2509%
+Nodos:          641
+Tiempo Población: 0.116392s
+Tiempo Scatter:   3.603814s
+Tiempo Golden:    3.828206s
+Tiempo 3-opt:     0.000543s
+Tiempo Prolog:    0.243002s
+Resultado Población: 73,109.65
+Resultado Scatter:   67,690.48
+Resultado Golden:    67,028.05
+Resultado 3-opt:     67,028.05
+Resultado Prolog:    67,028.05
+Mejora Población→Scatter: 7.4124%
+Mejora Scatter→Golden:   0.9786%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.3185%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n655-k131 ---
 Costo Óptimo:   106,780.00
-Costo Actual:   107,719.00
-Gap (Desvío):   0.8794%
+Costo Actual:   107,634.00
+Gap (Desvío):   0.7998%
+Nodos:          655
+Tiempo Población: 0.123300s
+Tiempo Scatter:   1.642005s
+Tiempo Golden:    3.985640s
+Tiempo 3-opt:     0.000060s
+Tiempo Prolog:    0.250200s
+Resultado Población: 109,936.62
+Resultado Scatter:   108,316.84
+Resultado Golden:    107,634.19
+Resultado 3-opt:     107,634.19
+Resultado Prolog:    107,634.19
+Mejora Población→Scatter: 1.4734%
+Mejora Scatter→Golden:   0.6302%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 2.0943%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n670-k130 ---
 Costo Óptimo:   146,332.00
-Costo Actual:   154,833.00
-Gap (Desvío):   5.8094%
+Costo Actual:   154,357.00
+Gap (Desvío):   5.4841%
+Nodos:          670
+Tiempo Población: 0.128009s
+Tiempo Scatter:   29.853664s
+Tiempo Golden:    5.547160s
+Tiempo 3-opt:     0.000107s
+Tiempo Prolog:    0.234854s
+Resultado Población: 184,978.40
+Resultado Scatter:   155,377.28
+Resultado Golden:    154,356.72
+Resultado 3-opt:     154,356.72
+Resultado Prolog:    154,356.72
+Mejora Población→Scatter: 16.0025%
+Mejora Scatter→Golden:   0.6568%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 16.5542%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n685-k75 ---
 Costo Óptimo:   68,205.00
-Costo Actual:   72,143.00
-Gap (Desvío):   5.7738%
-🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+Costo Actual:   71,459.00
+Gap (Desvío):   4.7709%
+Nodos:          685
+Tiempo Población: 0.126105s
+Tiempo Scatter:   6.069539s
+Tiempo Golden:    3.990439s
+Tiempo 3-opt:     0.000316s
+Tiempo Prolog:    0.250242s
+Resultado Población: 79,098.40
+Resultado Scatter:   72,196.27
+Resultado Golden:    71,462.93
+Resultado 3-opt:     71,458.52
+Resultado Prolog:    71,458.52
+Mejora Población→Scatter: 8.7260%
+Mejora Scatter→Golden:   1.0158%
+Mejora Golden→3-opt:     0.0062%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 9.6587%
+✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n701-k44 ---
 Costo Óptimo:   81,923.00
-Costo Actual:   84,877.00
-Gap (Desvío):   3.6058%
+Costo Actual:   84,737.00
+Gap (Desvío):   3.4349%
+Nodos:          701
+Tiempo Población: 0.143005s
+Tiempo Scatter:   4.838945s
+Tiempo Golden:    3.967221s
+Tiempo 3-opt:     0.000497s
+Tiempo Prolog:    0.244407s
+Resultado Población: 92,911.80
+Resultado Scatter:   86,082.47
+Resultado Golden:    85,684.07
+Resultado 3-opt:     85,684.07
+Resultado Prolog:    84,737.38
+Mejora Población→Scatter: 7.3503%
+Mejora Scatter→Golden:   0.4628%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     1.1049%
+Mejora Total (Población→Prolog): 8.7980%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n716-k35 ---
 Costo Óptimo:   43,373.00
-Costo Actual:   45,888.00
-Gap (Desvío):   5.7985%
-🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+Costo Actual:   45,338.00
+Gap (Desvío):   4.5305%
+Nodos:          716
+Tiempo Población: 0.141227s
+Tiempo Scatter:   7.726017s
+Tiempo Golden:    5.588894s
+Tiempo 3-opt:     0.000862s
+Tiempo Prolog:    0.242808s
+Resultado Población: 50,063.70
+Resultado Scatter:   45,793.91
+Resultado Golden:    45,347.69
+Resultado 3-opt:     45,337.52
+Resultado Prolog:    45,337.52
+Mejora Población→Scatter: 8.5287%
+Mejora Scatter→Golden:   0.9744%
+Mejora Golden→3-opt:     0.0224%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 9.4403%
+✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n733-k159 ---
 Costo Óptimo:   136,187.00
-Costo Actual:   140,985.00
-Gap (Desvío):   3.5231%
+Costo Actual:   140,702.00
+Gap (Desvío):   3.3153%
+Nodos:          733
+Tiempo Población: 0.145933s
+Tiempo Scatter:   10.573216s
+Tiempo Golden:    4.922443s
+Tiempo 3-opt:     0.000067s
+Tiempo Prolog:    0.279456s
+Resultado Población: 154,609.98
+Resultado Scatter:   141,807.27
+Resultado Golden:    140,701.72
+Resultado 3-opt:     140,701.72
+Resultado Prolog:    140,701.72
+Mejora Población→Scatter: 8.2807%
+Mejora Scatter→Golden:   0.7796%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.9957%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n749-k98 ---
 Costo Óptimo:   77,269.00
-Costo Actual:   81,303.00
-Gap (Desvío):   5.2207%
-🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+Costo Actual:   80,507.00
+Gap (Desvío):   4.1906%
+Nodos:          749
+Tiempo Población: 0.148848s
+Tiempo Scatter:   11.411964s
+Tiempo Golden:    4.962042s
+Tiempo 3-opt:     0.000148s
+Tiempo Prolog:    0.242195s
+Resultado Población: 87,582.70
+Resultado Scatter:   81,029.97
+Resultado Golden:    80,507.07
+Resultado 3-opt:     80,507.07
+Resultado Prolog:    80,507.07
+Mejora Población→Scatter: 7.4818%
+Mejora Scatter→Golden:   0.6453%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.0788%
+✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n766-k71 ---
 Costo Óptimo:   114,417.00
-Costo Actual:   121,230.00
-Gap (Desvío):   5.9545%
+Costo Actual:   121,672.00
+Gap (Desvío):   6.3408%
+Nodos:          766
+Tiempo Población: 0.159409s
+Tiempo Scatter:   18.510244s
+Tiempo Golden:    7.360335s
+Tiempo 3-opt:     0.000677s
+Tiempo Prolog:    0.242739s
+Resultado Población: 145,268.26
+Resultado Scatter:   122,755.56
+Resultado Golden:    121,673.60
+Resultado 3-opt:     121,671.87
+Resultado Prolog:    121,671.87
+Mejora Población→Scatter: 15.4973%
+Mejora Scatter→Golden:   0.8814%
+Mejora Golden→3-opt:     0.0014%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 16.2433%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n783-k48 ---
 Costo Óptimo:   72,386.00
-Costo Actual:   76,300.00
-Gap (Desvío):   5.4071%
+Costo Actual:   76,758.00
+Gap (Desvío):   6.0398%
+Nodos:          783
+Tiempo Población: 0.167408s
+Tiempo Scatter:   6.220986s
+Tiempo Golden:    7.120416s
+Tiempo 3-opt:     0.000933s
+Tiempo Prolog:    0.253230s
+Resultado Población: 83,738.20
+Resultado Scatter:   77,548.43
+Resultado Golden:    76,757.64
+Resultado 3-opt:     76,757.64
+Resultado Prolog:    76,757.64
+Mejora Población→Scatter: 7.3918%
+Mejora Scatter→Golden:   1.0197%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.3362%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n801-k40 ---
 Costo Óptimo:   73,311.00
-Costo Actual:   77,121.00
-Gap (Desvío):   5.1970%
-🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+Costo Actual:   76,857.00
+Gap (Desvío):   4.8369%
+Nodos:          801
+Tiempo Población: 0.172069s
+Tiempo Scatter:   3.041584s
+Tiempo Golden:    8.447558s
+Tiempo 3-opt:     0.000810s
+Tiempo Prolog:    0.238155s
+Resultado Población: 83,577.37
+Resultado Scatter:   78,594.15
+Resultado Golden:    76,857.03
+Resultado 3-opt:     76,857.03
+Resultado Prolog:    76,857.03
+Mejora Población→Scatter: 5.9624%
+Mejora Scatter→Golden:   2.2102%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.0409%
+✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n819-k171 ---
 Costo Óptimo:   158,121.00
-Costo Actual:   164,619.00
-Gap (Desvío):   4.1095%
+Costo Actual:   164,006.00
+Gap (Desvío):   3.7218%
+Nodos:          819
+Tiempo Población: 0.177297s
+Tiempo Scatter:   4.970798s
+Tiempo Golden:    8.022774s
+Tiempo 3-opt:     0.000156s
+Tiempo Prolog:    0.243210s
+Resultado Población: 174,968.35
+Resultado Scatter:   166,889.22
+Resultado Golden:    164,022.47
+Resultado 3-opt:     164,005.60
+Resultado Prolog:    164,005.60
+Mejora Población→Scatter: 4.6175%
+Mejora Scatter→Golden:   1.7178%
+Mejora Golden→3-opt:     0.0103%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 6.2656%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n837-k142 ---
 Costo Óptimo:   193,737.00
-Costo Actual:   201,234.00
-Gap (Desvío):   3.8697%
+Costo Actual:   200,232.00
+Gap (Desvío):   3.3525%
+Nodos:          837
+Tiempo Población: 0.191369s
+Tiempo Scatter:   5.537707s
+Tiempo Golden:    7.612704s
+Tiempo 3-opt:     0.000168s
+Tiempo Prolog:    0.246736s
+Resultado Población: 212,365.24
+Resultado Scatter:   202,830.15
+Resultado Golden:    200,359.06
+Resultado 3-opt:     200,231.81
+Resultado Prolog:    200,231.81
+Mejora Población→Scatter: 4.4899%
+Mejora Scatter→Golden:   1.2183%
+Mejora Golden→3-opt:     0.0635%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 5.7135%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n856-k95 ---
 Costo Óptimo:   88,965.00
-Costo Actual:   91,617.00
-Gap (Desvío):   2.9809%
+Costo Actual:   91,248.00
+Gap (Desvío):   2.5662%
+Nodos:          856
+Tiempo Población: 0.189924s
+Tiempo Scatter:   4.500337s
+Tiempo Golden:    8.534799s
+Tiempo 3-opt:     0.000181s
+Tiempo Prolog:    0.252852s
+Resultado Población: 97,736.14
+Resultado Scatter:   92,929.84
+Resultado Golden:    91,248.02
+Resultado 3-opt:     91,248.02
+Resultado Prolog:    91,248.02
+Mejora Población→Scatter: 4.9176%
+Mejora Scatter→Golden:   1.8098%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 6.6384%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n876-k59 ---
 Costo Óptimo:   99,299.00
-Costo Actual:   102,953.00
-Gap (Desvío):   3.6798%
+Costo Actual:   102,195.00
+Gap (Desvío):   2.9164%
+Nodos:          876
+Tiempo Población: 0.195145s
+Tiempo Scatter:   13.446755s
+Tiempo Golden:    12.430554s
+Tiempo 3-opt:     0.000757s
+Tiempo Prolog:    0.242305s
+Resultado Población: 109,835.43
+Resultado Scatter:   102,586.77
+Resultado Golden:    102,227.09
+Resultado 3-opt:     102,207.12
+Resultado Prolog:    102,195.26
+Mejora Población→Scatter: 6.5996%
+Mejora Scatter→Golden:   0.3506%
+Mejora Golden→3-opt:     0.0195%
+Mejora 3-opt→Prolog:     0.0116%
+Mejora Total (Población→Prolog): 6.9560%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n895-k37 ---
 Costo Óptimo:   53,860.00
-Costo Actual:   57,738.00
-Gap (Desvío):   7.2001%
+Costo Actual:   57,911.00
+Gap (Desvío):   7.5214%
+Nodos:          895
+Tiempo Población: 0.210676s
+Tiempo Scatter:   8.721116s
+Tiempo Golden:    14.208531s
+Tiempo 3-opt:     0.001390s
+Tiempo Prolog:    0.243637s
+Resultado Población: 64,803.75
+Resultado Scatter:   58,364.90
+Resultado Golden:    57,918.83
+Resultado 3-opt:     57,910.51
+Resultado Prolog:    57,910.51
+Mejora Población→Scatter: 9.9359%
+Mejora Scatter→Golden:   0.7643%
+Mejora Golden→3-opt:     0.0144%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 10.6371%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n916-k207 ---
 Costo Óptimo:   329,179.00
-Costo Actual:   340,628.00
-Gap (Desvío):   3.4780%
+Costo Actual:   341,003.00
+Gap (Desvío):   3.5920%
+Nodos:          916
+Tiempo Población: 0.231824s
+Tiempo Scatter:   6.428182s
+Tiempo Golden:    14.726454s
+Tiempo 3-opt:     0.000087s
+Tiempo Prolog:    0.237018s
+Resultado Población: 361,946.54
+Resultado Scatter:   348,054.95
+Resultado Golden:    341,028.88
+Resultado 3-opt:     341,002.84
+Resultado Prolog:    341,002.84
+Mejora Población→Scatter: 3.8380%
+Mejora Scatter→Golden:   2.0187%
+Mejora Golden→3-opt:     0.0076%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 5.7864%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n936-k151 ---
 Costo Óptimo:   132,715.00
-Costo Actual:   142,214.00
-Gap (Desvío):   7.1574%
+Costo Actual:   142,598.00
+Gap (Desvío):   7.4468%
+Nodos:          936
+Tiempo Población: 0.236830s
+Tiempo Scatter:   65.415847s
+Tiempo Golden:    13.474958s
+Tiempo 3-opt:     0.000301s
+Tiempo Prolog:    0.239714s
+Resultado Población: 172,725.45
+Resultado Scatter:   143,452.30
+Resultado Golden:    142,625.04
+Resultado 3-opt:     142,597.55
+Resultado Prolog:    142,597.55
+Mejora Población→Scatter: 16.9478%
+Mejora Scatter→Golden:   0.5767%
+Mejora Golden→3-opt:     0.0193%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 17.4427%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: X-n957-k87 ---
 Costo Óptimo:   85,465.00
-Costo Actual:   88,833.00
-Gap (Desvío):   3.9408%
+Costo Actual:   88,591.00
+Gap (Desvío):   3.6576%
+Nodos:          957
+Tiempo Población: 0.250999s
+Tiempo Scatter:   2.083477s
+Tiempo Golden:    10.943483s
+Tiempo 3-opt:     0.000350s
+Tiempo Prolog:    0.251341s
+Resultado Población: 93,973.98
+Resultado Scatter:   90,137.82
+Resultado Golden:    88,600.52
+Resultado 3-opt:     88,591.06
+Resultado Prolog:    88,591.06
+Mejora Población→Scatter: 4.0822%
+Mejora Scatter→Golden:   1.7055%
+Mejora Golden→3-opt:     0.0107%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 5.7281%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: X-n979-k58 ---
 Costo Óptimo:   118,976.00
-Costo Actual:   123,758.00
-Gap (Desvío):   4.0193%
+Costo Actual:   123,509.00
+Gap (Desvío):   3.8100%
+Nodos:          979
+Tiempo Población: 0.259113s
+Tiempo Scatter:   9.714490s
+Tiempo Golden:    14.321110s
+Tiempo 3-opt:     0.001315s
+Tiempo Prolog:    0.239771s
+Resultado Población: 130,611.71
+Resultado Scatter:   124,668.61
+Resultado Golden:    123,896.28
+Resultado 3-opt:     123,896.28
+Resultado Prolog:    123,508.88
+Mejora Población→Scatter: 4.5502%
+Mejora Scatter→Golden:   0.6195%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.3127%
+Mejora Total (Población→Prolog): 5.4381%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 
->> Resumen Carpeta X: 100 instancias | Gap Promedio = 3.9085%
+>> Resumen Carpeta X: 100 instancias | Gap Promedio = 3.6501%
 
 ========================================
  RESUMEN GLOBAL
 ========================================
 Total de comparaciones realizadas: 140
-Gap Promedio Global: 4.1660%
+Gap Promedio Global: 3.9249%
 ========================================
