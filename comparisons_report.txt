@@ -1,6 +1,6 @@
 ========================================
  REPORTE DE COMPARACIÓN DE SOLUCIONES
- Fecha: Tue Apr 21 11:56:48 -04 2026
+ Fecha: Sat Apr 25 12:14:07 -04 2026
 ========================================
 
 ========================================
@@ -8,90 +8,90 @@ Carpeta: AGS
 ========================================
 --- Comparando Instancia: Antwerp1 ---
 Costo Óptimo:   477,277.00
-Costo Actual:   503,841.00
-Gap (Desvío):   5.5657%
+Costo Actual:   500,069.00
+Gap (Desvío):   4.7754%
 Nodos:          6001
-Tiempo Población: N/D
-Tiempo Scatter:   N/D
-Tiempo Golden:    N/D
-Tiempo 3-opt:     N/D
-Tiempo Prolog:    N/D
-Resultado Población: N/D
-Resultado Scatter:   N/D
-Resultado Golden:    N/D
-Resultado 3-opt:     N/D
-Resultado Prolog:    N/D
-Mejora Población→Scatter: N/D
-Mejora Scatter→Golden:   N/D
-Mejora Golden→3-opt:     N/D
-Mejora 3-opt→Prolog:     N/D
-Mejora Total (Población→Prolog): N/D
-🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+Tiempo Población: 11.861303s
+Tiempo Scatter:   3061.401639s
+Tiempo Golden:    2581.389025s
+Tiempo 3-opt:     0.010100s
+Tiempo Prolog:    0.002847s
+Resultado Población: 535,082.76
+Resultado Scatter:   505,658.40
+Resultado Golden:    500,071.91
+Resultado 3-opt:     500,068.55
+Resultado Prolog:    500,068.55
+Mejora Población→Scatter: 5.4990%
+Mejora Scatter→Golden:   1.1048%
+Mejora Golden→3-opt:     0.0007%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 6.5437%
+✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
 --- Comparando Instancia: Antwerp2 ---
 Costo Óptimo:   291,350.00
-Costo Actual:   322,417.00
-Gap (Desvío):   10.6631%
+Costo Actual:   320,118.00
+Gap (Desvío):   9.8740%
 Nodos:          7001
-Tiempo Población: N/D
-Tiempo Scatter:   N/D
-Tiempo Golden:    N/D
-Tiempo 3-opt:     N/D
-Tiempo Prolog:    N/D
-Resultado Población: N/D
-Resultado Scatter:   N/D
-Resultado Golden:    N/D
-Resultado 3-opt:     N/D
-Resultado Prolog:    N/D
-Mejora Población→Scatter: N/D
-Mejora Scatter→Golden:   N/D
-Mejora Golden→3-opt:     N/D
-Mejora 3-opt→Prolog:     N/D
-Mejora Total (Población→Prolog): N/D
-🔴 El Gap es alto (> 10%), se recomienda revisar el algoritmo.
+Tiempo Población: 16.414786s
+Tiempo Scatter:   2944.969197s
+Tiempo Golden:    6341.821937s
+Tiempo 3-opt:     0.063342s
+Tiempo Prolog:    0.003358s
+Resultado Población: 349,682.73
+Resultado Scatter:   324,862.91
+Resultado Golden:    320,159.91
+Resultado 3-opt:     320,117.63
+Resultado Prolog:    320,117.63
+Mejora Población→Scatter: 7.0978%
+Mejora Scatter→Golden:   1.4477%
+Mejora Golden→3-opt:     0.0132%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.4548%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: Brussels1 ---
 Costo Óptimo:   501,719.00
-Costo Actual:   537,677.00
-Gap (Desvío):   7.1670%
+Costo Actual:   534,505.00
+Gap (Desvío):   6.5347%
 Nodos:          15001
-Tiempo Población: N/D
-Tiempo Scatter:   N/D
-Tiempo Golden:    N/D
-Tiempo 3-opt:     N/D
-Tiempo Prolog:    N/D
-Resultado Población: N/D
-Resultado Scatter:   N/D
-Resultado Golden:    N/D
-Resultado 3-opt:     N/D
-Resultado Prolog:    N/D
-Mejora Población→Scatter: N/D
-Mejora Scatter→Golden:   N/D
-Mejora Golden→3-opt:     N/D
-Mejora 3-opt→Prolog:     N/D
-Mejora Total (Población→Prolog): N/D
+Tiempo Población: 89.473608s
+Tiempo Scatter:   30372.209192s
+Tiempo Golden:    33290.485317s
+Tiempo 3-opt:     0.065850s
+Tiempo Prolog:    0.006450s
+Resultado Población: 573,663.38
+Resultado Scatter:   542,321.07
+Resultado Golden:    534,701.12
+Resultado 3-opt:     534,505.03
+Resultado Prolog:    534,505.03
+Mejora Población→Scatter: 5.4635%
+Mejora Scatter→Golden:   1.4051%
+Mejora Golden→3-opt:     0.0367%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 6.8260%
 🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
 ----------------------------------------
 --- Comparando Instancia: Brussels2 ---
 Costo Óptimo:   345,468.00
-Costo Actual:   384,852.00
-Gap (Desvío):   11.4002%
+Costo Actual:   382,998.00
+Gap (Desvío):   10.8635%
 Nodos:          16001
-Tiempo Población: N/D
-Tiempo Scatter:   N/D
-Tiempo Golden:    N/D
-Tiempo 3-opt:     N/D
-Tiempo Prolog:    N/D
-Resultado Población: N/D
-Resultado Scatter:   N/D
-Resultado Golden:    N/D
-Resultado 3-opt:     N/D
-Resultado Prolog:    N/D
-Mejora Población→Scatter: N/D
-Mejora Scatter→Golden:   N/D
-Mejora Golden→3-opt:     N/D
-Mejora 3-opt→Prolog:     N/D
-Mejora Total (Población→Prolog): N/D
+Tiempo Población: 109.670705s
+Tiempo Scatter:   26178.723299s
+Tiempo Golden:    129258.935452s
+Tiempo 3-opt:     0.194944s
+Tiempo Prolog:    0.006409s
+Resultado Población: 417,120.14
+Resultado Scatter:   389,485.06
+Resultado Golden:    382,998.45
+Resultado 3-opt:     382,998.45
+Resultado Prolog:    382,998.45
+Mejora Población→Scatter: 6.6252%
+Mejora Scatter→Golden:   1.6654%
+Mejora Golden→3-opt:     0.0000%
+Mejora 3-opt→Prolog:     0.0000%
+Mejora Total (Población→Prolog): 8.1803%
 🔴 El Gap es alto (> 10%), se recomienda revisar el algoritmo.
 ----------------------------------------
 --- Comparando Instancia: Ghent1 ---
@@ -183,7 +183,7 @@ Mejora Total (Población→Prolog): N/D
 🔴 El Gap es alto (> 10%), se recomienda revisar el algoritmo.
 ----------------------------------------
 
->> Resumen Carpeta AGS: 8 instancias | Gap Promedio = 8.2945%
+>> Resumen Carpeta AGS: 8 instancias | Gap Promedio = 7.9510%
 
 ========================================
 Carpeta: DIMACS
@@ -3111,5 +3111,5 @@ Mejora Total (Población→Prolog): 5.4381%
  RESUMEN GLOBAL
 ========================================
 Total de comparaciones realizadas: 140
-Gap Promedio Global: 3.9249%
+Gap Promedio Global: 3.9053%
 ========================================
