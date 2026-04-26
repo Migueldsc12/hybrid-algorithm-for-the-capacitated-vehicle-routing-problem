@@ -167,12 +167,12 @@ def main():
         + (f"{timings['Golden']:.6f}s" if timings["Golden"] is not None else "N/D")
     )
     print(
-        "Tiempo 3-opt:     "
-        + (f"{timings['3Opt']:.6f}s" if timings["3Opt"] is not None else "N/D")
-    )
-    print(
         "Tiempo Prolog:    "
         + (f"{timings['Prolog']:.6f}s" if timings["Prolog"] is not None else "N/D")
+    )
+    print(
+        "Tiempo 3-opt:     "
+        + (f"{timings['3Opt']:.6f}s" if timings["3Opt"] is not None else "N/D")
     )
     print(
         "Resultado Población: "
@@ -187,12 +187,12 @@ def main():
         + (f"{stage_costs['Golden']:,.2f}" if stage_costs["Golden"] is not None else "N/D")
     )
     print(
-        "Resultado 3-opt:     "
-        + (f"{stage_costs['3Opt']:,.2f}" if stage_costs["3Opt"] is not None else "N/D")
-    )
-    print(
         "Resultado Prolog:    "
         + (f"{stage_costs['Prolog']:,.2f}" if stage_costs["Prolog"] is not None else "N/D")
+    )
+    print(
+        "Resultado 3-opt:     "
+        + (f"{stage_costs['3Opt']:,.2f}" if stage_costs["3Opt"] is not None else "N/D")
     )
 
     def pct_improvement(prev_value, next_value):
@@ -202,9 +202,9 @@ def main():
 
     imp_pop_scatter = pct_improvement(stage_costs["Population"], stage_costs["Scatter"])
     imp_scatter_golden = pct_improvement(stage_costs["Scatter"], stage_costs["Golden"])
-    imp_golden_3opt = pct_improvement(stage_costs["Golden"], stage_costs["3Opt"])
-    imp_3opt_prolog = pct_improvement(stage_costs["3Opt"], stage_costs["Prolog"])
-    imp_total = pct_improvement(stage_costs["Population"], stage_costs["Prolog"])
+    imp_golden_prolog = pct_improvement(stage_costs["Golden"], stage_costs["Prolog"])
+    imp_prolog_3opt = pct_improvement(stage_costs["Prolog"], stage_costs["3Opt"])
+    imp_total = pct_improvement(stage_costs["Population"], stage_costs["3Opt"])
 
     print(
         "Mejora Población→Scatter: "
@@ -215,15 +215,15 @@ def main():
         + (f"{imp_scatter_golden:.4f}%" if imp_scatter_golden is not None else "N/D")
     )
     print(
-        "Mejora Golden→3-opt:     "
-        + (f"{imp_golden_3opt:.4f}%" if imp_golden_3opt is not None else "N/D")
+        "Mejora Golden→Prolog:    "
+        + (f"{imp_golden_prolog:.4f}%" if imp_golden_prolog is not None else "N/D")
     )
     print(
-        "Mejora 3-opt→Prolog:     "
-        + (f"{imp_3opt_prolog:.4f}%" if imp_3opt_prolog is not None else "N/D")
+        "Mejora Prolog→3-opt:     "
+        + (f"{imp_prolog_3opt:.4f}%" if imp_prolog_3opt is not None else "N/D")
     )
     print(
-        "Mejora Total (Población→Prolog): "
+        "Mejora Total (Población→3-opt): "
         + (f"{imp_total:.4f}%" if imp_total is not None else "N/D")
     )
 

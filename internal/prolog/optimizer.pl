@@ -1,151 +1,206 @@
+% ══════════════════════════════════════════════════
+%  Optimizador exacto multi-ruta para zonas CVRP
+%  - B&B inter-ruta sobre asignaciones (capacidad-pruned)
+%  - TSP exacto por slot con memoización (Prev → ... → Next)
+%  - Fronteras (PrevBoundary/NextBoundary) FIJAS por slot
+%  - Salida multi-ruta: [[ids slot1], [ids slot2], ...]
+% ══════════════════════════════════════════════════
+
 :- dynamic dist/3.
-:- dynamic demand/2.
-:- dynamic max_capacity/1.
-:- dynamic node_list/1.
+:- dynamic slot/6.        % slot(SlotIdx, RouteIdx, PrevID, NextID, Cap, LoadOut)
+:- dynamic zone_node/3.   % zone_node(NodeID, OrigSlotIdx, Demand)
+:- dynamic all_nodes/1.
+:- dynamic all_slots/1.
 
-% ══════════════════════════════════════════════════
-%  Optimizador de zonas de conflicto para CVRP
-%  Usa Multi-start NN + 2-opt + Or-opt
-% ══════════════════════════════════════════════════
+:- dynamic tsp_memo/4.    % tsp_memo(Prev, Next, SortedSet, Cost-Order)
 
-% ── Utilidad de logging (escribe a stderr para no interferir con stdout) ──
-log(Fmt, Args) :- format(user_error, Fmt, Args), flush_output(user_error).
-log(Msg)        :- log(Msg, []).
+% ── Logging por stderr (no interfiere con stdout) ──
+plog(Fmt, Args) :- format(user_error, Fmt, Args), flush_output(user_error).
+plog(Msg)        :- plog(Msg, []).
 
 % ── Carga de datos ──
 load_data(File) :-
-    log('  [Prolog] Cargando datos: ~w~n', [File]),
-    retractall(dist(_, _, _)),
-    retractall(demand(_, _)),
-    retractall(max_capacity(_)),
-    retractall(node_list(_)),
-    consult(File),
-    node_list(Nodes),
-    length(Nodes, N),
-    log('  [Prolog] Datos cargados: ~w nodos~n', [N]).
+    retractall(dist(_,_,_)),
+    retractall(slot(_,_,_,_,_,_)),
+    retractall(zone_node(_,_,_)),
+    retractall(all_nodes(_)),
+    retractall(all_slots(_)),
+    retractall(tsp_memo(_,_,_,_)),
+    consult(File).
 
-% ── Cálculo de costo de una ruta ──
-route_cost([_], 0) :- !.
-route_cost([A, B | Rest], Total) :-
-    dist(A, B, D),
-    route_cost([B | Rest], Sub),
-    Total is D + Sub.
-
-% ── Nearest-Neighbour heurístico ──
-% Construye una ruta visitando siempre el nodo más cercano disponible.
-
-nn_route(Nodes, Route, Cost) :-
-    Nodes = [Start | _],
-    select(Start, Nodes, Remaining),
-    nn_build(Start, Remaining, [Start], RevRoute, 0, Cost),
-    reverse(RevRoute, Route).
-
-nn_build(_, [], Acc, Acc, Cost, Cost) :- !.
-nn_build(Current, Remaining, Acc, Route, CostAcc, TotalCost) :-
-    find_nearest(Current, Remaining, Nearest, D),
-    select(Nearest, Remaining, Rest),
-    NewCost is CostAcc + D,
-    nn_build(Nearest, Rest, [Nearest | Acc], Route, NewCost, TotalCost).
-
-find_nearest(Current, [H | T], Nearest, MinDist) :-
-    dist(Current, H, D0),
-    find_nearest_acc(Current, T, H, D0, Nearest, MinDist).
-
-find_nearest_acc(_, [], Best, BestD, Best, BestD) :- !.
-find_nearest_acc(Current, [H | T], CurBest, CurBestD, Nearest, MinDist) :-
-    dist(Current, H, D),
-    (   D < CurBestD
-    ->  find_nearest_acc(Current, T, H, D, Nearest, MinDist)
-    ;   find_nearest_acc(Current, T, CurBest, CurBestD, Nearest, MinDist)
-    ).
-
-% ── Multi-start NN ──
-% Prueba iniciar desde cada nodo y retorna la mejor ruta encontrada.
-
-multi_nn(Nodes, BestRoute, BestCost) :-
-    length(Nodes, N),
-    log('  [Prolog] Multi-start NN: probando ~w puntos de inicio...~n', [N]),
-    findall(
-        Cost-Route,
-        (   member(Start, Nodes),
-            select(Start, Nodes, Others),
-            nn_build(Start, Others, [Start], RevR, 0, Cost),
-            reverse(RevR, Route)
-        ),
-        Results
-    ),
-    length(Results, NumResults),
-    msort(Results, [BestCost-BestRoute | _]),
-    log('  [Prolog] Multi-start NN: ~w rutas evaluadas, mejor costo = ~2f~n', [NumResults, BestCost]).
-
-% ── 2-opt local ──
-% Mejora iterativamente la ruta invirtiendo segmentos que reducen el costo.
-
-two_opt_improve(Route, BestRoute, BestCost) :-
-    route_cost(Route, InitCost),
-    log('  [Prolog] 2-opt: costo inicial = ~2f~n', [InitCost]),
-    two_opt_loop(Route, InitCost, BestRoute, BestCost, 0).
-
-two_opt_loop(Route, Cost, BestRoute, BestCost, Iter) :-
-    MaxIter = 20,
-    (   Iter >= MaxIter
-    ->  BestRoute = Route,
-        BestCost = Cost,
-        log('  [Prolog] 2-opt: límite de ~w iteraciones alcanzado, costo = ~2f~n', [MaxIter, Cost])
-    ;   (   two_opt_step(Route, Cost, NewRoute, NewCost)
-        ->  NextIter is Iter + 1,
-            log('  [Prolog] 2-opt iteración ~w: ~2f → ~2f~n', [NextIter, Cost, NewCost]),
-            two_opt_loop(NewRoute, NewCost, BestRoute, BestCost, NextIter)
-        ;   BestRoute = Route,
-            BestCost = Cost,
-            log('  [Prolog] 2-opt: convergió tras ~w iteraciones, costo final = ~2f~n', [Iter, Cost])
-        )
-    ).
-
-% Busca el primer swap 2-opt que mejore el costo. First-improvement.
-two_opt_step(Route, Cost, NewRoute, NewCost) :-
-    length(Route, Len),
-    Len >= 4,
-    MaxI is Len - 2,
-    between(1, MaxI, I),
-    I1 is I + 1,
-    MaxJ is Len - 1,
-    between(I1, MaxJ, J),
-    two_opt_swap(Route, I, J, Candidate),
-    route_cost(Candidate, CandCost),
-    CandCost < Cost - 0.001,  % Umbral para evitar ciclos por punto flotante
+% ── TSP exacto memoizado ──
+% best_tsp(Prev, Next, NodeIDs, Cost, OrderedIDs)
+%   Encuentra la permutación óptima de NodeIDs que minimiza
+%   dist(Prev, X1) + dist(X1, X2) + ... + dist(Xn, Next).
+%   Memoiza por (Prev, Next, msort(NodeIDs)).
+best_tsp(Prev, Next, [], Cost, []) :-
     !,
-    NewRoute = Candidate,
-    NewCost = CandCost.
+    dist(Prev, Next, Cost).
+best_tsp(Prev, Next, Nodes, Cost, Order) :-
+    msort(Nodes, Sorted),
+    (   tsp_memo(Prev, Next, Sorted, Cost-Order)
+    ->  true
+    ;   tsp_search(Prev, Nodes, Next, Cost, Order),
+        assertz(tsp_memo(Prev, Next, Sorted, Cost-Order))
+    ).
 
-% Invierte el segmento [I, J] de la ruta (0-indexed).
-two_opt_swap(Route, I, J, NewRoute) :-
-    length(Prefix, I),
-    append(Prefix, Rest, Route),
-    SegLen is J - I + 1,
-    length(Seg, SegLen),
-    append(Seg, Suffix, Rest),
-    reverse(Seg, RevSeg),
-    append(Prefix, RevSeg, Temp),
-    append(Temp, Suffix, NewRoute).
+tsp_search(Prev, Nodes, Next, BestCost, BestOrder) :-
+    findall(C-O, perm_cost(Prev, Nodes, Next, C, O), All),
+    All = [_|_],
+    min_member(BestCost-BestOrder, All).
 
-% ── Pipeline completo de optimización ──
-% Multi-start NN → 2-opt
-optimize_zone(BestRoute, BestCost) :-
-    log('  [Prolog] ══ Iniciando pipeline de optimización ══~n'),
-    multi_nn_route(NNRoute, NNCost),
-    log('  [Prolog] ── Fase 1 completada (NN): costo = ~2f ──~n', [NNCost]),
-    two_opt_improve(NNRoute, BestRoute, BestCost),
-    log('  [Prolog] ── Fase 2 completada (2-opt): costo = ~2f ──~n', [BestCost]),
-    Improvement is NNCost - BestCost,
-    log('  [Prolog] ══ Pipeline finalizado: ~2f → ~2f (mejora: ~2f) ══~n', [NNCost, BestCost, Improvement]).
+% perm_cost(From, RemainingNodes, Target, Cost, OrderedList)
+perm_cost(From, [], Target, D, []) :-
+    dist(From, Target, D).
+perm_cost(From, Nodes, Target, Cost, [N | RestOrder]) :-
+    select(N, Nodes, Rest),
+    dist(From, N, D),
+    perm_cost(N, Rest, Target, RestCost, RestOrder),
+    Cost is D + RestCost.
 
-multi_nn_route(BestRoute, BestCost) :-
-    node_list(Nodes),
-    multi_nn(Nodes, BestRoute, BestCost).
+% ── Evaluación de una asignación completa ──
+% Recibe Assignment = lista [NodeID-SlotIdx-Demand, ...] y Slots,
+% devuelve TotalCost y OrderList = [SlotIdx-OrderedIDs, ...].
+evaluate_assignment(Assignment, Slots, TotalCost, OrderList) :-
+    eval_slots(Slots, Assignment, 0.0, TotalCost, OrderList).
+
+eval_slots([], _, Acc, Acc, []).
+eval_slots([slot(I,_,P,N,_,_) | Rest], Assignment, Acc, Total, [I-Order | RestO]) :-
+    collect_ids_for_slot(Assignment, I, IDs),
+    best_tsp(P, N, IDs, Cost, Order),
+    NewAcc is Acc + Cost,
+    eval_slots(Rest, Assignment, NewAcc, Total, RestO).
+
+collect_ids_for_slot([], _, []).
+collect_ids_for_slot([N-S-_ | T], S, [N | R]) :-
+    !, collect_ids_for_slot(T, S, R).
+collect_ids_for_slot([_ | T], S, R) :-
+    collect_ids_for_slot(T, S, R).
+
+% ── Asignación inicial (= original) ──
+% Convierte la lista de nodos n(N,O,D) en formato Assignment: N-Slot-Demand.
+original_assignment([], []).
+original_assignment([n(N,O,D) | T], [N-O-D | R]) :-
+    original_assignment(T, R).
+
+% ── Búsqueda B&B inter-ruta ──
+%
+% Para cada nodo, probamos su slot original primero (para encontrar pronto
+% una buena cota superior), y luego los demás slots. Capacidad acumulada
+% se mantiene en una lista [SlotIdx-Demand, ...].
+%
+% Política de parada:
+%   - Tiempo absoluto: Deadline (en segundos, get_time/1)
+%   - Estancamiento: si tras MaxNoImprove evaluaciones consecutivas no se
+%     mejora el costo, abandonamos. Esto evita que zonas sin oportunidad
+%     real de mejora consuman su timeout completo.
+%
+% explore_assignments(RemainingNodes, Slots, Assigns, SlotDemands, Deadline)
+explore_assignments([], Slots, Assigns, _, Deadline) :-
+    get_time(Now),
+    Now =< Deadline,
+    !,
+    nb_getval(no_improve, NI),
+    nb_getval(max_no_improve, MaxNI),
+    NI < MaxNI,
+    evaluate_assignment(Assigns, Slots, Cost, Order),
+    nb_getval(best_cost, Best),
+    (   Cost < Best - 1.0e-9
+    ->  nb_setval(best_cost, Cost),
+        nb_setval(best_solution, Order),
+        nb_setval(no_improve, 0),
+        nb_getval(best_count, K),
+        K1 is K + 1,
+        nb_setval(best_count, K1),
+        plog('  [Prolog] Mejora #~w: ~4f~n', [K1, Cost])
+    ;   NI1 is NI + 1,
+        nb_setval(no_improve, NI1)
+    ).
+explore_assignments([], _, _, _, _).
+
+explore_assignments([n(N,O,D) | Rest], Slots, Assigns, Dems, Deadline) :-
+    get_time(Now),
+    Now =< Deadline,
+    nb_getval(no_improve, NI),
+    nb_getval(max_no_improve, MaxNI),
+    NI < MaxNI,
+    candidate_slots(O, Slots, Order),
+    member(SlotIdx, Order),
+    member(slot(SlotIdx,_,_,_,Cap,LoadOut), Slots),
+    update_demand(Dems, SlotIdx, D, NewDems, NewSlotDem),
+    LoadOut + NewSlotDem =< Cap,
+    explore_assignments(Rest, Slots, [N-SlotIdx-D | Assigns], NewDems, Deadline).
+
+% candidate_slots/3: ordena los slots con el original primero (heurística).
+candidate_slots(Orig, Slots, [Orig | Others]) :-
+    findall(I, (member(slot(I,_,_,_,_,_), Slots), I \= Orig), Others).
+
+% update_demand(SlotDemands, SlotIdx, AddedDemand, NewSlotDemands, NewDemandForSlot)
+update_demand([], S, D, [S-D], D).
+update_demand([S-D0 | T], S, D, [S-D1 | T], D1) :-
+    !, D1 is D0 + D.
+update_demand([H | T], S, D, [H | T1], NewDem) :-
+    update_demand(T, S, D, T1, NewDem).
+
+% ── Construcción del output multi-ruta ──
+% Recibe Solution = [SlotIdx-OrderedIDs, ...] y devuelve [[ids slot1], [ids slot2], ...]
+% en orden de slot index. Garantiza un slot vacío [] si Prolog no asignó
+% nodos a algún slot.
+build_output(Solution, Slots, Output) :-
+    findall(IDs,
+            ( member(slot(I,_,_,_,_,_), Slots),
+              ( member(I-IDs, Solution) -> true ; IDs = [] )
+            ),
+            Output).
 
 % ── Punto de entrada ──
-solve(File, BestRoute) :-
+solve(File, Output) :-
     load_data(File),
-    optimize_zone(BestRoute, _),
-    log('  [Prolog] Solución encontrada: ~w~n', [BestRoute]).
+    findall(slot(I,R,P,N,C,L), slot(I,R,P,N,C,L), Slots),
+    Slots = [_|_],
+    findall(n(N,O,D), zone_node(N,O,D), Nodes),
+    length(Nodes, NN),
+    length(Slots, KK),
+    plog('~n  [Prolog] ══ Zona: ~w nodos en ~w slots ══~n', [NN, KK]),
+
+    % Tiempo límite por zona. 1.5s es un cap conservador: la mayoría de zonas
+    % útiles encuentran sus mejoras en los primeros 100ms; el resto del tiempo
+    % se gasta verificando que no hay nada mejor. El early-exit por estancamiento
+    % cierra antes en zonas localmente óptimas.
+    Limit = 1.5,
+    get_time(Start),
+    Deadline is Start + Limit,
+
+    % Costo inicial = asignación original
+    original_assignment(Nodes, OrigAssign),
+    evaluate_assignment(OrigAssign, Slots, OrigCost, OrigOrder),
+    plog('  [Prolog] Costo inicial (asignación original): ~4f~n', [OrigCost]),
+
+    nb_setval(best_cost, OrigCost),
+    nb_setval(best_solution, OrigOrder),
+    nb_setval(best_count, 0),
+    nb_setval(no_improve, 0),
+    % Early-exit: si tras N evaluaciones consecutivas no mejoramos, asumimos
+    % que la zona está localmente óptima. 5000 es suficiente para explorar
+    % varios "vecindarios" alrededor de la asignación original.
+    nb_setval(max_no_improve, 5000),
+
+    % B&B (failure-driven loop)
+    (   catch(
+            ( explore_assignments(Nodes, Slots, [], [], Deadline),
+              fail
+            ),
+            _, true
+        )
+    ;   true
+    ),
+
+    nb_getval(best_cost, BestCost),
+    nb_getval(best_solution, BestSol),
+    Improvement is OrigCost - BestCost,
+    get_time(End),
+    Elapsed is End - Start,
+    plog('  [Prolog] Costo final: ~4f (mejora: ~4f en ~3fs)~n',
+         [BestCost, Improvement, Elapsed]),
+
+    build_output(BestSol, Slots, Output).

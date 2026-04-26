@@ -15,10 +15,9 @@ import (
 	"github.com/Migueldsc12/Tesis/internal/core"
 )
 
-// projectRoot retorna la raíz del proyecto basándose en la ubicación de este
+// projectRoot retorna la raíz del proyecto basándose en la ubicación de este archivo.
 func projectRoot() string {
 	_, thisFile, _, _ := runtime.Caller(0)
-	// thisFile = .../internal/spatialGrid/bridge.go
 	return filepath.Dir(filepath.Dir(filepath.Dir(thisFile)))
 }
 
@@ -32,9 +31,6 @@ func PrologScriptPath() string {
 	return filepath.Join(projectRoot(), "internal", "prolog", "optimizer.pl")
 }
 
-// ExportToProlog exporta una zona de conflicto a un archivo .pl que el
-// optimizador de Prolog puede cargar. Filtra el depósito (ID=0) ya que
-// Prolog solo re-optimiza nodos clientes.
 func distanceForProlog(a, b core.Location, distMatrix [][]float64) float64 {
 	if distMatrix != nil &&
 		a.ID >= 0 && a.ID < len(distMatrix) &&
@@ -44,12 +40,23 @@ func distanceForProlog(a, b core.Location, distMatrix [][]float64) float64 {
 	return a.Distance(b)
 }
 
-func ExportToProlog(zone ConflictZone, filename string, maxCap int, distMatrix [][]float64) error {
+// ExportZoneToProlog escribe la zona como archivo Prolog consultable. Incluye:
+//   - slot(SlotIdx, RouteID, PrevID, NextID, Capacity, LoadOutside).
+//   - zone_node(NodeID, OrigSlotIdx, Demand).
+//   - dist(A, B, Distance) para todos los pares relevantes (nodos zona + boundaries).
+//   - all_nodes([...]) y all_slots([...]) como índices auxiliares.
+func ExportZoneToProlog(zone Zone, filename string, capacity int, distMatrix [][]float64) error {
+	if len(zone.Slots) == 0 {
+		return fmt.Errorf("zona vacía, no hay slots para exportar")
+	}
+	if len(zone.AllNodes) == 0 {
+		return fmt.Errorf("zona sin nodos")
+	}
+
 	dataDir := PrologDataDir()
 	if err := os.MkdirAll(dataDir, 0755); err != nil {
 		return fmt.Errorf("no se pudo crear directorio %s: %w", dataDir, err)
 	}
-
 	fullPath := filepath.Join(dataDir, filename)
 
 	f, err := os.Create(fullPath)
@@ -58,60 +65,103 @@ func ExportToProlog(zone ConflictZone, filename string, maxCap int, distMatrix [
 	}
 	defer f.Close()
 
-	// Filtrar el depósito: Prolog solo optimiza nodos-cliente
-	clientNodes := make([]*core.Node, 0, len(zone.Nodes))
-	for _, n := range zone.Nodes {
-		if n.Location.ID != 0 {
-			clientNodes = append(clientNodes, n)
-		}
+	fmt.Fprintln(f, "% Auto-generated multi-route conflict zone — do not edit")
+	fmt.Fprintf(f, "%% Slots: %d, Total nodes: %d, Capacity: %d\n\n", len(zone.Slots), len(zone.AllNodes), capacity)
+
+	// Conjunto de IDs (nodos + boundaries) para emitir distancias completas.
+	idSet := make(map[int]bool)
+	for _, n := range zone.AllNodes {
+		idSet[n.Location.ID] = true
+	}
+	for _, s := range zone.Slots {
+		idSet[s.PrevBoundary.Location.ID] = true
+		idSet[s.NextBoundary.Location.ID] = true
 	}
 
-	if len(clientNodes) < 2 {
-		fmt.Printf("⚠️  Zona con menos de 2 clientes, omitiendo %s\n", filename)
-		return fmt.Errorf("zona con menos de 2 clientes")
+	// IDs ordenados para reproducibilidad
+	allIDs := make([]int, 0, len(idSet))
+	for id := range idSet {
+		allIDs = append(allIDs, id)
 	}
+	sortInts(allIDs)
 
-	fmt.Fprintln(f, "% Data from the conflict zone")
-	fmt.Fprintln(f, "% Auto-generated — do not edit manually")
+	// Slots: slot(SlotIdx, RouteIdx, PrevID, NextID, Capacity, LoadOutside)
+	// Usamos SlotIdx 1-based como en el Go.
+	fmt.Fprintln(f, "% slot(SlotIdx, RouteIdx, PrevID, NextID, Capacity, LoadOutside)")
+	for _, s := range zone.Slots {
+		fmt.Fprintf(f, "slot(%d, %d, %d, %d, %d, %d).\n",
+			s.SlotIdx, s.SlotIdx, s.PrevBoundary.Location.ID, s.NextBoundary.Location.ID, capacity, s.LoadOutside)
+	}
 	fmt.Fprintln(f)
 
-	// Distancias entre nodos clientes de la zona.
-	// Preferimos la matriz de la instancia (si fue precalculada o explícita),
-	// y usamos distancia euclidiana solo como fallback seguro.
-	for _, n1 := range clientNodes {
-		for _, n2 := range clientNodes {
-			if n1.Location.ID == n2.Location.ID {
-				continue
-			}
-			dist := distanceForProlog(n1.Location, n2.Location, distMatrix)
-			fmt.Fprintf(f, "dist(%d, %d, %.2f).\n", n1.Location.ID, n2.Location.ID, dist)
+	// Zone nodes
+	fmt.Fprintln(f, "% zone_node(NodeID, OrigSlotIdx, Demand)")
+	for _, s := range zone.Slots {
+		for _, n := range s.Nodes {
+			fmt.Fprintf(f, "zone_node(%d, %d, %d).\n", n.Location.ID, s.SlotIdx, n.Location.Demand)
 		}
 	}
+	fmt.Fprintln(f)
 
-	// Demandas
-	fmt.Fprintln(f, "\n%% Demand for each node")
-	for _, n := range clientNodes {
-		fmt.Fprintf(f, "demand(%d, %d).\n", n.Location.ID, n.Location.Demand)
+	// Distancias entre todos los IDs relevantes.
+	fmt.Fprintln(f, "% dist(From, To, Distance)")
+	idsByLocation := make(map[int]core.Location, len(allIDs))
+	collectLocation := func(n *core.Node) {
+		if n != nil {
+			idsByLocation[n.Location.ID] = n.Location
+		}
 	}
-
-	// Configuración global
-	fmt.Fprintf(f, "\nmax_capacity(%d).\n", maxCap)
-
-	// Lista de IDs
-	ids := make([]string, 0, len(clientNodes))
-	for _, n := range clientNodes {
-		ids = append(ids, fmt.Sprint(n.Location.ID))
+	for _, n := range zone.AllNodes {
+		collectLocation(n)
 	}
-	fmt.Fprintf(f, "\nnode_list([%s]).\n", strings.Join(ids, ","))
+	for _, s := range zone.Slots {
+		collectLocation(s.PrevBoundary)
+		collectLocation(s.NextBoundary)
+	}
+	for _, a := range allIDs {
+		for _, b := range allIDs {
+			if a == b {
+				continue
+			}
+			la, okA := idsByLocation[a]
+			lb, okB := idsByLocation[b]
+			if !okA || !okB {
+				continue
+			}
+			d := distanceForProlog(la, lb, distMatrix)
+			fmt.Fprintf(f, "dist(%d, %d, %.4f).\n", a, b, d)
+		}
+	}
+	fmt.Fprintln(f)
 
-	fmt.Printf("✅ Archivo %s generado (%d nodos clientes).\n", filename, len(clientNodes))
+	// Listas auxiliares
+	idStrs := make([]string, 0, len(zone.AllNodes))
+	for _, n := range zone.AllNodes {
+		idStrs = append(idStrs, strconv.Itoa(n.Location.ID))
+	}
+	fmt.Fprintf(f, "all_nodes([%s]).\n", strings.Join(idStrs, ","))
+
+	slotStrs := make([]string, 0, len(zone.Slots))
+	for _, s := range zone.Slots {
+		slotStrs = append(slotStrs, strconv.Itoa(s.SlotIdx))
+	}
+	fmt.Fprintf(f, "all_slots([%s]).\n", strings.Join(slotStrs, ","))
+
 	return nil
 }
 
-// SolveWithProlog ejecuta el script optimizer.pl de SWI-Prolog sobre un
-// archivo de datos y retorna la solución como string.
-// Tiene un timeout de 10 segundos por zona.
-func SolveWithProlog(prologScript string, dataFile string) (string, error) {
+func sortInts(xs []int) {
+	for i := 1; i < len(xs); i++ {
+		for j := i; j > 0 && xs[j-1] > xs[j]; j-- {
+			xs[j-1], xs[j] = xs[j], xs[j-1]
+		}
+	}
+}
+
+// SolveZoneWithProlog ejecuta el optimizador SWI-Prolog sobre el archivo de
+// datos exportado y devuelve la salida cruda (string). Hace timeout duro
+// configurable; si Prolog se cuelga lo mata.
+func SolveZoneWithProlog(prologScript string, dataFile string, timeout time.Duration) (string, error) {
 	absScript, err := filepath.Abs(prologScript)
 	if err != nil {
 		return "", fmt.Errorf("no se pudo resolver ruta del script: %w", err)
@@ -123,274 +173,307 @@ func SolveWithProlog(prologScript string, dataFile string) (string, error) {
 
 	query := fmt.Sprintf("solve('%s', Solution), write(Solution), halt.", absData)
 
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 
-	cmd := exec.CommandContext(ctx, "swipl", "-s", absScript, "-g", query)
+	cmd := exec.CommandContext(ctx, "swipl", "-q", "-s", absScript, "-g", query)
 
 	var out bytes.Buffer
+	var errBuf bytes.Buffer
 	cmd.Stdout = &out
-	cmd.Stderr = os.Stderr // Logs de Prolog visibles en tiempo real
+	cmd.Stderr = &errBuf
 
 	if err := cmd.Run(); err != nil {
 		if ctx.Err() == context.DeadlineExceeded {
-			return "", fmt.Errorf("timeout (10s) — zona demasiado compleja")
+			return "", fmt.Errorf("timeout (%s) — zona demasiado compleja", timeout)
 		}
-		return "", fmt.Errorf("error de Prolog: %v", err)
+		return "", fmt.Errorf("error de Prolog: %v — stderr:\n%s", err, errBuf.String())
 	}
 
 	result := strings.TrimSpace(out.String())
 	if result == "" {
-		return "", fmt.Errorf("Prolog no produjo salida")
+		return "", fmt.Errorf("Prolog no produjo salida — stderr:\n%s", errBuf.String())
 	}
 	return result, nil
 }
 
-// ApplyPrologSolution toma la salida de Prolog (una lista de IDs) y re-enlaza
-// los nodos de la zona de conflicto en el orden sugerido.
+// ApplyZoneSolution toma la salida multi-ruta de Prolog (formato `[[id,...],[id,...]]`)
+// y empalma cada lista de IDs en su slot correspondiente, respetando las fronteras.
 //
-// Retorna (rollbackFunc, error). El rollbackFunc permite deshacer los cambios
-// si se determina que el costo total de la solución empeoró.
-func ApplyPrologSolution(output string, zone ConflictZone, routes []*core.Route, capacity int) (func(), error) {
-	clean := strings.Trim(output, "[] ")
-	parts := strings.Split(clean, ",")
-
-	if len(parts) < 2 {
-		return func() {}, fmt.Errorf("solución de Prolog no válida: %s", output)
+// Devuelve (rollback, error). El rollback restaura punteros y métricas.
+func ApplyZoneSolution(output string, zone Zone, capacity int, distMatrix [][]float64) (func(), error) {
+	if len(zone.Slots) == 0 {
+		return func() {}, fmt.Errorf("zona sin slots")
 	}
 
-	nodeMap := make(map[int]*core.Node)
-	for _, n := range zone.Nodes {
-		if n.Location.ID != 0 {
-			nodeMap[n.Location.ID] = n
-		}
+	perSlot, err := parseMultiRouteOutput(output, len(zone.Slots))
+	if err != nil {
+		return func() {}, err
 	}
 
-	orderedNodes := make([]*core.Node, 0, len(parts))
-	for _, p := range parts {
-		id, err := strconv.Atoi(strings.TrimSpace(p))
-		if err == nil {
-			if n, ok := nodeMap[id]; ok {
-				orderedNodes = append(orderedNodes, n)
+	// Validar que la unión exacta de IDs coincida con los nodos de la zona.
+	expected := make(map[int]bool)
+	for _, n := range zone.AllNodes {
+		expected[n.Location.ID] = true
+	}
+	got := make(map[int]bool)
+	for _, list := range perSlot {
+		for _, id := range list {
+			if got[id] {
+				return func() {}, fmt.Errorf("ID %d duplicado en salida Prolog", id)
 			}
+			got[id] = true
+		}
+	}
+	if len(got) != len(expected) {
+		return func() {}, fmt.Errorf("Prolog devolvió %d nodos, esperados %d", len(got), len(expected))
+	}
+	for id := range expected {
+		if !got[id] {
+			return func() {}, fmt.Errorf("ID %d esperado pero no devuelto por Prolog", id)
 		}
 	}
 
-	if len(orderedNodes) < 2 {
-		return func() {}, fmt.Errorf("muy pocos nodos parseados")
+	// Mapa NodeID -> *core.Node
+	nodeByID := make(map[int]*core.Node, len(zone.AllNodes))
+	for _, n := range zone.AllNodes {
+		nodeByID[n.Location.ID] = n
 	}
 
-	// 3. Obtener boundaries únicos
-	var prevBoundaries []*core.Node
-	var nextBoundaries []*core.Node
-	vp := make(map[int]bool)
-	vn := make(map[int]bool)
-
-	for _, n := range orderedNodes {
-		if n.Prev != nil && nodeMap[n.Prev.Location.ID] == nil {
-			if !vp[n.Prev.Location.ID] {
-				prevBoundaries = append(prevBoundaries, n.Prev)
-				vp[n.Prev.Location.ID] = true
-			}
-		}
-		if n.Next != nil && nodeMap[n.Next.Location.ID] == nil {
-			if !vn[n.Next.Location.ID] {
-				nextBoundaries = append(nextBoundaries, n.Next)
-				vn[n.Next.Location.ID] = true
-			}
-		}
-	}
-
-	// === BACKUP DE PUNTEROS ===
+	// Backup de punteros y métricas para rollback.
 	type ptrBackup struct {
-		prev *core.Node
-		next *core.Node
+		prev, next *core.Node
 	}
-	backup := make(map[*core.Node]ptrBackup)
-	saveBackup := func(n *core.Node) {
-		if n != nil {
-			if _, exists := backup[n]; !exists {
-				backup[n] = ptrBackup{n.Prev, n.Next}
-			}
+	type routeBackup struct {
+		head        *core.Node
+		tail        *core.Node
+		size        int
+		totalDemand int
+	}
+	ptrBackups := make(map[*core.Node]ptrBackup)
+	routeBackups := make(map[*core.Route]routeBackup)
+
+	saveNode := func(n *core.Node) {
+		if n == nil {
+			return
+		}
+		if _, ok := ptrBackups[n]; !ok {
+			ptrBackups[n] = ptrBackup{n.Prev, n.Next}
+		}
+	}
+	saveRoute := func(r *core.Route) {
+		if r == nil {
+			return
+		}
+		if _, ok := routeBackups[r]; !ok {
+			routeBackups[r] = routeBackup{r.Head, r.Tail, r.Size, r.TotalDemand}
 		}
 	}
 
-	for _, n := range orderedNodes {
-		saveBackup(n)
+	for _, s := range zone.Slots {
+		saveRoute(s.Route)
+		saveNode(s.PrevBoundary)
+		saveNode(s.NextBoundary)
+		for _, n := range s.Nodes {
+			saveNode(n)
+		}
 	}
-	for _, b := range prevBoundaries {
-		saveBackup(b)
-	}
-	for _, b := range nextBoundaries {
-		saveBackup(b)
+	// Backup adicional: para cualquier nodo que pueda terminar movido, salvar
+	// preventivamente sus vecinos (cobertura adicional).
+	for _, n := range zone.AllNodes {
+		if n.Prev != nil {
+			saveNode(n.Prev)
+		}
+		if n.Next != nil {
+			saveNode(n.Next)
+		}
 	}
 
-	// Función para restaurar los punteros (rollback)
 	rollback := func() {
-		for n, b := range backup {
+		for n, b := range ptrBackups {
 			n.Prev = b.prev
 			n.Next = b.next
 		}
-		// Rerecalcular métricas de las rutas afectadas para volver al estado original
-		affected := findAffectedRoutes(orderedNodes, routes)
-		for _, r := range affected {
-			if r.Head != nil {
-				// Re-centrar el Head en el depósito
-				currHead := r.Head
-				for currHead.Prev != nil && currHead.Location.ID != 0 {
-					currHead = currHead.Prev
-				}
-				r.Head = currHead
-				
-				curr := r.Head
-				s := 0
-				d := 0
-				for curr != nil {
-					s++
-					d += curr.Location.Demand
-					if curr.Next == nil || (curr.Next.Location.ID == 0 && curr != r.Head) {
-						r.Tail = curr
-						if curr.Next != nil {
-							r.Tail = curr.Next
-						}
-						break
-					}
-					curr = curr.Next
-				}
-				r.Size = s
-				r.TotalDemand = d
-			}
+		for r, rb := range routeBackups {
+			r.Head = rb.head
+			r.Tail = rb.tail
+			r.Size = rb.size
+			r.TotalDemand = rb.totalDemand
 		}
 	}
 
-	restoreAndFail := func(msg string) (func(), error) {
-		rollback()
-		return func() {}, fmt.Errorf("%s", msg)
+	// Paso 1: desconectar todos los nodos de la zona de sus posiciones actuales.
+	// Esto deja a las rutas fragmentadas; las re-empalmaremos al final.
+	for _, s := range zone.Slots {
+		for _, n := range s.Nodes {
+			n.Prev = nil
+			n.Next = nil
+		}
 	}
 
-	// 4. Re-enlazar internos
-	for i := 0; i < len(orderedNodes)-1; i++ {
-		orderedNodes[i].Next = orderedNodes[i+1]
-		orderedNodes[i+1].Prev = orderedNodes[i]
-	}
+	// Paso 2: Para cada slot, ensamblar la cadena nueva entre PrevBoundary y NextBoundary.
+	// La estructura de cada ruta fuera de los slots permanece intacta.
+	// Si dos slots de la misma ruta comparten boundaries, esto sigue funcionando porque
+	// nuestras zonas garantizan slots por ruta sin solaparse.
+	for i, s := range zone.Slots {
+		idsForSlot := perSlot[i]
+		newChain := make([]*core.Node, 0, len(idsForSlot))
+		for _, id := range idsForSlot {
+			n, ok := nodeByID[id]
+			if !ok {
+				rollback()
+				return func() {}, fmt.Errorf("ID %d devuelto por Prolog no pertenece a la zona", id)
+			}
+			newChain = append(newChain, n)
+		}
 
-	first := orderedNodes[0]
-	last := orderedNodes[len(orderedNodes)-1]
-	first.Prev = nil
-	last.Next = nil
+		prev := s.PrevBoundary
+		next := s.NextBoundary
 
-	for _, b := range prevBoundaries {
-		b.Next = nil
-	}
-	for _, b := range nextBoundaries {
-		b.Prev = nil
-	}
-
-	if len(prevBoundaries) > 0 {
-		prevBoundaries[0].Next = first
-		first.Prev = prevBoundaries[0]
-	}
-	if len(nextBoundaries) > 0 {
-		last.Next = nextBoundaries[0]
-		nextBoundaries[0].Prev = last
-	}
-
-	// Conectar el resto para no romper el grafo (bypassear la zona)
-	minB := len(prevBoundaries)
-	if len(nextBoundaries) < minB {
-		minB = len(nextBoundaries)
-	}
-	for i := 1; i < minB; i++ {
-		p := prevBoundaries[i]
-		n := nextBoundaries[i]
-		p.Next = n
-		n.Prev = p
-	}
-
-	// 6. Validación de ciclos y recalculo de rutas
-	affectedRoutes := findAffectedRoutes(orderedNodes, routes)
-
-	for _, r := range affectedRoutes {
-		if r.Head == nil {
+		if len(newChain) == 0 {
+			// Slot vacío: prev se conecta directamente con next.
+			prev.Next = next
+			next.Prev = prev
 			continue
 		}
 
-		// Encontrar el inicio real de la ruta yendo hacia atrás, con límite para evitar ciclos
-		currHead := r.Head
-		steps := 0
-		for currHead.Prev != nil && currHead.Location.ID != 0 {
-			currHead = currHead.Prev
-			steps++
-			if steps > 1000 {
-				return restoreAndFail("ciclo detectado buscando el Head")
-			}
+		prev.Next = newChain[0]
+		newChain[0].Prev = prev
+		for k := 0; k < len(newChain)-1; k++ {
+			newChain[k].Next = newChain[k+1]
+			newChain[k+1].Prev = newChain[k]
 		}
-		r.Head = currHead
+		last := newChain[len(newChain)-1]
+		last.Next = next
+		next.Prev = last
+	}
 
-		if r.Head.Location.ID != 0 {
-			continue
+	// Paso 3: Recalcular métricas de las rutas afectadas y validar.
+	affected := zone.AffectedRoutes()
+	for _, r := range affected {
+		if !rebuildRouteMetrics(r) {
+			rollback()
+			return func() {}, fmt.Errorf("ruta corrupta tras aplicar Prolog (head/tail no termina en depósito)")
 		}
-
-		curr := r.Head
-		visited := make(map[int]bool)
-		size := 0
-		demand := 0
-
-		for curr != nil {
-			if visited[curr.Location.ID] {
-				return restoreAndFail("ciclo detectado en la topología tras Prolog")
-			}
-			visited[curr.Location.ID] = true
-			size++
-			demand += curr.Location.Demand
-
-			if curr.Next == nil {
-				r.Tail = curr
-				if r.Tail.Location.ID != 0 {
-					return restoreAndFail("ruta no termina en el depósito")
-				}
-				break
-			}
-			// Si el siguiente nodo es el depósito y no somos el head (ruta vacía)
-			if curr.Next.Location.ID == 0 && curr != r.Head {
-				r.Tail = curr.Next
-				r.Tail.Next = nil // Forzar corte para limpiar
-				break
-			}
-			curr = curr.Next
-		}
-
-		r.Size = size
-		r.TotalDemand = demand
 		if r.TotalDemand > capacity {
-			return restoreAndFail(fmt.Sprintf("ruta excede capacidad (%d > %d)", demand, capacity))
+			rollback()
+			return func() {}, fmt.Errorf("ruta excede capacidad (%d > %d) tras aplicar Prolog", r.TotalDemand, capacity)
 		}
 	}
 
 	return rollback, nil
 }
 
-// findAffectedRoutes retorna las rutas que contienen al menos un nodo de la zona.
-func findAffectedRoutes(zoneNodes []*core.Node, routes []*core.Route) []*core.Route {
-	zoneIDs := make(map[int]bool)
-	for _, n := range zoneNodes {
-		zoneIDs[n.Location.ID] = true
+// parseMultiRouteOutput acepta strings de la forma `[[1,2,3],[4,5],[6]]` y
+// devuelve `[][]int` con K slots.
+func parseMultiRouteOutput(out string, expectedSlots int) ([][]int, error) {
+	out = strings.TrimSpace(out)
+	if !strings.HasPrefix(out, "[[") || !strings.HasSuffix(out, "]]") {
+		// Aceptamos también el formato `[]` para slot vacío
+		if strings.HasPrefix(out, "[") && strings.HasSuffix(out, "]") && strings.Count(out, "[") == 1 {
+			return nil, fmt.Errorf("salida en formato single-list, esperado multi-route: %s", out)
+		}
+		return nil, fmt.Errorf("salida con formato inesperado: %s", out)
 	}
 
-	var affected []*core.Route
-	for _, r := range routes {
-		curr := r.Head
-		// Solo chequear los primeros 1000 nodos del Head para evitar ciclos
-		// en caso de que la ruta *ya contenga* un ciclo (aunque recién lo validamos)
-		steps := 0
-		for curr != nil && steps < 1000 {
-			if zoneIDs[curr.Location.ID] {
-				affected = append(affected, r)
-				break
+	inner := out[1 : len(out)-1]
+	depth := 0
+	var current strings.Builder
+	var lists []string
+	for _, ch := range inner {
+		if ch == '[' {
+			depth++
+			if depth == 1 {
+				current.Reset()
+				continue
 			}
-			curr = curr.Next
-			steps++
+		}
+		if ch == ']' {
+			depth--
+			if depth == 0 {
+				lists = append(lists, current.String())
+				continue
+			}
+		}
+		if depth == 1 {
+			current.WriteRune(ch)
 		}
 	}
-	return affected
+	if len(lists) != expectedSlots {
+		return nil, fmt.Errorf("Prolog devolvió %d listas, esperado %d", len(lists), expectedSlots)
+	}
+
+	out2 := make([][]int, len(lists))
+	for i, raw := range lists {
+		raw = strings.TrimSpace(raw)
+		if raw == "" {
+			out2[i] = []int{}
+			continue
+		}
+		parts := strings.Split(raw, ",")
+		ids := make([]int, 0, len(parts))
+		for _, p := range parts {
+			p = strings.TrimSpace(p)
+			if p == "" {
+				continue
+			}
+			id, err := strconv.Atoi(p)
+			if err != nil {
+				return nil, fmt.Errorf("token inválido %q en lista %d: %w", p, i, err)
+			}
+			ids = append(ids, id)
+		}
+		out2[i] = ids
+	}
+	return out2, nil
+}
+
+// rebuildRouteMetrics recorre la ruta desde Head, encuentra el depósito (ID=0)
+// como inicio real, y recalcula Head/Tail/Size/TotalDemand. Devuelve false si
+// la ruta no termina en depósito o se detecta ciclo.
+func rebuildRouteMetrics(r *core.Route) bool {
+	if r == nil || r.Head == nil {
+		return false
+	}
+
+	// Buscar el depósito retrocediendo desde el Head actual con guardia anti-ciclo.
+	curr := r.Head
+	steps := 0
+	for curr.Prev != nil && curr.Location.ID != 0 {
+		curr = curr.Prev
+		steps++
+		if steps > 100000 {
+			return false
+		}
+	}
+	r.Head = curr
+
+	visited := make(map[int]int)
+	size := 0
+	demand := 0
+
+	for n := r.Head; n != nil; n = n.Next {
+		visited[n.Location.ID]++
+		if visited[n.Location.ID] > 2 {
+			return false
+		}
+		size++
+		demand += n.Location.Demand
+
+		if n.Next == nil {
+			r.Tail = n
+			break
+		}
+	}
+
+	r.Size = size
+	r.TotalDemand = demand
+
+	if r.Tail == nil || r.Tail.Location.ID != 0 {
+		return false
+	}
+	if r.Head.Location.ID != 0 {
+		return false
+	}
+	return true
 }

@@ -1,19 +1,18 @@
-Route #1: 89 17 94 50 44 77 114 65 83 110 43 40 79 9 115 4 46 71 56 85 11 
-Route #2: 22 80 100 10 16 45 19 76 47 67 109 118 27 6 42 104 18 14 99 3 13 
-Route #3: 
-Route #4: 31 119 24 15 59 84 29 20 98 8 107 111 75 66 87 49 116 37 34 68 74 
-Route #5: 54 82 70 86 48 102 106 105 64 52 90 69 61 96 5 23 60 101 78 58 91 
-Route #6: 108 97 72 113 63 41 7 93 36 38 25 2 57 12 28 35 112 103 73 88 55 
-Route #7: 51 53 39 32 26 92 33 30 81 95 120 62 117 21 
-Cost 13575
+Route #1: 62 120 85 56 71 79 40 43 110 83 65 114 77 44 3 50 94 17 81 95 11 
+Route #2: 117 108 97 72 113 46 4 9 115 91 36 93 7 41 63 88 73 55 21 
+Route #3: 103 112 35 28 12 57 2 25 38 58 78 101 60 23 5 96 61 69 70 82 54 
+Route #4: 34 37 116 49 87 66 75 111 107 8 29 20 19 18 104 45 16 84 59 15 24 
+Route #5: 100 10 76 98 47 67 109 118 27 6 48 102 106 105 64 52 90 86 42 14 99 
+Route #6: 51 53 32 74 26 68 31 119 80 13 22 92 33 30 39 89 
+Cost 13464
 # Dimension: 120
-# Time Population Seconds: 0.006762
-# Time Scatter Seconds: 0.161614
-# Time Golden Seconds: 0.151521
-# Time 3Opt Seconds: 0.000121
-# Time Prolog Seconds: 0.234980
-# Stage Population Cost: 16124.851729
-# Stage Scatter Cost: 13833.815206
-# Stage Golden Cost: 13574.954953
-# Stage 3Opt Cost: 13574.954953
-# Stage Prolog Cost: 13574.954953
+# Time Population Seconds: 0.006654
+# Time Scatter Seconds: 0.134963
+# Time Golden Seconds: 0.062832
+# Time Prolog Seconds: 1.740521
+# Time 3Opt Seconds: 0.000126
+# Stage Population Cost: 16143.788349
+# Stage Scatter Cost: 13467.116015
+# Stage Golden Cost: 13463.607625
+# Stage Prolog Cost: 13463.607625
+# Stage 3Opt Cost: 13463.607625

@@ -1,71 +1,68 @@
-Route #1: 61 124 145 
-Route #2: 166 140 
-Route #3: 27 56 
-Route #4: 77 58 
-Route #5: 85 42 
-Route #6: 63 93 111 115 132 153 
-Route #7: 26 29 
-Route #8: 84 22 
-Route #9: 81 102 148 
-Route #10: 106 120 100 143 95 159 8 92 
-Route #11: 
-Route #12: 168 36 
-Route #13: 
-Route #14: 67 31 60 7 
-Route #15: 154 101 
-Route #16: 151 138 
-Route #17: 
-Route #18: 
-Route #19: 152 73 46 64 105 171 
-Route #20: 116 41 
-Route #21: 50 114 
-Route #22: 96 91 
-Route #23: 37 126 
-Route #24: 163 28 
-Route #25: 35 112 
-Route #26: 119 118 
-Route #27: 21 5 
-Route #28: 55 34 15 155 87 
-Route #29: 4 167 
-Route #30: 86 13 
-Route #31: 65 9 82 79 136 18 
-Route #32: 2 141 129 24 11 6 10 30 83 20 
-Route #33: 134 47 
-Route #34: 16 74 45 80 57 32 40 
-Route #35: 137 157 135 
-Route #36: 
-Route #37: 164 161 
-Route #38: 48 158 
-Route #39: 72 149 
-Route #40: 110 75 
-Route #41: 68 172 69 62 19 33 17 107 
-Route #42: 130 131 
-Route #43: 113 123 128 122 
-Route #44: 109 165 94 99 90 97 108 38 
-Route #45: 127 59 
-Route #46: 98 51 
-Route #47: 66 125 
-Route #48: 23 71 150 156 104 88 
-Route #49: 117 160 
-Route #50: 146 169 
-Route #51: 121 147 70 
-Route #52: 44 39 
-Route #53: 144 
-Route #54: 3 76 
-Route #55: 53 25 
-Route #56: 14 54 12 162 133 52 
-Route #57: 170 78 43 
-Route #58: 89 103 
-Route #59: 49 139 142 
-Cost 46596
+Route #1: 155 18 136 2 141 20 171 
+Route #2: 167 4 
+Route #3: 
+Route #4: 162 153 132 63 12 172 
+Route #5: 64 46 73 80 45 
+Route #6: 39 7 81 
+Route #7: 57 32 40 82 79 83 
+Route #8: 93 111 115 71 104 
+Route #9: 88 156 150 95 143 100 108 38 
+Route #10: 106 165 97 90 99 94 159 109 
+Route #11: 128 120 8 123 19 
+Route #12: 137 170 
+Route #13: 107 17 33 92 122 113 23 
+Route #14: 105 65 9 30 10 6 11 24 129 
+Route #15: 168 36 
+Route #16: 161 47 
+Route #17: 25 53 
+Route #18: 60 67 31 74 
+Route #19: 87 135 
+Route #20: 118 119 
+Route #21: 50 116 
+Route #22: 91 37 
+Route #23: 126 163 
+Route #24: 134 28 
+Route #25: 85 42 
+Route #26: 35 112 
+Route #27: 84 22 
+Route #28: 41 75 152 
+Route #29: 149 72 
+Route #30: 144 
+Route #31: 154 101 
+Route #32: 48 158 
+Route #33: 51 164 
+Route #34: 59 127 
+Route #35: 98 76 
+Route #36: 96 114 
+Route #37: 110 3 
+Route #38: 14 54 61 139 
+Route #39: 26 29 
+Route #40: 130 131 
+Route #41: 121 160 
+Route #42: 68 69 133 62 52 66 
+Route #43: 151 138 
+Route #44: 13 86 
+Route #45: 125 
+Route #46: 43 16 44 78 
+Route #47: 102 148 
+Route #48: 145 124 70 
+Route #49: 117 142 49 
+Route #50: 103 89 
+Route #51: 169 166 
+Route #52: 140 27 
+Route #53: 56 77 
+Route #54: 58 21 15 
+Route #55: 5 34 55 157 
+Route #56: 147 146 
+Cost 46407
 # Dimension: 172
-# Time Population Seconds: 0.012601
-# Time Scatter Seconds: 0.456655
-# Time Golden Seconds: 0.183943
-# Time 3Opt Seconds: 0.000015
-# Time Prolog Seconds: 0.276774
-# Stage Population Cost: 51652.373857
-# Stage Scatter Cost: 46811.040327
-# Stage Golden Cost: 46595.953706
-# Stage 3Opt Cost: 46595.953706
-# Stage Prolog Cost: 46595.953706
+# Time Population Seconds: 0.012807
+# Time Scatter Seconds: 0.361001
+# Time Golden Seconds: 0.203792
+# Time Prolog Seconds: 1.165253
+# Time 3Opt Seconds: 0.000027
+# Stage Population Cost: 51724.869074
+# Stage Scatter Cost: 46604.902426
+# Stage Golden Cost: 46407.078299
+# Stage Prolog Cost: 46407.078299
+# Stage 3Opt Cost: 46407.078299

@@ -16,10 +16,6 @@ type SpatialGrid struct {
 	Cells      [][][]*core.Node
 }
 
-type ConflictZone struct {
-	Nodes []*core.Node
-}
-
 func NewSpatialGrid(inst *core.CVRPInstance) *SpatialGrid {
 	if len(inst.Locations) == 0 {
 		return nil
@@ -126,99 +122,6 @@ func Intersect(p1, q1, p2, q2 *core.Location) bool {
 	return intersect(*p1, *q1, *p2, *q2)
 }
 
-func (sg *SpatialGrid) DetectConflictZones(limitZones int) []ConflictZone {
-	var zones []ConflictZone
-	
-	// Track which node pairs have already been used as conflict seeds to avoid
-	usedSeeds := make(map[[2]int]bool)
-
-	for r := 0; r < sg.NumRows; r++ {
-		for c := 0; c < sg.NumCols; c++ {
-			nodesInCell := sg.Cells[r][c]
-			if len(nodesInCell) < 2 {
-				continue
-			}
-
-			for i := 0; i < len(nodesInCell); i++ {
-				nodeA := nodesInCell[i]
-				if nodeA.Next == nil {
-					continue
-				}
-
-				for j := i + 1; j < len(nodesInCell); j++ {
-					nodeB := nodesInCell[j]
-					if nodeB.Next == nil || nodeA == nodeB {
-						continue
-					}
-
-					// Skip if we already used this pair as a crossing seed
-					idA, idB := nodeA.Location.ID, nodeB.Location.ID
-					if idA > idB {
-						idA, idB = idB, idA
-					}
-					seedKey := [2]int{idA, idB}
-					if usedSeeds[seedKey] {
-						continue
-					}
-
-					// If the edges intersect, we add the involved nodes to the conflict zone
-					if intersect(nodeA.Location, nodeA.Next.Location, nodeB.Location, nodeB.Next.Location) {
-						usedSeeds[seedKey] = true
-						zone := sg.getVicinity(nodeA, nodeB, 10)
-						if len(zone.Nodes) >= 3 {
-							zones = append(zones, zone)
-						}
-						if len(zones) >= limitZones {
-							return zones
-						}
-					}
-				}
-			}
-		}
-	}
-	return zones
-}
-
-func (sg *SpatialGrid) getVicinity(a, b *core.Node, n int) ConflictZone {
-	nodeSet := make(map[int]*core.Node)
-
-	// We add the nodes of the initial crossing
-	nodeSet[a.Location.ID] = a
-	nodeSet[b.Location.ID] = b
-
-	if a.Next != nil {
-		nodeSet[a.Next.Location.ID] = a.Next
-	}
-	if b.Next != nil {
-		nodeSet[b.Next.Location.ID] = b.Next
-	}
-
-	currA, currB := a, b
-
-	// Balanced expansion to reach 'n' nodes
-	for i := 0; i < n*2 && len(nodeSet) < n; i++ {
-		if currA != nil && currA.Prev != nil {
-			currA = currA.Prev
-			nodeSet[currA.Location.ID] = currA
-		}
-		if len(nodeSet) >= n {
-			break
-		}
-
-		if currB != nil && currB.Next != nil {
-			currB = currB.Next
-			nodeSet[currB.Location.ID] = currB
-		}
-		if currA == nil && currB == nil {
-			break
-		}
-	}
-	// We convert the set to a slice of pointers
-	res := make([]*core.Node, 0, len(nodeSet))
-	for _, node := range nodeSet {
-		res = append(res, node)
-	}
-
-	return ConflictZone{Nodes: res}
-
-}
+// La detección de zonas multi-ruta vive ahora en zones.go
+// (DetectInterRouteZones). Las primitivas geométricas (intersect, orientation)
+// se conservan aquí porque también las usa la nueva detección.

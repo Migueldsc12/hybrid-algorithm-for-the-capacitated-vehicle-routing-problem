@@ -1,10 +1,13 @@
 package main
 
 import (
+	"bufio"
 	"flag"
 	"fmt"
 	"math/rand"
 	"os"
+	"regexp"
+	"strconv"
 	"time"
 
 	"path/filepath"
@@ -138,10 +141,134 @@ func main() {
 	fmt.Printf("   Costo post-Golden: %.4f\n", postGoldenCost)
 
 	// =====================================================================
-	// PASO 4.5: REFINAMIENTO 3-OPT (Intra-ruta)
+	// PASO 4.5: OPTIMIZACIÓN CON PROLOG (B&B exacto inter-ruta + TSP intra)
+	// Razonamiento: Prolog hace movimientos estructurales que 3-opt no puede
+	// (reasignaciones inter-ruta con capacidad). Lo ejecutamos antes de 3-opt
+	// para que después 3-opt pueda pulir cualquier sub-óptimo intra-ruta que
+	// haya quedado tras los cambios estructurales de Prolog.
 	// =====================================================================
 	fmt.Println("\n══════════════════════════════════════════════════")
-	fmt.Println("  PASO 4.5: REFINAMIENTO 3-OPT")
+	fmt.Println("  PASO 4.5: OPTIMIZACIÓN CON PROLOG")
+	fmt.Println("══════════════════════════════════════════════════")
+
+	startProlog := time.Now()
+	prePrologCost := calculateTotalCost(bestSolution, distMatrix)
+
+	prologScript := spatialGrid.PrologScriptPath()
+	// Timeout duro por zona (Go side). Debe ser ≥ Limit interno de Prolog (1.5s).
+	prologTimeout := 3 * time.Second
+	maxOuterIters := 5
+	totalZonesTried := 0
+	totalZonesApplied := 0
+
+	// Umbral de promesa: solo mandamos a Prolog zonas con score ≥ minPromise.
+	//   - Inter-ruta (2+ slots): score = #cruces + ratio max/avg edge.
+	//   - Intra-ruta (1 slot):    score = ratio max/avg edge + nodeBoost.
+	// Con 1.5 exigimos zonas con cruces reales o aristas claramente anómalas,
+	// evitando inundar Prolog con zonas localmente óptimas.
+	const minPromise = 1.5
+
+	for outerIter := 1; outerIter <= maxOuterIters; outerIter++ {
+		spatial := spatialGrid.NewSpatialGrid(instance)
+		spatial.IndexRoutes(bestSolution)
+		allZones := spatial.DetectInterRouteZones(bestSolution, distMatrix, spatialGrid.DefaultZoneParams())
+		if len(allZones) == 0 {
+			fmt.Printf("  Iter %d: no se detectaron zonas — terminando.\n", outerIter)
+			break
+		}
+
+		// Filtrar zonas con baja promesa y separar por tipo para logging.
+		zones := make([]spatialGrid.Zone, 0, len(allZones))
+		discarded := 0
+		intraCount, interCount := 0, 0
+		for _, z := range allZones {
+			if z.PromiseScore(distMatrix) >= minPromise {
+				zones = append(zones, z)
+				if len(z.Slots) == 1 {
+					intraCount++
+				} else {
+					interCount++
+				}
+			} else {
+				discarded++
+			}
+		}
+		fmt.Printf("\n  Iter %d: %d zonas (%d inter-ruta + %d intra-ruta, %d descartadas)\n",
+			outerIter, len(allZones), interCount, intraCount, discarded)
+		if len(zones) == 0 {
+			fmt.Printf("  Iter %d: ninguna zona prometedora — terminando.\n", outerIter)
+			break
+		}
+
+		iterApplied := 0
+		for idx, zone := range zones {
+			totalZonesTried++
+			zoneLabel := fmt.Sprintf("iter%d_zone%d", outerIter, idx+1)
+			filename := fmt.Sprintf("zone_%s.pl", zoneLabel)
+
+			if err := spatialGrid.ExportZoneToProlog(zone, filename, instance.Capacity, distMatrix); err != nil {
+				fmt.Fprintf(os.Stderr, "    ⚠️  %s: error exportando — %v\n", zoneLabel, err)
+				continue
+			}
+
+			prologData := filepath.Join(spatialGrid.PrologDataDir(), filename)
+			costBefore := calculateTotalCost(bestSolution, distMatrix)
+
+			startZone := time.Now()
+			output, err := spatialGrid.SolveZoneWithProlog(prologScript, prologData, prologTimeout)
+			zoneElapsed := time.Since(startZone)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "    ⚠️  %s [%s]: error Prolog — %v\n", zoneLabel, zoneElapsed, err)
+				continue
+			}
+
+			rollback, err := spatialGrid.ApplyZoneSolution(output, zone, instance.Capacity, distMatrix)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "    ⚠️  %s: error aplicando — %v\n", zoneLabel, err)
+				continue
+			}
+
+			costAfter := calculateTotalCost(bestSolution, distMatrix)
+			delta := costBefore - costAfter
+
+			if delta > 0.01 {
+				fmt.Printf("    ✅ %s (%d slots, %s): %.2f → %.2f (mejora: %.2f)\n",
+					zoneLabel, len(zone.Slots), zoneElapsed, costBefore, costAfter, delta)
+				iterApplied++
+				totalZonesApplied++
+			} else {
+				rollback()
+				if delta < -0.01 {
+					fmt.Printf("    ↺ %s revertido (empeoraba %.2f) [%s]\n", zoneLabel, -delta, zoneElapsed)
+				}
+			}
+		}
+
+		if iterApplied == 0 {
+			fmt.Printf("  Iter %d: 0 zonas aplicadas — convergencia.\n", outerIter)
+			break
+		}
+	}
+
+	elapsedProlog := time.Since(startProlog)
+	postPrologCost := calculateTotalCost(bestSolution, distMatrix)
+	prologImprovement := prePrologCost - postPrologCost
+	prologImprovementPct := 0.0
+	if prePrologCost > 0 {
+		prologImprovementPct = (prologImprovement / prePrologCost) * 100
+	}
+
+	fmt.Printf("\n✅ Prolog completado en %s\n", elapsedProlog)
+	fmt.Printf("   Zonas aplicadas: %d/%d | Costo: %.4f → %.4f (%.4f%% mejora)\n",
+		totalZonesApplied, totalZonesTried, prePrologCost, postPrologCost, prologImprovementPct)
+
+	// =====================================================================
+	// PASO 5: REFINAMIENTO 3-OPT (Intra-ruta)
+	// Pule cualquier sub-óptimo local intra-ruta tras los movimientos
+	// estructurales de Prolog.
+	// =====================================================================
+	fmt.Println("\n══════════════════════════════════════════════════")
+	fmt.Println("  PASO 5: REFINAMIENTO 3-OPT")
 	fmt.Println("══════════════════════════════════════════════════")
 
 	startThreeOpt := time.Now()
@@ -165,70 +292,6 @@ func main() {
 	fmt.Printf("   Costo: %.4f → %.4f (%.2f%% mejora)\n", preThreeOptCost, postThreeOptCost, threeOptImprovement)
 
 	// =====================================================================
-	// PASO 5: OPTIMIZACIÓN FINAL CON PROLOG
-	// =====================================================================
-	fmt.Println("\n══════════════════════════════════════════════════")
-	fmt.Println("  PASO 5: OPTIMIZACIÓN CON PROLOG")
-	fmt.Println("══════════════════════════════════════════════════")
-
-	startProlog := time.Now()
-	prePrologCost := calculateTotalCost(bestSolution, distMatrix)
-
-	spatial := spatialGrid.NewSpatialGrid(instance)
-	spatial.IndexRoutes(bestSolution)
-	zones := spatial.DetectConflictZones(10)
-	fmt.Printf("Se detectaron %d zonas de conflicto\n", len(zones))
-
-	prologScript := spatialGrid.PrologScriptPath()
-	zonesApplied := 0
-
-	for idx, zone := range zones {
-		filename := fmt.Sprintf("zone_%d.pl", idx+1)
-		if err := spatialGrid.ExportToProlog(zone, filename, instance.Capacity, distMatrix); err != nil {
-			fmt.Fprintf(os.Stderr, "  ⚠️  Zona %d: error exportando — %v\n", idx+1, err)
-			continue
-		}
-
-		prologData := filepath.Join(spatialGrid.PrologDataDir(), filename)
-		costBefore := calculateTotalCost(bestSolution, distMatrix)
-
-		output, err := spatialGrid.SolveWithProlog(prologScript, prologData)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "  ⚠️  Zona %d: error Prolog — %v\n", idx+1, err)
-			continue
-		}
-
-		rollback, err := spatialGrid.ApplyPrologSolution(output, zone, bestSolution, instance.Capacity)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "  ⚠️  Zona %d: error aplicando — %v\n", idx+1, err)
-			continue
-		}
-
-		costAfter := calculateTotalCost(bestSolution, distMatrix)
-		delta := costBefore - costAfter
-
-		if delta > 0.01 {
-			fmt.Printf("  ✅ Zona %d: %.2f → %.2f (mejora: %.2f)\n", idx+1, costBefore, costAfter, delta)
-			zonesApplied++
-		} else {
-			rollback() // Deshacer cambios si empeora el costo
-			fmt.Printf("  ── Zona %d: revertido, delta: %.2f (solución de boundaries subóptima)\n", idx+1, delta)
-		}
-	}
-
-	elapsedProlog := time.Since(startProlog)
-	postPrologCost := calculateTotalCost(bestSolution, distMatrix)
-	prologImprovement := prePrologCost - postPrologCost
-	prologImprovementPct := 0.0
-	if prePrologCost > 0 {
-		prologImprovementPct = (prologImprovement / prePrologCost) * 100
-	}
-
-	fmt.Printf("✅ Prolog completado en %s\n", elapsedProlog)
-	fmt.Printf("   Zonas aplicadas: %d/%d | Costo: %.4f → %.4f (%.2f%% mejora)\n",
-		zonesApplied, len(zones), prePrologCost, postPrologCost, prologImprovementPct)
-
-	// =====================================================================
 	// RESULTADO FINAL
 	// =====================================================================
 	fmt.Println("\n══════════════════════════════════════════════════")
@@ -244,8 +307,8 @@ func main() {
 	fmt.Printf("  Generación inicial:  %s\n", elapsedGen)
 	fmt.Printf("  Scatter Search:      %s\n", elapsedSS)
 	fmt.Printf("  Golden Ball:         %s\n", elapsedGB)
-	fmt.Printf("  3-opt:               %s\n", elapsedThreeOpt)
 	fmt.Printf("  Prolog:              %s\n", elapsedProlog)
+	fmt.Printf("  3-opt:               %s\n", elapsedThreeOpt)
 	fmt.Printf("  Total:               %s\n", totalElapsed)
 
 	// Comparación con Christofides
@@ -261,28 +324,85 @@ func main() {
 		fmt.Printf("  ═ Misma calidad que Christofides\n")
 	}
 
-	// Guardar la solución en un archivo .sol
-	err = saveSolution(
-		instance.Name,
-		instance.Dimension,
-		bestSolution,
-		finalCost,
-		elapsedGen,
-		elapsedSS,
-		elapsedGB,
-		elapsedThreeOpt,
-		elapsedProlog,
-		bestPopulationCost,
-		bestSSCost,
-		postGoldenCost,
-		postThreeOptCost,
-		postPrologCost,
-	)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error guardando solución: %v\n", err)
-	} else {
-		fmt.Printf("\n✅ Solución guardada en %s.sol\n", instance.Name)
+	// ── Persistencia: solo guardar si mejora la solución previa ──
+	// Esto protege contra la variabilidad estocástica: una corrida con mala
+	// suerte no debe sobrescribir un mejor resultado ya guardado.
+	solDir := filepath.Join("data", "our_solutions")
+	solPath := filepath.Join(solDir, fmt.Sprintf("%s.sol", instance.Name))
+	prevCost, hasPrev := readExistingSolutionCost(solPath)
+
+	shouldSave := !hasPrev || finalCost < prevCost
+	switch {
+	case !hasPrev:
+		fmt.Printf("\n📝 Sin solución previa para %s — guardando nueva.\n", instance.Name)
+	case shouldSave:
+		delta := prevCost - finalCost
+		pct := 0.0
+		if prevCost > 0 {
+			pct = (delta / prevCost) * 100
+		}
+		fmt.Printf("\n📈 Mejora aceptada: %.4f → %.4f (Δ=%.4f, %.4f%%) — sobrescribiendo %s.sol\n",
+			prevCost, finalCost, delta, pct, instance.Name)
+	default:
+		delta := finalCost - prevCost
+		pct := 0.0
+		if prevCost > 0 {
+			pct = (delta / prevCost) * 100
+		}
+		fmt.Printf("\n🛡️  Solución descartada: %.4f no mejora a %.4f (Δ=+%.4f, +%.4f%%) — %s.sol intacto\n",
+			finalCost, prevCost, delta, pct, instance.Name)
 	}
+
+	if shouldSave {
+		err = saveSolution(
+			instance.Name,
+			instance.Dimension,
+			bestSolution,
+			finalCost,
+			elapsedGen,
+			elapsedSS,
+			elapsedGB,
+			elapsedThreeOpt,
+			elapsedProlog,
+			bestPopulationCost,
+			bestSSCost,
+			postGoldenCost,
+			postThreeOptCost,
+			postPrologCost,
+		)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Error guardando solución: %v\n", err)
+		} else {
+			fmt.Printf("✅ Solución guardada en %s.sol\n", instance.Name)
+		}
+	}
+}
+
+// readExistingSolutionCost lee un archivo .sol y extrae el campo `Cost X`.
+// Retorna (cost, true) si lo encontró, (0, false) si el archivo no existe
+// o no se pudo parsear. Usa regex tolerante: acepta enteros y decimales.
+func readExistingSolutionCost(path string) (float64, bool) {
+	f, err := os.Open(path)
+	if err != nil {
+		return 0, false
+	}
+	defer f.Close()
+
+	costRe := regexp.MustCompile(`^\s*Cost\s+([0-9]+(?:\.[0-9]+)?)\s*$`)
+	scanner := bufio.NewScanner(f)
+	for scanner.Scan() {
+		line := scanner.Text()
+		m := costRe.FindStringSubmatch(line)
+		if m == nil {
+			continue
+		}
+		v, perr := strconv.ParseFloat(m[1], 64)
+		if perr != nil {
+			return 0, false
+		}
+		return v, true
+	}
+	return 0, false
 }
 
 // ── Helpers de visualización ──
@@ -366,13 +486,13 @@ func saveSolution(
 	fmt.Fprintf(file, "# Time Population Seconds: %.6f\n", elapsedGen.Seconds())
 	fmt.Fprintf(file, "# Time Scatter Seconds: %.6f\n", elapsedSS.Seconds())
 	fmt.Fprintf(file, "# Time Golden Seconds: %.6f\n", elapsedGB.Seconds())
-	fmt.Fprintf(file, "# Time 3Opt Seconds: %.6f\n", elapsedThreeOpt.Seconds())
 	fmt.Fprintf(file, "# Time Prolog Seconds: %.6f\n", elapsedProlog.Seconds())
+	fmt.Fprintf(file, "# Time 3Opt Seconds: %.6f\n", elapsedThreeOpt.Seconds())
 	fmt.Fprintf(file, "# Stage Population Cost: %.6f\n", stagePopulationCost)
 	fmt.Fprintf(file, "# Stage Scatter Cost: %.6f\n", stageScatterCost)
 	fmt.Fprintf(file, "# Stage Golden Cost: %.6f\n", stageGoldenCost)
-	fmt.Fprintf(file, "# Stage 3Opt Cost: %.6f\n", stageThreeOptCost)
 	fmt.Fprintf(file, "# Stage Prolog Cost: %.6f\n", stagePrologCost)
+	fmt.Fprintf(file, "# Stage 3Opt Cost: %.6f\n", stageThreeOptCost)
 
 	return nil
 }
