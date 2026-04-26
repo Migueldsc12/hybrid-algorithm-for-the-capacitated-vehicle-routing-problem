@@ -6,23 +6,20 @@ import (
 	"github.com/Migueldsc12/Tesis/internal/core"
 )
 
-// ZoneSlot representa un segmento contiguo de una ruta concreta que se
-// re-optimizará dentro de una zona. Sus fronteras (PrevBoundary y NextBoundary)
-// quedan fijas y solo el contenido interior puede cambiar de orden o de slot.
+// ZoneSlot representa un segmento contiguo de una ruta concreta que se re-optimizará dentro de una zona.
 type ZoneSlot struct {
 	Route        *core.Route
-	SlotIdx      int          // 1-based index dentro de la zona
-	Nodes        []*core.Node // nodos actuales del slot (ordenados como aparecen)
-	PrevBoundary *core.Node   // nodo anterior al slot (nunca nil; puede ser depósito)
-	NextBoundary *core.Node   // nodo siguiente al slot (nunca nil; puede ser depósito)
-	LoadOutside  int          // demanda total de la ruta fuera de este slot
+	SlotIdx      int          
+	Nodes        []*core.Node
+	PrevBoundary *core.Node   
+	NextBoundary *core.Node   
+	LoadOutside  int          
 }
 
-// Zone agrupa varios slots vecinos espacialmente. Prolog optimizará la
-// reasignación y orden de los nodos respetando los límites de cada slot.
+// Zone agrupa varios slots vecinos espacialmente.
 type Zone struct {
 	Slots    []*ZoneSlot
-	AllNodes []*core.Node // unión de Nodes de todos los slots
+	AllNodes []*core.Node
 }
 
 // AffectedRoutes devuelve las rutas únicas tocadas por la zona.
@@ -39,10 +36,6 @@ func (z *Zone) AffectedRoutes() []*core.Route {
 }
 
 // PromiseScore estima de manera barata si la zona tiene potencial de mejora.
-//
-// Para zonas multi-ruta (2+ slots): #cruces inter-ruta + ratio max/avg.
-// Para zonas intra-ruta (1 slot): solo ratio max/avg, escalado por nodos.
-// Una zona con score muy bajo está localmente bien y Prolog no mejorará mucho.
 func (z *Zone) PromiseScore(distMatrix [][]float64) float64 {
 	if len(z.Slots) == 0 {
 		return 0
@@ -101,9 +94,6 @@ func (z *Zone) PromiseScore(distMatrix [][]float64) float64 {
 		ratio = 5
 	}
 
-	// Para zonas intra-ruta (1 slot), incluso ratios moderados son interesantes
-	// porque TSP exacto puede pulirlas. Escalamos por #nodos para preferir
-	// zonas con más material para reordenar.
 	if len(z.Slots) == 1 {
 		nodeBoost := float64(len(z.AllNodes)) / 4.0
 		return ratio + nodeBoost
@@ -114,26 +104,18 @@ func (z *Zone) PromiseScore(distMatrix [][]float64) float64 {
 
 // ZoneDetectionParams parametriza la detección de zonas inter e intra-ruta.
 type ZoneDetectionParams struct {
-	MaxZones        int     // máximo de zonas devueltas (suma de inter + intra)
-	MinSlotsPerZone int     // mínimo de slots por zona (1 = intra-ruta, 2+ = inter-ruta)
-	MaxSlotsPerZone int     // máximo de slots por zona
-	MinNodesPerSlot int     // mínimo de nodos por slot
-	MaxNodesPerSlot int     // máximo de nodos por slot inter-ruta
-	MaxNodesIntra   int     // máximo de nodos por slot intra-ruta (TSP exacto puro)
-	MaxTotalNodes   int     // máximo total de nodos en una zona
-	LongEdgePercent float64 // top % de aristas más largas a considerar como semilla
-	MaxIntraZones   int     // máximo de zonas intra-ruta a generar
+	MaxZones        int     
+	MinSlotsPerZone int     
+	MaxSlotsPerZone int     
+	MinNodesPerSlot int     
+	MaxNodesPerSlot int     
+	MaxNodesIntra   int     
+	MaxTotalNodes   int     
+	LongEdgePercent float64 
+	MaxIntraZones   int     
 }
 
 // DefaultZoneParams retorna parámetros razonables para instancias de mediano tamaño.
-//
-// Compromiso intencional:
-//   - MaxNodesPerSlot=5 inter → 5! = 120 perms (TSP barato) + B&B sobre asignaciones.
-//   - MaxNodesIntra=7 → 7! = 5040 perms, suficiente para pulir clusters intra-ruta.
-//   - MaxSlotsPerZone=3 → hasta 3 rutas a la vez en inter-ruta.
-//   - MaxTotalNodes=12 → cota de combinatoria global.
-//   - LongEdgePercent=0.05 → seed de aristas más largas para zonas inter.
-//   - MaxIntraZones=10 → zonas intra-ruta complementan a las inter-ruta.
 func DefaultZoneParams() ZoneDetectionParams {
 	return ZoneDetectionParams{
 		MaxZones:        14,
@@ -148,10 +130,8 @@ func DefaultZoneParams() ZoneDetectionParams {
 	}
 }
 
-// DetectInterRouteZones identifica zonas donde nodos de varias rutas se
-// entrecruzan, donde existen aristas anómalamente largas, y zonas intra-ruta
-// (clusters densos en una sola ruta). Las zonas inter-ruta usan B&B sobre
-// asignaciones de nodos a slots; las intra-ruta usan TSP exacto puro.
+// DetectInterRouteZones identifica zonas donde nodos de varias rutas se entrecruzan, 
+// donde existen aristas anómalamente largas, y zonas intra-ruta.
 func (sg *SpatialGrid) DetectInterRouteZones(routes []*core.Route, distMatrix [][]float64, params ZoneDetectionParams) []Zone {
 	if sg == nil {
 		return nil
@@ -177,8 +157,7 @@ func (sg *SpatialGrid) DetectInterRouteZones(routes []*core.Route, distMatrix []
 		}
 	}
 
-	// Estrategia 2: aristas largas. Cada arista larga (a, a.Next) sugiere que
-	// el extremo está mal conectado; tomar nodos cercanos de otras rutas.
+	// Estrategia 2: aristas largas.
 	if len(zones) < params.MaxZones {
 		edgeSeeds := sg.collectLongEdgeSeeds(routes, nodeRoute, distMatrix, params.LongEdgePercent)
 		for _, seed := range edgeSeeds {
@@ -206,10 +185,7 @@ func (sg *SpatialGrid) DetectInterRouteZones(routes []*core.Route, distMatrix []
 		}
 	}
 
-	// Estrategia 4: zonas intra-ruta. Para cada ruta, busca segmentos
-	// contiguos donde el TSP exacto puede mejorar el orden actual (3-opt
-	// no es óptimo). Importante para instancias donde los clusters están
-	// dentro de la misma ruta, no inter-ruta.
+	// Estrategia 4: zonas intra-ruta.
 	if len(zones) < params.MaxZones && params.MaxIntraZones > 0 {
 		intraZones := sg.collectIntraRouteZones(routes, distMatrix, usedNodes, params)
 		for _, z := range intraZones {
@@ -224,8 +200,6 @@ func (sg *SpatialGrid) DetectInterRouteZones(routes []*core.Route, distMatrix []
 }
 
 // collectIntraRouteZones genera zonas de 1 slot por ruta para hacer TSP
-// exacto sobre los segmentos con mayor potencial de mejora (mayor relación
-// max_edge / avg_edge dentro del segmento).
 func (sg *SpatialGrid) collectIntraRouteZones(routes []*core.Route, distMatrix [][]float64, usedNodes map[*core.Node]bool, params ZoneDetectionParams) []Zone {
 	type cand struct {
 		route   *core.Route
@@ -543,8 +517,6 @@ func appendUnique(s []*core.Node, n *core.Node) []*core.Node {
 }
 
 // buildZoneFromSeed convierte un mapa ruta->candidatos en una Zone consolidada.
-// Para cada ruta selecciona el segmento contiguo más rico de candidatos,
-// limita el tamaño y calcula PrevBoundary/NextBoundary y LoadOutside.
 func (sg *SpatialGrid) buildZoneFromSeed(routeNodes map[*core.Route][]*core.Node, nodeRoute map[*core.Node]*core.Route, usedNodes map[*core.Node]bool, params ZoneDetectionParams) (Zone, bool) {
 	type rs struct {
 		route *core.Route
@@ -628,7 +600,6 @@ func filterValid(nodes []*core.Node, used map[*core.Node]bool) []*core.Node {
 
 // longestContiguousSegment toma un conjunto de candidatos y devuelve el
 // subconjunto más grande que aparece como secuencia contigua en la ruta.
-// Recorremos la ruta linealmente, acumulando rachas de nodos presentes en el set.
 func longestContiguousSegment(r *core.Route, candidates []*core.Node) []*core.Node {
 	if r == nil || len(candidates) == 0 {
 		return nil
@@ -656,8 +627,6 @@ func longestContiguousSegment(r *core.Route, candidates []*core.Node) []*core.No
 }
 
 // buildSlot calcula las fronteras y carga externa para un segmento dado.
-// Si la ruta es demasiado pequeña como para tener fronteras válidas (depósito
-// virtual), usamos el depósito real (Head/Tail) como frontera.
 func buildSlot(r *core.Route, segment []*core.Node, slotIdx int) (*ZoneSlot, bool) {
 	if r == nil || len(segment) == 0 {
 		return nil, false
@@ -667,8 +636,6 @@ func buildSlot(r *core.Route, segment []*core.Node, slotIdx int) (*ZoneSlot, boo
 	prev := first.Prev
 	next := last.Next
 	if prev == nil || next == nil {
-		// Slot sin frontera real (toca el extremo de la lista). Buscamos el
-		// depósito virtual (asumido como Head/Tail) o cualquier nodo válido.
 		if prev == nil {
 			prev = r.Head
 			if prev == first {

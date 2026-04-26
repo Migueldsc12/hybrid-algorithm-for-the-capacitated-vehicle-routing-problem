@@ -40,11 +40,7 @@ func distanceForProlog(a, b core.Location, distMatrix [][]float64) float64 {
 	return a.Distance(b)
 }
 
-// ExportZoneToProlog escribe la zona como archivo Prolog consultable. Incluye:
-//   - slot(SlotIdx, RouteID, PrevID, NextID, Capacity, LoadOutside).
-//   - zone_node(NodeID, OrigSlotIdx, Demand).
-//   - dist(A, B, Distance) para todos los pares relevantes (nodos zona + boundaries).
-//   - all_nodes([...]) y all_slots([...]) como índices auxiliares.
+// ExportZoneToProlog escribe la zona como archivo Prolog consultable.
 func ExportZoneToProlog(zone Zone, filename string, capacity int, distMatrix [][]float64) error {
 	if len(zone.Slots) == 0 {
 		return fmt.Errorf("zona vacía, no hay slots para exportar")
@@ -85,8 +81,6 @@ func ExportZoneToProlog(zone Zone, filename string, capacity int, distMatrix [][
 	}
 	sortInts(allIDs)
 
-	// Slots: slot(SlotIdx, RouteIdx, PrevID, NextID, Capacity, LoadOutside)
-	// Usamos SlotIdx 1-based como en el Go.
 	fmt.Fprintln(f, "% slot(SlotIdx, RouteIdx, PrevID, NextID, Capacity, LoadOutside)")
 	for _, s := range zone.Slots {
 		fmt.Fprintf(f, "slot(%d, %d, %d, %d, %d, %d).\n",
@@ -158,9 +152,7 @@ func sortInts(xs []int) {
 	}
 }
 
-// SolveZoneWithProlog ejecuta el optimizador SWI-Prolog sobre el archivo de
-// datos exportado y devuelve la salida cruda (string). Hace timeout duro
-// configurable; si Prolog se cuelga lo mata.
+// SolveZoneWithProlog ejecuta el optimizador SWI-Prolog sobre el archivo de datos exportado y devuelve la salida cruda (string).
 func SolveZoneWithProlog(prologScript string, dataFile string, timeout time.Duration) (string, error) {
 	absScript, err := filepath.Abs(prologScript)
 	if err != nil {
@@ -197,10 +189,7 @@ func SolveZoneWithProlog(prologScript string, dataFile string, timeout time.Dura
 	return result, nil
 }
 
-// ApplyZoneSolution toma la salida multi-ruta de Prolog (formato `[[id,...],[id,...]]`)
-// y empalma cada lista de IDs en su slot correspondiente, respetando las fronteras.
-//
-// Devuelve (rollback, error). El rollback restaura punteros y métricas.
+// ApplyZoneSolution toma la salida multi-ruta de Prolog y empalma cada lista de IDs en su slot correspondiente.
 func ApplyZoneSolution(output string, zone Zone, capacity int, distMatrix [][]float64) (func(), error) {
 	if len(zone.Slots) == 0 {
 		return func() {}, fmt.Errorf("zona sin slots")
@@ -278,8 +267,6 @@ func ApplyZoneSolution(output string, zone Zone, capacity int, distMatrix [][]fl
 			saveNode(n)
 		}
 	}
-	// Backup adicional: para cualquier nodo que pueda terminar movido, salvar
-	// preventivamente sus vecinos (cobertura adicional).
 	for _, n := range zone.AllNodes {
 		if n.Prev != nil {
 			saveNode(n.Prev)
@@ -303,7 +290,6 @@ func ApplyZoneSolution(output string, zone Zone, capacity int, distMatrix [][]fl
 	}
 
 	// Paso 1: desconectar todos los nodos de la zona de sus posiciones actuales.
-	// Esto deja a las rutas fragmentadas; las re-empalmaremos al final.
 	for _, s := range zone.Slots {
 		for _, n := range s.Nodes {
 			n.Prev = nil
@@ -312,9 +298,6 @@ func ApplyZoneSolution(output string, zone Zone, capacity int, distMatrix [][]fl
 	}
 
 	// Paso 2: Para cada slot, ensamblar la cadena nueva entre PrevBoundary y NextBoundary.
-	// La estructura de cada ruta fuera de los slots permanece intacta.
-	// Si dos slots de la misma ruta comparten boundaries, esto sigue funcionando porque
-	// nuestras zonas garantizan slots por ruta sin solaparse.
 	for i, s := range zone.Slots {
 		idsForSlot := perSlot[i]
 		newChain := make([]*core.Node, 0, len(idsForSlot))
@@ -428,9 +411,7 @@ func parseMultiRouteOutput(out string, expectedSlots int) ([][]int, error) {
 	return out2, nil
 }
 
-// rebuildRouteMetrics recorre la ruta desde Head, encuentra el depósito (ID=0)
-// como inicio real, y recalcula Head/Tail/Size/TotalDemand. Devuelve false si
-// la ruta no termina en depósito o se detecta ciclo.
+// rebuildRouteMetrics recorre la ruta desde Head, encuentra el depósito (ID=0) como inicio real y recalcula Head/Tail/Size/TotalDemand.
 func rebuildRouteMetrics(r *core.Route) bool {
 	if r == nil || r.Head == nil {
 		return false

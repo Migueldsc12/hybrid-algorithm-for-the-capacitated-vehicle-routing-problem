@@ -121,7 +121,3 @@ func Intersect(p1, q1, p2, q2 *core.Location) bool {
 	}
 	return intersect(*p1, *q1, *p2, *q2)
 }
-
-// La detección de zonas multi-ruta vive ahora en zones.go
-// (DetectInterRouteZones). Las primitivas geométricas (intersect, orientation)
-// se conservan aquí porque también las usa la nueva detección.
