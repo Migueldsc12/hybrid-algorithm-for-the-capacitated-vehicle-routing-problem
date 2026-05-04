@@ -1,6 +1,6 @@
 ========================================
  REPORTE DE COMPARACIÓN DE SOLUCIONES
- Fecha: Sun May  3 21:29:13 -04 2026
+ Fecha: Mon May  4 15:25:00 -04 2026
 ========================================
 
 ========================================
@@ -140,24 +140,24 @@ Mejora Total (Población→3-opt): 5.8861%
 ----------------------------------------
 --- Comparando Instancia: Ghent2 ---
 Costo Óptimo:   257,749.00
-Costo Actual:   285,644.00
-Gap (Desvío):   10.8225%
+Costo Actual:   284,816.00
+Gap (Desvío):   10.5013%
 Nodos:          11001
-Tiempo Población: N/D
-Tiempo Scatter:   N/D
-Tiempo Golden:    N/D
-Tiempo Prolog:    N/D
-Tiempo 3-opt:     N/D
-Resultado Población: N/D
-Resultado Scatter:   N/D
-Resultado Golden:    N/D
-Resultado Prolog:    N/D
-Resultado 3-opt:     N/D
-Mejora Población→Scatter: N/D
-Mejora Scatter→Golden:   N/D
-Mejora Golden→Prolog:    N/D
-Mejora Prolog→3-opt:     N/D
-Mejora Total (Población→3-opt): N/D
+Tiempo Población: 46.751468s
+Tiempo Scatter:   7989.171274s
+Tiempo Golden:    32994.897059s
+Tiempo Prolog:    0.009655s
+Tiempo 3-opt:     0.156893s
+Resultado Población: 309,784.68
+Resultado Scatter:   288,983.88
+Resultado Golden:    284,936.07
+Resultado Prolog:    284,936.07
+Resultado 3-opt:     284,816.20
+Mejora Población→Scatter: 6.7146%
+Mejora Scatter→Golden:   1.4007%
+Mejora Golden→Prolog:    0.0000%
+Mejora Prolog→3-opt:     0.0421%
+Mejora Total (Población→3-opt): 8.0599%
 🔴 El Gap es alto (> 10%), se recomienda revisar el algoritmo.
 ----------------------------------------
 --- Comparando Instancia: Leuven1 ---
@@ -205,7 +205,7 @@ Mejora Total (Población→3-opt): 10.8425%
 🔴 El Gap es alto (> 10%), se recomienda revisar el algoritmo.
 ----------------------------------------
 
->> Resumen Carpeta AGS: 9 instancias | Gap Promedio = 7.3499%
+>> Resumen Carpeta AGS: 9 instancias | Gap Promedio = 7.3142%
 
 ========================================
 Carpeta: DIMACS
@@ -3133,5 +3133,5 @@ Mejora Total (Población→3-opt): 6.1411%
  RESUMEN GLOBAL
 ========================================
 Total de comparaciones realizadas: 141
-Gap Promedio Global: 3.4228%
+Gap Promedio Global: 3.4205%
 ========================================
