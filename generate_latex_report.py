@@ -348,6 +348,16 @@ def format_optional_cost(value: float | None) -> str:
     return format_cost(value)
 
 
+def format_stage_cost_cell(prev_cost: float | None, stage_cost: float | None) -> str:
+    """Formatea costo de etapa; en verde si bajó respecto a la etapa anterior (menor es mejor)."""
+    if stage_cost is None:
+        return "N/D"
+    text = format_cost(stage_cost)
+    if prev_cost is not None and stage_cost < prev_cost:
+        return rf"\textcolor{{green!60!black}}{{{text}}}"
+    return text
+
+
 def pct_improvement(prev_value: float | None, next_value: float | None) -> float | None:
     if prev_value is None or next_value is None or prev_value <= 0:
         return None
@@ -364,6 +374,7 @@ def build_latex(folders: list[FolderResult], global_summary: GlobalSummary) -> s
             r"\usepackage[spanish]{babel}",
             r"\usepackage{booktabs}",
             r"\usepackage{longtable}",
+            r"\usepackage{xcolor}",
             r"\usepackage[a4paper,margin=2cm]{geometry}",
             r"",
             r"\begin{document}",
@@ -437,26 +448,31 @@ def build_latex(folders: list[FolderResult], global_summary: GlobalSummary) -> s
                 r"\noindent\textbf{Evolución del costo por etapa}",
                 r"\begin{longtable}{lrrrrrr}",
                 r"\toprule",
-                r"Instancia & Población & Scatter & Golden & 3-opt & Prolog & Mejora total (\%) \\",
+                r"Instancia & Población & Scatter & Golden & Prolog & 3-opt & Mejora total (\%) \\",
                 r"\midrule",
                 r"\endfirsthead",
                 r"\toprule",
-                r"Instancia & Población & Scatter & Golden & 3-opt & Prolog & Mejora total (\%) \\",
+                r"Instancia & Población & Scatter & Golden & Prolog & 3-opt & Mejora total (\%) \\",
                 r"\midrule",
                 r"\endhead",
             ]
         )
         for instance in folder.instances:
             total_improvement = pct_improvement(
-                instance.stage_population_cost, instance.stage_prolog_cost
+                instance.stage_population_cost, instance.stage_three_opt_cost
             )
+            pop = instance.stage_population_cost
+            scat = instance.stage_scatter_cost
+            gold = instance.stage_golden_cost
+            plog = instance.stage_prolog_cost
+            topt = instance.stage_three_opt_cost
             lines.append(
                 f"{escape_latex(instance.name)} & "
-                f"{format_optional_cost(instance.stage_population_cost)} & "
-                f"{format_optional_cost(instance.stage_scatter_cost)} & "
-                f"{format_optional_cost(instance.stage_golden_cost)} & "
-                f"{format_optional_cost(instance.stage_three_opt_cost)} & "
-                f"{format_optional_cost(instance.stage_prolog_cost)} & "
+                f"{format_stage_cost_cell(None, pop)} & "
+                f"{format_stage_cost_cell(pop, scat)} & "
+                f"{format_stage_cost_cell(scat, gold)} & "
+                f"{format_stage_cost_cell(gold, plog)} & "
+                f"{format_stage_cost_cell(plog, topt)} & "
                 f"{(f'{total_improvement:.4f}' if total_improvement is not None else 'N/D')} \\\\"
             )
         lines.extend([r"\bottomrule", r"\end{longtable}", r""])
@@ -466,11 +482,11 @@ def build_latex(folders: list[FolderResult], global_summary: GlobalSummary) -> s
                 r"\noindent\textbf{Tiempos por etapa (segundos)}",
                 r"\begin{longtable}{lrrrrrr}",
                 r"\toprule",
-                r"Instancia & Población & Scatter & Golden & 3-opt & Prolog & Total parcial \\",
+                r"Instancia & Población & Scatter & Golden & Prolog & 3-opt & Total parcial \\",
                 r"\midrule",
                 r"\endfirsthead",
                 r"\toprule",
-                r"Instancia & Población & Scatter & Golden & 3-opt & Prolog & Total parcial \\",
+                r"Instancia & Población & Scatter & Golden & Prolog & 3-opt & Total parcial \\",
                 r"\midrule",
                 r"\endhead",
             ]
@@ -483,24 +499,24 @@ def build_latex(folders: list[FolderResult], global_summary: GlobalSummary) -> s
                     instance.time_population,
                     instance.time_scatter,
                     instance.time_golden,
-                    instance.time_three_opt,
                     instance.time_prolog,
+                    instance.time_three_opt,
                 ]
             ):
                 partial_total = (
                     instance.time_population
                     + instance.time_scatter
                     + instance.time_golden
-                    + instance.time_three_opt
                     + instance.time_prolog
+                    + instance.time_three_opt
                 )
             lines.append(
                 f"{escape_latex(instance.name)} & "
                 f"{format_optional_seconds(instance.time_population)} & "
                 f"{format_optional_seconds(instance.time_scatter)} & "
                 f"{format_optional_seconds(instance.time_golden)} & "
-                f"{format_optional_seconds(instance.time_three_opt)} & "
                 f"{format_optional_seconds(instance.time_prolog)} & "
+                f"{format_optional_seconds(instance.time_three_opt)} & "
                 f"{format_optional_seconds(partial_total)} \\\\"
             )
         lines.extend([r"\bottomrule", r"\end{longtable}", r""])
