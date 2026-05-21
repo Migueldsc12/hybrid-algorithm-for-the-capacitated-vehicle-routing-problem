@@ -74,7 +74,7 @@ def parse_report(report_path: Path) -> tuple[list[FolderResult], GlobalSummary]:
     instance_re = re.compile(r"^--- Comparando Instancia:\s*(.+?)\s*---$")
     optimal_re = re.compile(r"^Costo Óptimo:\s*([0-9,]+(?:\.[0-9]+)?)\s*$")
     current_re = re.compile(r"^Costo Actual:\s*([0-9,]+(?:\.[0-9]+)?)\s*$")
-    gap_re = re.compile(r"^Gap \(Desvío\):\s*([0-9]+(?:\.[0-9]+)?)%\s*$")
+    gap_re = re.compile(r"^Gap \(Desvío\):\s*(-?[0-9]+(?:\.[0-9]+)?)%\s*$")
     nodes_re = re.compile(r"^Nodos:\s*(\d+|N/D)\s*$")
     time_population_re = re.compile(r"^Tiempo Población:\s*([0-9]+(?:\.[0-9]+)?s|N/D)\s*$")
     time_scatter_re = re.compile(r"^Tiempo Scatter:\s*([0-9]+(?:\.[0-9]+)?s|N/D)\s*$")
@@ -87,10 +87,10 @@ def parse_report(report_path: Path) -> tuple[list[FolderResult], GlobalSummary]:
     stage_three_opt_re = re.compile(r"^Resultado 3-opt:\s*([0-9,]+(?:\.[0-9]+)?|N/D)\s*$")
     stage_prolog_re = re.compile(r"^Resultado Prolog:\s*([0-9,]+(?:\.[0-9]+)?|N/D)\s*$")
     folder_summary_re = re.compile(
-        r"^>> Resumen Carpeta\s+(.+?):\s+(\d+)\s+instancias\s+\|\s+Gap Promedio\s+=\s+([0-9]+(?:\.[0-9]+)?)%\s*$"
+        r"^>> Resumen Carpeta\s+(.+?):\s+(\d+)\s+instancias\s+\|\s+Gap Promedio\s+=\s+(-?[0-9]+(?:\.[0-9]+)?)%\s*$"
     )
     global_total_re = re.compile(r"^Total de comparaciones realizadas:\s*(\d+)\s*$")
-    global_gap_re = re.compile(r"^Gap Promedio Global:\s*([0-9]+(?:\.[0-9]+)?)%\s*$")
+    global_gap_re = re.compile(r"^Gap Promedio Global:\s*(-?[0-9]+(?:\.[0-9]+)?)%\s*$")
 
     folders: list[FolderResult] = []
     global_summary = GlobalSummary()
