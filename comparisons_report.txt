@@ -1,6 +1,6 @@
 ========================================
  REPORTE DE COMPARACIÓN DE SOLUCIONES
- Fecha: Thu May 21 11:25:48 -04 2026
+ Fecha: Thu May 21 13:17:43 -04 2026
 ========================================
 
 ========================================
@@ -116,6 +116,28 @@ Mejora Prolog→3-opt:     0.0213%
 Mejora Total (Población→3-opt): 4.7421%
 ✅ Excelente resultado (Gap < 5%)
 ----------------------------------------
+--- Comparando Instancia: Flanders2 ---
+Costo Óptimo:   4,373,244.00
+Costo Actual:   4,769,056.00
+Gap (Desvío):   9.0508%
+Nodos:          30001
+Tiempo Población: 531.359133s
+Tiempo Scatter:   34451.290347s
+Tiempo Golden:    803946.193262s
+Tiempo Prolog:    0.038019s
+Tiempo 3-opt:     0.366126s
+Resultado Población: 5,120,347.88
+Resultado Scatter:   4,821,659.34
+Resultado Golden:    4,770,000.00
+Resultado Prolog:    4,770,000.00
+Resultado 3-opt:     4,769,055.79
+Mejora Población→Scatter: 5.8334%
+Mejora Scatter→Golden:   1.0714%
+Mejora Golden→Prolog:    0.0000%
+Mejora Prolog→3-opt:     0.0198%
+Mejora Total (Población→3-opt): 6.8607%
+🟡 Buen resultado, pero hay margen de mejora (Gap < 10%)
+----------------------------------------
 --- Comparando Instancia: Ghent1 ---
 Costo Óptimo:   469,531.00
 Costo Actual:   492,601.00
@@ -205,7 +227,7 @@ Mejora Total (Población→3-opt): 10.8425%
 🔴 El Gap es alto (> 10%), se recomienda revisar el algoritmo.
 ----------------------------------------
 
->> Resumen Carpeta AGS: 9 instancias | Gap Promedio = 7.3142%
+>> Resumen Carpeta AGS: 10 instancias | Gap Promedio = 7.4879%
 
 ========================================
 Carpeta: DIMACS
@@ -3132,6 +3154,6 @@ Mejora Total (Población→3-opt): 6.1411%
 ========================================
  RESUMEN GLOBAL
 ========================================
-Total de comparaciones realizadas: 141
-Gap Promedio Global: 3.5425%
+Total de comparaciones realizadas: 142
+Gap Promedio Global: 3.5813%
 ========================================

@@ -1,6 +1,6 @@
 ========================================
  REPORTE DE VERIFICACION DE SOLUCIONES
- Fecha: Thu May 21 11:24:18 -04 2026
+ Fecha: Thu May 21 13:18:09 -04 2026
 ========================================
 
 ========================================
@@ -65,6 +65,19 @@ Solution: data/our_solutions/Flanders1.sol
 ----------------------------------------
 Reported Cost:   7530545.0
 Calculated Cost: 7530544.76
+----------------------------------------
+✅ SUCCESS: Solution is VALID.
+----------------------------------------
+========================================
+SOLUCION: data/our_solutions/Flanders2.sol
+INSTANCIA: data/instances/AGS/Flanders2.vrp
+========================================
+VERIFYING SOLUTION
+Instance: data/instances/AGS/Flanders2.vrp
+Solution: data/our_solutions/Flanders2.sol
+----------------------------------------
+Reported Cost:   4769056.0
+Calculated Cost: 4769055.79
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1854,8 +1867,8 @@ Calculated Cost: 122973.66
 ========================================
  RESUMEN FINAL
 ========================================
-Soluciones verificadas: 141
-Validas: 140
+Soluciones verificadas: 142
+Validas: 141
 Invalidas: 1
 Sin instancia asociada: 0
 ========================================
