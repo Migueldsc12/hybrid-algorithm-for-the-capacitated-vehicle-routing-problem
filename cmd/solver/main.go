@@ -102,6 +102,9 @@ func main() {
 	fmt.Printf("✅ %d soluciones iniciales generadas en %s\n", len(initialSolutions), elapsedGen)
 	bestPopulationCost := minCostFromPool(initialSolutions, distMatrix)
 	fmt.Printf("   Mejor costo de población inicial: %.4f\n", bestPopulationCost)
+	for i, sol := range initialSolutions {
+		assertSolutionValid(fmt.Sprintf("población inicial solución %d", i+1), sol, instance.Dimension)
+	}
 
 	// =====================================================================
 	// PASO 3: SCATTER SEARCH (Refinamiento)
@@ -124,6 +127,9 @@ func main() {
 	bestSSCost := minCostFromPool(refinedSolutions, distMatrix)
 	fmt.Printf("✅ Scatter Search completado en %s\n", elapsedSS)
 	fmt.Printf("   Soluciones refinadas: %d | Mejor costo: %.4f\n", len(refinedSolutions), bestSSCost)
+	for i, sol := range refinedSolutions {
+		assertSolutionValid(fmt.Sprintf("scatter search solución %d", i+1), sol, instance.Dimension)
+	}
 
 	// =====================================================================
 	// PASO 4: GOLDEN BALL (Optimización Final)
@@ -139,6 +145,7 @@ func main() {
 
 	fmt.Printf("✅ Golden Ball completado en %s\n", elapsedGB)
 	fmt.Printf("   Costo post-Golden: %.4f\n", postGoldenCost)
+	assertSolutionValid("golden ball", bestSolution, instance.Dimension)
 
 	// =====================================================================
 	// PASO 4.5: OPTIMIZACIÓN CON PROLOG (B&B exacto inter-ruta + TSP intra)
@@ -222,7 +229,7 @@ func main() {
 				continue
 			}
 
-			rollback, err := spatialGrid.ApplyZoneSolution(output, zone, instance.Capacity, distMatrix)
+			rollback, err := spatialGrid.ApplyZoneSolution(output, zone, bestSolution, instance.Dimension, instance.Capacity, distMatrix)
 			if err != nil {
 				fmt.Fprintf(os.Stderr, "    ⚠️  %s: error aplicando — %v\n", zoneLabel, err)
 				continue
@@ -261,6 +268,7 @@ func main() {
 	fmt.Printf("\n✅ Prolog completado en %s\n", elapsedProlog)
 	fmt.Printf("   Zonas aplicadas: %d/%d | Costo: %.4f → %.4f (%.4f%% mejora)\n",
 		totalZonesApplied, totalZonesTried, prePrologCost, postPrologCost, prologImprovementPct)
+	assertSolutionValid("prolog", bestSolution, instance.Dimension)
 
 	// =====================================================================
 	// PASO 5: REFINAMIENTO 3-OPT (Intra-ruta)
@@ -290,6 +298,7 @@ func main() {
 
 	fmt.Printf("✅ 3-opt completado en %s\n", elapsedThreeOpt)
 	fmt.Printf("   Costo: %.4f → %.4f (%.2f%% mejora)\n", preThreeOptCost, postThreeOptCost, threeOptImprovement)
+	assertSolutionValid("3-opt", bestSolution, instance.Dimension)
 
 	// =====================================================================
 	// RESULTADO FINAL
@@ -381,6 +390,13 @@ func main() {
 // readExistingSolutionCost lee un archivo .sol y extrae el campo `Cost X`.
 // Retorna (cost, true) si lo encontró, (0, false) si el archivo no existe
 // o no se pudo parsear. Usa regex tolerante: acepta enteros y decimales.
+func assertSolutionValid(stage string, routes []*core.Route, dimension int) {
+	if err := core.ValidateSolution(routes, dimension); err != nil {
+		fmt.Fprintf(os.Stderr, "❌ Corrupción detectada tras %s: %v\n", stage, err)
+		os.Exit(1)
+	}
+}
+
 func readExistingSolutionCost(path string) (float64, bool) {
 	f, err := os.Open(path)
 	if err != nil {

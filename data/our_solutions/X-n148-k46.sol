@@ -1,62 +1,61 @@
-Route #1: 32 109 115 54 
-Route #2: 140 92 
-Route #3: 95 42 79 
-Route #4: 97 35 3 
-Route #5: 22 94 
-Route #6: 141 122 
-Route #7: 28 56 23 
+Route #1: 87 85 43 
+Route #2: 86 128 138 
+Route #3: 18 113 3 
+Route #4: 78 114 143 
+Route #5: 
+Route #6: 72 6 29 
+Route #7: 39 12 30 70 
 Route #8: 134 142 148 46 
-Route #9: 76 45 
-Route #10: 51 10 25 64 12 
-Route #11: 39 70 30 26 
-Route #12: 4 13 118 
-Route #13: 47 127 74 
-Route #14: 
-Route #15: 66 145 132 
-Route #16: 86 111 138 
-Route #17: 29 6 72 
-Route #18: 2 60 
-Route #19: 133 98 
-Route #20: 27 131 
-Route #21: 87 108 43 
-Route #22: 125 52 61 
-Route #23: 83 33 137 
-Route #24: 93 80 34 37 14 67 146 50 112 
-Route #25: 128 78 135 
-Route #26: 113 110 63 
-Route #27: 18 36 124 
-Route #28: 96 88 
-Route #29: 48 24 
-Route #30: 20 65 139 103 5 
-Route #31: 100 
-Route #32: 121 120 81 38 
-Route #33: 84 77 144 
-Route #34: 9 126 75 17 
-Route #35: 57 31 
-Route #36: 101 116 136 
-Route #37: 40 90 
-Route #38: 16 91 117 
-Route #39: 21 82 8 58 
-Route #40: 44 59 73 
-Route #41: 99 68 62 15 
-Route #42: 69 55 11 130 
-Route #43: 107 89 
-Route #44: 123 85 
-Route #45: 129 147 
-Route #46: 105 114 71 143 
-Route #47: 106 41 
-Route #48: 119 19 
-Route #49: 7 49 104 102 53 
-Route #50: 
-Cost 44216
+Route #9: 74 48 
+Route #10: 99 68 62 15 
+Route #11: 144 77 84 
+Route #12: 96 88 
+Route #13: 81 120 121 21 
+Route #14: 100 47 24 
+Route #15: 110 36 71 
+Route #16: 7 49 104 102 53 
+Route #17: 130 11 55 69 
+Route #18: 23 56 28 
+Route #19: 135 123 
+Route #20: 40 90 
+Route #21: 89 45 
+Route #22: 76 19 
+Route #23: 137 33 83 
+Route #24: 107 105 111 
+Route #25: 20 5 103 139 61 
+Route #26: 32 136 116 101 
+Route #27: 93 80 92 124 
+Route #28: 129 147 112 
+Route #29: 35 140 
+Route #30: 97 34 37 14 67 146 50 
+Route #31: 44 59 73 
+Route #32: 79 42 
+Route #33: 132 145 66 
+Route #34: 58 8 82 
+Route #35: 108 63 119 
+Route #36: 52 65 95 
+Route #37: 106 41 
+Route #38: 38 126 9 115 54 
+Route #39: 98 133 
+Route #40: 118 13 4 
+Route #41: 109 75 17 
+Route #42: 16 91 117 
+Route #43: 131 27 127 
+Route #44: 141 122 125 
+Route #45: 22 94 
+Route #46: 26 64 25 10 51 
+Route #47: 60 2 
+Route #48: 57 31 
+Route #49: 
+Cost 44133
 # Dimension: 148
-# Time Population Seconds: 0.010733
-# Time Scatter Seconds: 0.329267
-# Time Golden Seconds: 0.132905
-# Time 3Opt Seconds: 0.000008
-# Time Prolog Seconds: 0.234397
-# Stage Population Cost: 49602.222169
-# Stage Scatter Cost: 44302.910645
-# Stage Golden Cost: 44215.588143
-# Stage 3Opt Cost: 44215.588143
-# Stage Prolog Cost: 44215.588143
+# Time Population Seconds: 0.010269
+# Time Scatter Seconds: 0.252840
+# Time Golden Seconds: 0.148961
+# Time Prolog Seconds: 0.290037
+# Time 3Opt Seconds: 0.000017
+# Stage Population Cost: 49391.682337
+# Stage Scatter Cost: 44249.932481
+# Stage Golden Cost: 44133.443907
+# Stage Prolog Cost: 44133.443907
+# Stage 3Opt Cost: 44133.443907

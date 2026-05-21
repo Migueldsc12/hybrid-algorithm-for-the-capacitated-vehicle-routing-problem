@@ -1,6 +1,6 @@
 ========================================
  REPORTE DE VERIFICACION DE SOLUCIONES
- Fecha: Thu May 21 10:30:01 -04 2026
+ Fecha: Thu May 21 11:24:18 -04 2026
 ========================================
 
 ========================================
@@ -115,12 +115,10 @@ VERIFYING SOLUTION
 Instance: data/instances/Golden/Golden_10.vrp
 Solution: data/our_solutions/Golden_10.sol
 ----------------------------------------
-Reported Cost:   751.0
-Calculated Cost: 750.86
+Reported Cost:   778.0
+Calculated Cost: 778.02
 ----------------------------------------
-❌ FAILED: Solution is INVALID.
-  - Missing clients: 22 nodes (e.g., [131, 132, 148, 149, 35])
-  - Duplicate clients: 1 nodes (e.g., [27])
+✅ SUCCESS: Solution is VALID.
 ----------------------------------------
 ========================================
 SOLUCION: data/our_solutions/Golden_11.sol
@@ -130,8 +128,8 @@ VERIFYING SOLUTION
 Instance: data/instances/Golden/Golden_11.vrp
 Solution: data/our_solutions/Golden_11.sol
 ----------------------------------------
-Reported Cost:   960.0
-Calculated Cost: 960.28
+Reported Cost:   959.0
+Calculated Cost: 959.16
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -156,8 +154,8 @@ VERIFYING SOLUTION
 Instance: data/instances/Golden/Golden_13.vrp
 Solution: data/our_solutions/Golden_13.sol
 ----------------------------------------
-Reported Cost:   892.0
-Calculated Cost: 891.77
+Reported Cost:   886.0
+Calculated Cost: 886.20
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -234,8 +232,8 @@ VERIFYING SOLUTION
 Instance: data/instances/Golden/Golden_19.vrp
 Solution: data/our_solutions/Golden_19.sol
 ----------------------------------------
-Reported Cost:   1426.0
-Calculated Cost: 1426.28
+Reported Cost:   1414.0
+Calculated Cost: 1414.07
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -351,13 +349,10 @@ VERIFYING SOLUTION
 Instance: data/instances/Golden/Golden_9.vrp
 Solution: data/our_solutions/Golden_9.sol
 ----------------------------------------
-Reported Cost:   577.0
-Calculated Cost: 580.43
-WARNING: Cost mismatch! Difference: 3.43
+Reported Cost:   595.0
+Calculated Cost: 595.07
 ----------------------------------------
-❌ FAILED: Solution is INVALID.
-  - Missing clients: 19 nodes (e.g., [130, 131, 146, 147, 161])
-  - Duplicate clients: 1 nodes (e.g., [42])
+✅ SUCCESS: Solution is VALID.
 ----------------------------------------
 ========================================
 SOLUCION: data/our_solutions/Leuven1.sol
@@ -394,8 +389,8 @@ Instance: data/instances/DIMACS/Loggi-n1001-k31.vrp
 Solution: data/our_solutions/Loggi-n1001-k31.sol
 ----------------------------------------
 Reported Cost:   300667.0
-Calculated Cost: 28674.05
-WARNING: Cost mismatch! Difference: 271992.95
+Calculated Cost: 300667.00
+Distance metric: EXPLICIT matrix (EXPLICIT)
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -408,8 +403,8 @@ Instance: data/instances/DIMACS/Loggi-n401-k23.vrp
 Solution: data/our_solutions/Loggi-n401-k23.sol
 ----------------------------------------
 Reported Cost:   347722.0
-Calculated Cost: 42801.91
-WARNING: Cost mismatch! Difference: 304920.09
+Calculated Cost: 347722.00
+Distance metric: EXPLICIT matrix (EXPLICIT)
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -421,9 +416,9 @@ VERIFYING SOLUTION
 Instance: data/instances/DIMACS/Loggi-n501-k24.vrp
 Solution: data/our_solutions/Loggi-n501-k24.sol
 ----------------------------------------
-Reported Cost:   183711.0
-Calculated Cost: 19524.16
-WARNING: Cost mismatch! Difference: 164186.84
+Reported Cost:   183387.0
+Calculated Cost: 183387.00
+Distance metric: EXPLICIT matrix (EXPLICIT)
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -436,8 +431,8 @@ Instance: data/instances/DIMACS/Loggi-n601-k19.vrp
 Solution: data/our_solutions/Loggi-n601-k19.sol
 ----------------------------------------
 Reported Cost:   116394.0
-Calculated Cost: 15249.67
-WARNING: Cost mismatch! Difference: 101144.33
+Calculated Cost: 116394.00
+Distance metric: EXPLICIT matrix (EXPLICIT)
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -450,8 +445,8 @@ Instance: data/instances/DIMACS/Loggi-n601-k42.vrp
 Solution: data/our_solutions/Loggi-n601-k42.sol
 ----------------------------------------
 Reported Cost:   357316.0
-Calculated Cost: 35650.23
-WARNING: Cost mismatch! Difference: 321665.77
+Calculated Cost: 357316.00
+Distance metric: EXPLICIT matrix (EXPLICIT)
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -464,8 +459,8 @@ Instance: data/instances/DIMACS/Loggi-n901-k42.vrp
 Solution: data/our_solutions/Loggi-n901-k42.sol
 ----------------------------------------
 Reported Cost:   258274.0
-Calculated Cost: 30042.11
-WARNING: Cost mismatch! Difference: 228231.89
+Calculated Cost: 258274.00
+Distance metric: EXPLICIT matrix (EXPLICIT)
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -477,13 +472,11 @@ VERIFYING SOLUTION
 Instance: data/instances/DIMACS/ORTEC-n242-k12.vrp
 Solution: data/our_solutions/ORTEC-n242-k12.sol
 ----------------------------------------
-Reported Cost:   126565.0
-Calculated Cost: 21431.05
-WARNING: Cost mismatch! Difference: 105133.95
+Reported Cost:   128439.0
+Calculated Cost: 128439.00
+Distance metric: EXPLICIT matrix (EXPLICIT)
 ----------------------------------------
-❌ FAILED: Solution is INVALID.
-  - Missing clients: 19 nodes (e.g., [130, 137, 147, 24, 31])
-  - Duplicate clients: 1 nodes (e.g., [159])
+✅ SUCCESS: Solution is VALID.
 ----------------------------------------
 ========================================
 SOLUCION: data/our_solutions/ORTEC-n323-k21.sol
@@ -494,8 +487,8 @@ Instance: data/instances/DIMACS/ORTEC-n323-k21.vrp
 Solution: data/our_solutions/ORTEC-n323-k21.sol
 ----------------------------------------
 Reported Cost:   221599.0
-Calculated Cost: 29111.45
-WARNING: Cost mismatch! Difference: 192487.55
+Calculated Cost: 221599.00
+Distance metric: EXPLICIT matrix (EXPLICIT)
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -508,8 +501,8 @@ Instance: data/instances/DIMACS/ORTEC-n405-k18.vrp
 Solution: data/our_solutions/ORTEC-n405-k18.sol
 ----------------------------------------
 Reported Cost:   206257.0
-Calculated Cost: 26561.46
-WARNING: Cost mismatch! Difference: 179695.54
+Calculated Cost: 206257.00
+Distance metric: EXPLICIT matrix (EXPLICIT)
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -521,12 +514,11 @@ VERIFYING SOLUTION
 Instance: data/instances/DIMACS/ORTEC-n455-k41.vrp
 Solution: data/our_solutions/ORTEC-n455-k41.sol
 ----------------------------------------
-Reported Cost:   291990.0
-Calculated Cost: 28318.04
-WARNING: Cost mismatch! Difference: 263671.96
+Reported Cost:   301372.0
+Calculated Cost: 301372.00
+Distance metric: EXPLICIT matrix (EXPLICIT)
 ----------------------------------------
-❌ FAILED: Solution is INVALID.
-  - Missing clients: 13 nodes (e.g., [4, 357, 102, 231, 389])
+✅ SUCCESS: Solution is VALID.
 ----------------------------------------
 ========================================
 SOLUCION: data/our_solutions/ORTEC-n510-k23.sol
@@ -537,8 +529,8 @@ Instance: data/instances/DIMACS/ORTEC-n510-k23.vrp
 Solution: data/our_solutions/ORTEC-n510-k23.sol
 ----------------------------------------
 Reported Cost:   189456.0
-Calculated Cost: 43826.72
-WARNING: Cost mismatch! Difference: 145629.28
+Calculated Cost: 189456.00
+Distance metric: EXPLICIT matrix (EXPLICIT)
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -550,12 +542,11 @@ VERIFYING SOLUTION
 Instance: data/instances/DIMACS/ORTEC-n701-k64.vrp
 Solution: data/our_solutions/ORTEC-n701-k64.sol
 ----------------------------------------
-Reported Cost:   463499.0
-Calculated Cost: 55116.59
-WARNING: Cost mismatch! Difference: 408382.41
+Reported Cost:   464184.0
+Calculated Cost: 464184.00
+Distance metric: EXPLICIT matrix (EXPLICIT)
 ----------------------------------------
-❌ FAILED: Solution is INVALID.
-  - Missing clients: 10 nodes (e.g., [226, 139, 561, 626, 371])
+✅ SUCCESS: Solution is VALID.
 ----------------------------------------
 ========================================
 SOLUCION: data/our_solutions/X-n1001-k43.sol
@@ -565,8 +556,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n1001-k43.vrp
 Solution: data/our_solutions/X-n1001-k43.sol
 ----------------------------------------
-Reported Cost:   76985.0
-Calculated Cost: 76985.42
+Reported Cost:   76616.0
+Calculated Cost: 76616.24
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -643,8 +634,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n125-k30.vrp
 Solution: data/our_solutions/X-n125-k30.sol
 ----------------------------------------
-Reported Cost:   57251.0
-Calculated Cost: 57250.98
+Reported Cost:   56955.0
+Calculated Cost: 56954.52
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -656,8 +647,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n129-k18.vrp
 Solution: data/our_solutions/X-n129-k18.sol
 ----------------------------------------
-Reported Cost:   29426.0
-Calculated Cost: 29426.46
+Reported Cost:   29389.0
+Calculated Cost: 29388.75
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -669,12 +660,10 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n134-k13.vrp
 Solution: data/our_solutions/X-n134-k13.sol
 ----------------------------------------
-Reported Cost:   10393.0
-Calculated Cost: 10393.38
+Reported Cost:   11206.0
+Calculated Cost: 11206.04
 ----------------------------------------
-❌ FAILED: Solution is INVALID.
-  - Missing clients: 16 nodes (e.g., [64, 66, 99, 68, 103])
-  - Duplicate clients: 15 nodes (e.g., [69, 82, 28, 23, 5])
+✅ SUCCESS: Solution is VALID.
 ----------------------------------------
 ========================================
 SOLUCION: data/our_solutions/X-n139-k10.sol
@@ -710,8 +699,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n148-k46.vrp
 Solution: data/our_solutions/X-n148-k46.sol
 ----------------------------------------
-Reported Cost:   44216.0
-Calculated Cost: 44215.59
+Reported Cost:   44133.0
+Calculated Cost: 44133.44
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -736,8 +725,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n157-k13.vrp
 Solution: data/our_solutions/X-n157-k13.sol
 ----------------------------------------
-Reported Cost:   17023.0
-Calculated Cost: 17022.95
+Reported Cost:   17015.0
+Calculated Cost: 17015.18
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -762,12 +751,10 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n167-k10.vrp
 Solution: data/our_solutions/X-n167-k10.sol
 ----------------------------------------
-Reported Cost:   20314.0
-Calculated Cost: 20314.20
+Reported Cost:   21284.0
+Calculated Cost: 21284.02
 ----------------------------------------
-❌ FAILED: Solution is INVALID.
-  - Missing clients: 18 nodes (e.g., [66, 35, 99, 37, 165])
-  - Duplicate clients: 1 nodes (e.g., [145])
+✅ SUCCESS: Solution is VALID.
 ----------------------------------------
 ========================================
 SOLUCION: data/our_solutions/X-n172-k51.sol
@@ -790,9 +777,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n176-k26.vrp
 Solution: data/our_solutions/X-n176-k26.sol
 ----------------------------------------
-Reported Cost:   48977.0
-Calculated Cost: 49503.07
-WARNING: Cost mismatch! Difference: 526.07
+Reported Cost:   49205.0
+Calculated Cost: 49204.61
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -817,8 +803,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n186-k15.vrp
 Solution: data/our_solutions/X-n186-k15.sol
 ----------------------------------------
-Reported Cost:   25307.0
-Calculated Cost: 25307.00
+Reported Cost:   24924.0
+Calculated Cost: 24923.92
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -882,8 +868,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n209-k16.vrp
 Solution: data/our_solutions/X-n209-k16.sol
 ----------------------------------------
-Reported Cost:   31885.0
-Calculated Cost: 31885.42
+Reported Cost:   31531.0
+Calculated Cost: 31530.98
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -921,8 +907,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n223-k34.vrp
 Solution: data/our_solutions/X-n223-k34.sol
 ----------------------------------------
-Reported Cost:   41587.0
-Calculated Cost: 41587.06
+Reported Cost:   41508.0
+Calculated Cost: 41507.76
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -960,8 +946,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n237-k14.vrp
 Solution: data/our_solutions/X-n237-k14.sol
 ----------------------------------------
-Reported Cost:   28196.0
-Calculated Cost: 28196.31
+Reported Cost:   28126.0
+Calculated Cost: 28126.28
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1129,8 +1115,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n298-k31.vrp
 Solution: data/our_solutions/X-n298-k31.sol
 ----------------------------------------
-Reported Cost:   35701.0
-Calculated Cost: 35700.73
+Reported Cost:   35517.0
+Calculated Cost: 35517.07
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1155,9 +1141,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n308-k13.vrp
 Solution: data/our_solutions/X-n308-k13.sol
 ----------------------------------------
-Reported Cost:   26979.0
-Calculated Cost: 27206.32
-WARNING: Cost mismatch! Difference: 227.32
+Reported Cost:   27333.0
+Calculated Cost: 27332.86
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1221,9 +1206,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n331-k15.vrp
 Solution: data/our_solutions/X-n331-k15.sol
 ----------------------------------------
-Reported Cost:   32251.0
-Calculated Cost: 32635.78
-WARNING: Cost mismatch! Difference: 384.78
+Reported Cost:   32377.0
+Calculated Cost: 32376.75
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1235,8 +1219,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n336-k84.vrp
 Solution: data/our_solutions/X-n336-k84.sol
 ----------------------------------------
-Reported Cost:   143462.0
-Calculated Cost: 143462.48
+Reported Cost:   142936.0
+Calculated Cost: 142936.39
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1300,8 +1284,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n376-k94.vrp
 Solution: data/our_solutions/X-n376-k94.sol
 ----------------------------------------
-Reported Cost:   148659.0
-Calculated Cost: 148658.69
+Reported Cost:   148199.0
+Calculated Cost: 148199.31
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1326,8 +1310,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n393-k38.vrp
 Solution: data/our_solutions/X-n393-k38.sol
 ----------------------------------------
-Reported Cost:   39527.0
-Calculated Cost: 39526.77
+Reported Cost:   39519.0
+Calculated Cost: 39518.83
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1365,8 +1349,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n420-k130.vrp
 Solution: data/our_solutions/X-n420-k130.sol
 ----------------------------------------
-Reported Cost:   110476.0
-Calculated Cost: 110476.50
+Reported Cost:   110206.0
+Calculated Cost: 110206.28
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1378,8 +1362,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n429-k61.vrp
 Solution: data/our_solutions/X-n429-k61.sol
 ----------------------------------------
-Reported Cost:   68127.0
-Calculated Cost: 68126.74
+Reported Cost:   68060.0
+Calculated Cost: 68059.76
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1417,8 +1401,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n459-k26.vrp
 Solution: data/our_solutions/X-n459-k26.sol
 ----------------------------------------
-Reported Cost:   25656.0
-Calculated Cost: 25655.55
+Reported Cost:   25569.0
+Calculated Cost: 25569.09
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1430,8 +1414,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n469-k138.vrp
 Solution: data/our_solutions/X-n469-k138.sol
 ----------------------------------------
-Reported Cost:   229965.0
-Calculated Cost: 229964.55
+Reported Cost:   228581.0
+Calculated Cost: 228581.18
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1482,8 +1466,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n513-k21.vrp
 Solution: data/our_solutions/X-n513-k21.sol
 ----------------------------------------
-Reported Cost:   25834.0
-Calculated Cost: 25834.08
+Reported Cost:   25785.0
+Calculated Cost: 25785.50
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1534,8 +1518,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n561-k42.vrp
 Solution: data/our_solutions/X-n561-k42.sol
 ----------------------------------------
-Reported Cost:   44860.0
-Calculated Cost: 44859.66
+Reported Cost:   44731.0
+Calculated Cost: 44731.36
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1547,9 +1531,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n573-k30.vrp
 Solution: data/our_solutions/X-n573-k30.sol
 ----------------------------------------
-Reported Cost:   52151.0
-Calculated Cost: 52691.03
-WARNING: Cost mismatch! Difference: 540.03
+Reported Cost:   52169.0
+Calculated Cost: 52169.15
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1587,8 +1570,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n613-k62.vrp
 Solution: data/our_solutions/X-n613-k62.sol
 ----------------------------------------
-Reported Cost:   62771.0
-Calculated Cost: 62770.84
+Reported Cost:   62550.0
+Calculated Cost: 62550.44
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1600,9 +1583,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n627-k43.vrp
 Solution: data/our_solutions/X-n627-k43.sol
 ----------------------------------------
-Reported Cost:   64202.0
-Calculated Cost: 64706.57
-WARNING: Cost mismatch! Difference: 504.57
+Reported Cost:   64458.0
+Calculated Cost: 64457.52
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1614,8 +1596,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n641-k35.vrp
 Solution: data/our_solutions/X-n641-k35.sol
 ----------------------------------------
-Reported Cost:   67028.0
-Calculated Cost: 67028.05
+Reported Cost:   66766.0
+Calculated Cost: 66765.52
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1666,13 +1648,10 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n701-k44.vrp
 Solution: data/our_solutions/X-n701-k44.sol
 ----------------------------------------
-Reported Cost:   84737.0
-Calculated Cost: 85169.93
-WARNING: Cost mismatch! Difference: 432.93
+Reported Cost:   85886.0
+Calculated Cost: 85886.09
 ----------------------------------------
-❌ FAILED: Solution is INVALID.
-  - Missing clients: 16 nodes (e.g., [192, 131, 451, 293, 503])
-  - Duplicate clients: 2 nodes (e.g., [374, 105])
+✅ SUCCESS: Solution is VALID.
 ----------------------------------------
 ========================================
 SOLUCION: data/our_solutions/X-n716-k35.sol
@@ -1721,8 +1700,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n766-k71.vrp
 Solution: data/our_solutions/X-n766-k71.sol
 ----------------------------------------
-Reported Cost:   120452.0
-Calculated Cost: 120452.47
+Reported Cost:   120398.0
+Calculated Cost: 120397.51
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1734,8 +1713,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n783-k48.vrp
 Solution: data/our_solutions/X-n783-k48.sol
 ----------------------------------------
-Reported Cost:   76423.0
-Calculated Cost: 76422.73
+Reported Cost:   76212.0
+Calculated Cost: 76211.82
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1840,8 +1819,8 @@ VERIFYING SOLUTION
 Instance: data/instances/X/X-n936-k151.vrp
 Solution: data/our_solutions/X-n936-k151.sol
 ----------------------------------------
-Reported Cost:   142598.0
-Calculated Cost: 142597.55
+Reported Cost:   142566.0
+Calculated Cost: 142566.30
 ----------------------------------------
 ✅ SUCCESS: Solution is VALID.
 ----------------------------------------
@@ -1876,7 +1855,7 @@ Calculated Cost: 122973.66
  RESUMEN FINAL
 ========================================
 Soluciones verificadas: 141
-Validas: 132
-Invalidas: 9
+Validas: 140
+Invalidas: 1
 Sin instancia asociada: 0
 ========================================

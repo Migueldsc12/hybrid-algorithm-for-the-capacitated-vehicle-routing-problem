@@ -190,7 +190,9 @@ func SolveZoneWithProlog(prologScript string, dataFile string, timeout time.Dura
 }
 
 // ApplyZoneSolution toma la salida multi-ruta de Prolog y empalma cada lista de IDs en su slot correspondiente.
-func ApplyZoneSolution(output string, zone Zone, capacity int, distMatrix [][]float64) (func(), error) {
+// allRoutes is the full solution; dimension is the instance size (depot + clients).
+// On any structural corruption across routes, changes are rolled back.
+func ApplyZoneSolution(output string, zone Zone, allRoutes []*core.Route, dimension int, capacity int, distMatrix [][]float64) (func(), error) {
 	if len(zone.Slots) == 0 {
 		return func() {}, fmt.Errorf("zona sin slots")
 	}
@@ -259,8 +261,11 @@ func ApplyZoneSolution(output string, zone Zone, capacity int, distMatrix [][]fl
 		}
 	}
 
+	// Backup every route in the solution so rollback restores global consistency.
+	for _, r := range allRoutes {
+		saveRoute(r)
+	}
 	for _, s := range zone.Slots {
-		saveRoute(s.Route)
 		saveNode(s.PrevBoundary)
 		saveNode(s.NextBoundary)
 		for _, n := range s.Nodes {
@@ -289,8 +294,14 @@ func ApplyZoneSolution(output string, zone Zone, capacity int, distMatrix [][]fl
 		}
 	}
 
-	// Paso 1: desconectar todos los nodos de la zona de sus posiciones actuales.
+	// Paso 1: desconectar cada slot uniendo fronteras, luego aislar nodos de la zona.
 	for _, s := range zone.Slots {
+		prev := s.PrevBoundary
+		next := s.NextBoundary
+		if prev != nil && next != nil {
+			prev.Next = next
+			next.Prev = prev
+		}
 		for _, n := range s.Nodes {
 			n.Prev = nil
 			n.Next = nil
@@ -331,17 +342,17 @@ func ApplyZoneSolution(output string, zone Zone, capacity int, distMatrix [][]fl
 		next.Prev = last
 	}
 
-	// Paso 3: Recalcular métricas de las rutas afectadas y validar.
-	affected := zone.AffectedRoutes()
-	for _, r := range affected {
-		if !rebuildRouteMetrics(r) {
-			rollback()
-			return func() {}, fmt.Errorf("ruta corrupta tras aplicar Prolog (head/tail no termina en depósito)")
-		}
-		if r.TotalDemand > capacity {
+	// Paso 3: Recalcular métricas de todas las rutas y validar integridad global.
+	core.RecomputeAllMetrics(allRoutes)
+	for _, r := range allRoutes {
+		if r != nil && r.TotalDemand > capacity {
 			rollback()
 			return func() {}, fmt.Errorf("ruta excede capacidad (%d > %d) tras aplicar Prolog", r.TotalDemand, capacity)
 		}
+	}
+	if err := core.ValidateSolution(allRoutes, dimension); err != nil {
+		rollback()
+		return func() {}, fmt.Errorf("solución inválida tras aplicar Prolog: %w", err)
 	}
 
 	return rollback, nil

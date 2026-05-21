@@ -275,7 +275,7 @@ func (sg *SpatialGrid) collectIntraRouteZones(routes []*core.Route, distMatrix [
 		if !stillFresh {
 			continue
 		}
-		slot, ok := buildSlot(c.route, c.segment, 1)
+		slot, ok := buildSlot(c.route, c.segment, 1, usedNodes)
 		if !ok {
 			continue
 		}
@@ -285,6 +285,12 @@ func (sg *SpatialGrid) collectIntraRouteZones(routes []*core.Route, distMatrix [
 		}
 		for _, n := range c.segment {
 			usedNodes[n] = true
+		}
+		if slot.PrevBoundary != nil {
+			usedNodes[slot.PrevBoundary] = true
+		}
+		if slot.NextBoundary != nil {
+			usedNodes[slot.NextBoundary] = true
 		}
 		out = append(out, zone)
 	}
@@ -566,7 +572,7 @@ func (sg *SpatialGrid) buildZoneFromSeed(routeNodes map[*core.Route][]*core.Node
 	zone := Zone{}
 	zone.Slots = make([]*ZoneSlot, 0, len(rss))
 	for idx, x := range rss {
-		slot, ok := buildSlot(x.route, x.nodes, idx+1)
+		slot, ok := buildSlot(x.route, x.nodes, idx+1, usedNodes)
 		if !ok {
 			continue
 		}
@@ -574,6 +580,12 @@ func (sg *SpatialGrid) buildZoneFromSeed(routeNodes map[*core.Route][]*core.Node
 		for _, n := range x.nodes {
 			zone.AllNodes = append(zone.AllNodes, n)
 			usedNodes[n] = true
+		}
+		if slot.PrevBoundary != nil {
+			usedNodes[slot.PrevBoundary] = true
+		}
+		if slot.NextBoundary != nil {
+			usedNodes[slot.NextBoundary] = true
 		}
 	}
 
@@ -627,7 +639,9 @@ func longestContiguousSegment(r *core.Route, candidates []*core.Node) []*core.No
 }
 
 // buildSlot calcula las fronteras y carga externa para un segmento dado.
-func buildSlot(r *core.Route, segment []*core.Node, slotIdx int) (*ZoneSlot, bool) {
+// reserved marks nodes already claimed by earlier zones (internals or boundaries);
+// boundaries of this slot must not be reserved internals from another zone.
+func buildSlot(r *core.Route, segment []*core.Node, slotIdx int, reserved map[*core.Node]bool) (*ZoneSlot, bool) {
 	if r == nil || len(segment) == 0 {
 		return nil, false
 	}
@@ -645,6 +659,16 @@ func buildSlot(r *core.Route, segment []*core.Node, slotIdx int) (*ZoneSlot, boo
 		if next == nil {
 			next = r.Tail
 			if next == last {
+				return nil, false
+			}
+		}
+	}
+	if reserved != nil {
+		if reserved[prev] || reserved[next] {
+			return nil, false
+		}
+		for _, n := range segment {
+			if reserved[n] {
 				return nil, false
 			}
 		}
