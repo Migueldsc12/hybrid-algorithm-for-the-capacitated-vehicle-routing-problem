@@ -53,7 +53,7 @@ def parse_sol(file_path):
                 routes.append(nodes)
     return routes
 
-def plot_solution(vrp_path, sol_path):
+def plot_solution(vrp_path, sol_path, output_path=None, show=True):
     """
     Plot the VRP solution.
     """
@@ -97,12 +97,23 @@ def plot_solution(vrp_path, sol_path):
     plt.legend()
     plt.grid(False)
     plt.axis('equal')
-    plt.show()
+    
+    if output_path:
+        output_dir = os.path.dirname(output_path)
+        if output_dir and not os.path.exists(output_dir):
+            os.makedirs(output_dir, exist_ok=True)
+        plt.savefig(output_path, dpi=200, bbox_inches='tight')
+        print(f"Saved plot: {output_path}")
+    if show:
+        plt.show()
+    plt.close()
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Plot VRP solution.')
     parser.add_argument('vrp_file', help='Path to the VRP instance file')
     parser.add_argument('sol_file', help='Path to the solution file')
+    parser.add_argument('--output', help='If provided, save the plot to this file')
+    parser.add_argument('--no-show', action='store_true', help='Do not display the plot interactively')
     
     args = parser.parse_args()
     
@@ -114,4 +125,4 @@ if __name__ == "__main__":
         print(f"Solution file {args.sol_file} does not exist.")
         exit(1)
     
-    plot_solution(args.vrp_file, args.sol_file)
+    plot_solution(args.vrp_file, args.sol_file, output_path=args.output, show=not args.no_show)
